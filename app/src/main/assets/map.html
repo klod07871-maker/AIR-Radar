@@ -64,6 +64,15 @@ header{background:#0c1420;border-bottom:1px solid #263344}
 .setting{padding:14px 12px}
 .action{background:#1b2c40;border:1px solid #3a506b;border-radius:9px;color:#e0e9f4}
 .footer-note{color:#8493a6}
+
+/* AIR-Radar 2.0 mobile visual refresh */
+:root{--bg:#070c14;--panel:#101a27;--panel2:#152234;--line:#26364a;--muted:#91a3b9;--text:#edf3fa;--blue:#78aef7}
+#app{background:linear-gradient(180deg,#0b1522,#070c14 55%,#080e17)}header{height:64px;padding:0 18px;background:#0b1420;border-bottom:1px solid #26374a}.brand{font-size:19px;letter-spacing:1.35px}.brand b{color:#83b5fa}.sub{font-size:9px;letter-spacing:1.8px;color:#8195ad}
+main{padding:18px 16px 22px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:#8ea5bf;margin:5px 2px 14px}.card{background:linear-gradient(145deg,#142235,#0e1927);border:1px solid #2b3d53;border-radius:17px;padding:17px;box-shadow:0 10px 28px #0003}.hero{padding:20px 18px}.status-icon{width:52px;height:52px;border-radius:15px;background:#203b5b;color:#a8ccff}.status-title{font-size:20px}.status-desc{font-size:12px;line-height:1.55;color:#9bacc0}.pill{font-size:9px;letter-spacing:.7px;padding:7px 10px;border:1px solid #46516a;background:#202b3a}.pill.demo{background:#352c1d;border-color:#5a482a;color:#e4c68d}
+.section-head{margin:21px 3px 11px}.location{min-height:76px}.location strong{font-size:16px}.row-card{padding:14px;background:#111e2d;border:1px solid #2b3c51;border-radius:14px;margin-bottom:9px}.row-icon{width:40px;height:40px;background:#1c3047;border:1px solid #304762;border-radius:12px;color:#b3cbed}.row-main small{font-size:10px;line-height:1.4;color:#91a3b9}.nav{height:70px;background:#0a131f;border-top:1px solid #26374a;padding-bottom:max(5px,env(safe-area-inset-bottom))}.nav button{font-size:9px;min-width:58px;color:#8294aa}.nav button span{font-size:20px}.nav button.active{color:#91bdff}
+#mapRoot{height:calc(100vh - 176px);min-height:350px;border:1px solid #2b3d52;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#15283b,#0a131f 75%);box-shadow:inset 0 0 35px #0004;touch-action:none}#map{touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.region{fill:#344b63;stroke:#8ea5bd;stroke-width:1.2;transition:fill .15s}.region.selected{stroke:#eaf3ff;stroke-width:2.8;filter:drop-shadow(0 0 4px #8dbbff66)}
+.map-controls{right:12px;top:12px;gap:8px}.map-controls button{width:40px;height:40px;border:1px solid #40546d;border-radius:12px;background:#142438ef;color:#e7f1ff;font-size:22px;box-shadow:0 5px 15px #0004}#zoomLevel{border-radius:9px;background:#101e2d;border-color:#3b5068;padding:7px 4px}#mapDetail{left:12px;right:12px;bottom:12px;padding:12px 14px;border-radius:12px;background:#0c1928f2;border:1px solid #354a62;box-shadow:0 8px 22px #0005}#mapTitle{font-size:13px}#mapStatus{font-size:10px;line-height:1.45}
+.region-item,.setting-wrap{background:#101d2b;border:1px solid #293c52;border-radius:14px}.region-item{padding:14px}.setting-title{font-size:10px;letter-spacing:1.5px;color:#94abc4}.setting{padding:15px 13px}.setting small{font-size:10px;line-height:1.45;color:#91a3b9}.switch{width:44px;height:25px}.switch input:checked+.slider:before{transform:translateX(19px)}select{background:#172a3e;border:1px solid #3a5069;border-radius:10px;color:#e7eff9;padding:9px 10px}.action{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#24466a,#1a3552);border:1px solid #4a6b90;color:#eaf3ff}.footer-note{font-size:10px;line-height:1.6;color:#8498b0}
 </style>
 </head>
 <body><div id="app">
@@ -159,10 +168,10 @@ const bounds=layer.getBBox();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function apply(){
  const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
- const panRoom= z<=1.001 ? 70 : 0;
- const minX= Math.min(0,W-(bounds.x+bounds.width*z))-panRoom,maxX=Math.max(0,-bounds.x*z)+panRoom;
- const minY= Math.min(0,H-(bounds.y+bounds.height*z))-panRoom,maxY=Math.max(0,-bounds.y*z)+panRoom;
- tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);
+ const minX=W-(bounds.x+bounds.width*z),maxX=-bounds.x*z;
+ const minY=H-(bounds.y+bounds.height*z),maxY=-bounds.y*z;
+ const roomX=Math.max(0,(maxX-minX)*0.22),roomY=Math.max(0,(maxY-minY)*0.22);
+ tx=clamp(tx,minX-roomX,maxX+roomX);ty=clamp(ty,minY-roomY,maxY+roomY);
  layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
  if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
 }
@@ -170,63 +179,16 @@ function zoom(k){const old=z;z=clamp(z*k,1,maxZoom);const cx=W/2,cy=H/2;tx=cx-(c
 document.getElementById('zoomIn').onclick=()=>zoom(1.25);
 document.getElementById('zoomOut').onclick=()=>zoom(.8);
 document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
-const pointers=new Map();let panStart=null,pinchStart=null,suppressClickUntil=0;
-function point(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
-function touchPoint(t){const r=svg.getBoundingClientRect();return{x:(t.clientX-r.left)/r.width*W,y:(t.clientY-r.top)/r.height*H}}
-function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-function midpoint(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-function beginPan(p){panStart={point:p,tx,ty};pinchStart=null}
-function beginPinch(){
- const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);
- pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),z,anchorX:(mid.x-tx)/z,anchorY:(mid.y-ty)/z};panStart=null;
-}
-function movePointers(){
- if(pointers.size>=2){
-  const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);
-  if(!pinchStart)beginPinch();
-  z=clamp(pinchStart.z*distance(pts[0],pts[1])/pinchStart.distance,1,maxZoom);
-  tx=mid.x-pinchStart.anchorX*z;ty=mid.y-pinchStart.anchorY*z;apply();
-  didDrag=true;suppressClickUntil=Date.now()+500;
- }else if(pointers.size===1&&panStart){
-  const p=[...pointers.values()][0],dx=p.x-panStart.point.x,dy=p.y-panStart.point.y;
-  if(Math.abs(dx)+Math.abs(dy)>1){didDrag=true;suppressClickUntil=Date.now()+500}
-  tx=panStart.tx+dx;ty=panStart.ty+dy;apply();
- }
-}
-function addPointer(id,p){
- pointers.set(id,p);didDrag=false;
- if(pointers.size===1)beginPan(p);
- else if(pointers.size===2){beginPinch();didDrag=true;suppressClickUntil=Date.now()+500}
-}
-function removePointer(id){
- pointers.delete(id);
- if(pointers.size===1)beginPan([...pointers.values()][0]);
- else if(!pointers.size){panStart=null;pinchStart=null;setTimeout(()=>{if(Date.now()>suppressClickUntil)didDrag=false},550)}
-}
-svg.addEventListener('pointerdown',e=>{
- if(localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}
- addPointer(e.pointerId,point(e));
-});
-svg.addEventListener('pointermove',e=>{
- if(!pointers.has(e.pointerId)||localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();pointers.set(e.pointerId,point(e));movePointers();
-});
-svg.addEventListener('pointerup',e=>removePointer(e.pointerId));
-svg.addEventListener('pointercancel',e=>removePointer(e.pointerId));
-svg.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))removePointer(e.pointerId)});
-svg.addEventListener('touchstart',e=>{
- if(localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();for(const t of e.changedTouches)addPointer('t'+t.identifier,touchPoint(t));
-},{passive:false});
-svg.addEventListener('touchmove',e=>{
- if(localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();for(const t of e.changedTouches){const id='t'+t.identifier;if(pointers.has(id))pointers.set(id,touchPoint(t))}movePointers();
-},{passive:false});
-function endTouches(e){for(const t of e.changedTouches)removePointer('t'+t.identifier)}
-svg.addEventListener('touchend',endTouches,{passive:false});
-svg.addEventListener('touchcancel',endTouches,{passive:false});
-svg.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}},true);
+const activeTouches=new Map();let panStart=null,pinchStart=null,suppressClickUntil=0,gestureMoved=false;
+function localPoint(t){const r=svg.getBoundingClientRect();return{x:(t.clientX-r.left)*W/r.width,y:(t.clientY-r.top)*H/r.height}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function startSingle(){const p=[...activeTouches.values()][0];panStart={p:{x:p.x,y:p.y},tx,ty};pinchStart=null}
+function startMulti(){const a=[...activeTouches.values()][0],b=[...activeTouches.values()][1],m=mid(a,b);pinchStart={d:Math.max(1,dist(a,b)),z,anchorX:(m.x-tx)/z,anchorY:(m.y-ty)/z};panStart=null}
+function onTouchStart(e){if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();for(const t of e.changedTouches)activeTouches.set(t.identifier,localPoint(t));if(activeTouches.size===1)startSingle();else if(activeTouches.size>=2){startMulti();gestureMoved=true;suppressClickUntil=Date.now()+700}}
+function onTouchMove(e){if(localStorage.getItem('air_gestures')==='false'||!activeTouches.size)return;e.preventDefault();for(const t of e.changedTouches)if(activeTouches.has(t.identifier))activeTouches.set(t.identifier,localPoint(t));if(activeTouches.size>=2){const a=[...activeTouches.values()][0],b=[...activeTouches.values()][1],m=mid(a,b);if(!pinchStart)startMulti();z=clamp(pinchStart.z*dist(a,b)/pinchStart.d,1,maxZoom);tx=m.x-pinchStart.anchorX*z;ty=m.y-pinchStart.anchorY*z;gestureMoved=true;suppressClickUntil=Date.now()+700;apply()}else if(activeTouches.size===1&&panStart){const p=[...activeTouches.values()][0],dx=p.x-panStart.p.x,dy=p.y-panStart.p.y;if(Math.abs(dx)+Math.abs(dy)>1.5){gestureMoved=true;suppressClickUntil=Date.now()+700}tx=panStart.tx+dx;ty=panStart.ty+dy;apply()}}
+function onTouchEnd(e){for(const t of e.changedTouches)activeTouches.delete(t.identifier);if(activeTouches.size===1)startSingle();else if(activeTouches.size>=2)startMulti();else{panStart=null;pinchStart=null;setTimeout(()=>{if(Date.now()>suppressClickUntil)gestureMoved=false},750)}}
+if('ontouchstart' in window){svg.addEventListener('touchstart',onTouchStart,{passive:false});svg.addEventListener('touchmove',onTouchMove,{passive:false});svg.addEventListener('touchend',onTouchEnd,{passive:false});svg.addEventListener('touchcancel',onTouchEnd,{passive:false})}else{let mouseStart=null;svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){mouseStart={p:localPoint(e),tx,ty};svg.setPointerCapture(e.pointerId)}});svg.addEventListener('pointermove',e=>{if(mouseStart){const p=localPoint(e);tx=mouseStart.tx+p.x-mouseStart.p.x;ty=mouseStart.ty+p.y-mouseStart.p.y;apply()}});const finish=()=>mouseStart=null;svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish)}
+svg.addEventListener('click',e=>{if(gestureMoved||Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();gestureMoved=false}},true);
 svg.addEventListener('wheel',e=>{if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();const p=point(e),old=z;z=clamp(z*(e.deltaY<0?1.12:.89),1,maxZoom);tx=p.x-(p.x-tx)*(z/old);ty=p.y-(p.y-ty)*(z/old);apply()},{passive:false});
 window.addEventListener('resize',apply);apply();
 })();</script></body></html>
