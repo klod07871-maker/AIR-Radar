@@ -1,4 +1,37 @@
-<!doctype html>
+(function(){
+const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');
+if(!window.UKRAINE_GEOJSON){document.getElementById('mapStatus').textContent='Географічні дані не завантажилися.';return}
+const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];
+function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}
+data.features.forEach(f=>visit(f.geometry.coordinates));
+const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;
+function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}
+function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}
+let selected=null;
+data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.dataset.name=f.properties.name;el.addEventListener('click',()=>{if(didDrag)return;select(f.properties.name,el)});layer.appendChild(el)});
+function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Офіційний статус не підключено. Перевіряй повідомлення місцевої влади.'}
+let tx=0,ty=0,z=1,drag=null,didDrag=false,zoomLabel=document.getElementById('zoomLevel');
+const bounds=layer.getBBox();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function apply(){
+ const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
+ const minX= Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z);
+ const minY= Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);
+ tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);
+ layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
+ if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
+}
+function zoom(k){const old=z;z=clamp(z*k,1,6);const cx=W/2,cy=H/2;tx=cx-(cx-tx)*(z/old);ty=cy-(cy-ty)*(z/old);apply()}
+document.getElementById('zoomIn').onclick=()=>zoom(1.25);
+document.getElementById('zoomOut').onclick=()=>zoom(.8);
+document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx,ty};didDrag=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)didDrag=true;if(!didDrag)return;const r=svg.getBoundingClientRect();tx=drag.tx+dx/r.width*W;ty=drag.ty+dy/r.height*H;apply()});
+function end(){if(drag){setTimeout(()=>didDrag=false,80)}drag=null}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
+window.addEventListener('resize',apply);apply();
+})();<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -37,6 +70,32 @@ select{background:#203149;color:#edf4ff;border:1px solid #3b506b;border-radius:9
 .action{width:100%;padding:13px;border-radius:12px;border:1px solid #3b5f91;background:#1b3555;color:#cfe2ff;font-weight:700;font-size:12px;margin-top:8px}
 .about-logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#4389ff,#2453a4);display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:12px}
 .footer-note{font-size:10px;line-height:1.5;color:#7f91a8;margin:12px 3px}
+
+/* AIR-Radar 1.2 — restrained operational interface */
+:root{--bg:#080e18;--panel:#111b29;--panel2:#172334;--line:#273548;--muted:#91a0b2;--text:#e8edf4;--blue:#5b91d6;--green:#4b9b7c;--red:#c65b63}
+#app{background:var(--bg)}
+header{background:#0c1420;border-bottom:1px solid #263344}
+.brand{font-size:17px;letter-spacing:1.1px}
+.sub{letter-spacing:1.5px;font-size:9px}
+.card{background:#111b29;border-color:#29384a;border-radius:12px;box-shadow:none}
+.hero:after{display:none}
+.status-icon{border-radius:12px;background:#1d3047;color:#9bbce5}
+.status-title{font-size:19px;letter-spacing:-.25px}
+.pill{border-radius:6px;letter-spacing:.55px}
+.pill.demo{background:#332b1e;color:#d9bd83}
+.row-card,.region-item,.setting-wrap{background:#111c2a;border-color:#29384a;border-radius:10px}
+.row-icon{border-radius:9px;background:#1c2b3d}
+.nav{background:#0c1420;border-top-color:#263344}
+.nav button.active{color:#8db2e2}
+#mapRoot{background:#0b1420;border-color:#2b394b;border-radius:12px}
+#mapDetail{background:#0d1826f2;border-color:#34465c;border-radius:9px}
+.map-controls button{background:#111e2d;border-color:#35465b;border-radius:8px}
+#zoomLevel{font-size:10px;color:#d6e0ed;text-align:center;background:#111e2d;border:1px solid #35465b;border-radius:8px;padding:6px 3px}
+.region{fill:#35475d;stroke:#8092a8;stroke-width:1.15}
+.region.selected{stroke:#f1f5fa;stroke-width:2.5}
+.setting{padding:14px 12px}
+.action{background:#1b2c40;border:1px solid #3a506b;border-radius:9px;color:#e0e9f4}
+.footer-note{color:#8493a6}
 </style>
 </head>
 <body><div id="app">
@@ -56,7 +115,7 @@ select{background:#203149;color:#edf4ff;border:1px solid #3b506b;border-radius:9
 <div class="row-card" onclick="showPage('settings')"><div class="row-icon">⚙</div><div class="row-main"><strong>Сповіщення та звук</strong><small>Параметри майбутніх оповіщень</small></div><div class="chev">›</div></div>
 <div class="footer-note">AIR-Radar не замінює офіційні канали оповіщення. Під час небезпеки дотримуйся повідомлень місцевої влади та прямуй до укриття.</div>
 </section>
-<section id="mapPage" class="page"><div class="eyebrow">Інтерактивна карта</div><div id="mapRoot"><svg id="map" viewBox="0 0 1000 650" aria-label="Карта областей України"><g id="mapLayer"></g></svg><div class="map-controls"><button id="zoomIn">+</button><button id="zoomOut">−</button><button id="reset">⌂</button></div><div id="mapDetail"><b id="mapTitle">Карта областей України</b><div id="mapStatus" class="muted" style="margin-top:4px">Обери область, щоб переглянути її статус.</div></div></div></section>
+<section id="mapPage" class="page"><div class="eyebrow">Інтерактивна карта</div><div id="mapRoot"><svg id="map" viewBox="0 0 1000 650" aria-label="Карта областей України"><g id="mapLayer"></g></svg><div class="map-controls"><button id="zoomIn">+</button><button id="zoomOut">−</button><button id="reset">↺</button><span id="zoomLevel">100%</span></div><div id="mapDetail"><b id="mapTitle">Карта областей України</b><div id="mapStatus" class="muted" style="margin-top:4px">Обери область, щоб переглянути її статус.</div></div></div></section>
 <section id="regions" class="page"><div class="eyebrow">Мої регіони</div><div class="card"><strong style="font-size:15px">Обери області для спостереження</strong><p class="muted">Вибраний регіон відображатиметься на головному екрані. Статуси зараз недоступні в деморежимі.</p></div><div id="regionList" class="region-list"></div></section>
 <section id="settings" class="page"><div class="eyebrow">Параметри застосунку</div>
 <div class="setting-group"><div class="setting-title">Оповіщення</div><div class="setting-wrap">
@@ -71,6 +130,18 @@ select{background:#203149;color:#edf4ff;border:1px solid #3b506b;border-radius:9
 <div class="setting-group"><div class="setting-title">Оновлення</div><div class="setting-wrap">
 <div class="setting"><div class="info"><strong>Автоматичне оновлення</strong><small>Оновлювати офіційні статуси у фоновому режимі</small></div><label class="switch"><input id="auto" type="checkbox"><span class="slider"></span></label></div>
 <div class="setting"><div class="info"><strong>Інтервал оновлення</strong><small>Бажана частота перевірки</small></div><select id="interval"><option value="1">Щохвилини</option><option value="3">Кожні 3 хв</option><option value="5">Кожні 5 хв</option><option value="10">Кожні 10 хв</option></select></div>
+</div></div>
+<div class="setting-group"><div class="setting-title">Інтерфейс і карта</div><div class="setting-wrap">
+<div class="setting"><div class="info"><strong>Показувати підписи областей</strong><small>Назви регіонів на карті</small></div><label class="switch"><input id="labels" type="checkbox" checked><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Керування жестами</strong><small>Перетягування та масштабування карти</small></div><label class="switch"><input id="gestures" type="checkbox" checked><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Компактний вигляд</strong><small>Зменшені відступи в інтерфейсі</small></div><label class="switch"><input id="compact" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Тема оформлення</strong><small>Колірна схема застосунку</small></div><select id="theme"><option value="dark">Темна</option><option value="midnight">Нічна</option><option value="light">Світла</option></select></div>
+</div></div>
+<div class="setting-group"><div class="setting-title">Додаткові параметри</div><div class="setting-wrap">
+<div class="setting"><div class="info"><strong>Звук завершення тривоги</strong><small>Окремий сигнал після офіційного відбою</small></div><label class="switch"><input id="endSound" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Не турбувати вночі</strong><small>Параметр майбутнього розкладу сповіщень</small></div><label class="switch"><input id="quietHours" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Мова застосунку</strong><small>Мова інтерфейсу</small></div><select id="language"><option value="uk">Українська</option><option value="ru">Русский</option></select></div>
+<div class="setting"><div class="info"><strong>Підтвердження перед тестом</strong><small>Не запускати тестовий звук випадково</small></div><label class="switch"><input id="confirmTest" type="checkbox" checked><span class="slider"></span></label></div>
 </div></div>
 <button class="action" onclick="saveSettings()">Зберегти налаштування</button>
 <p class="footer-note">Зараз це налаштування інтерфейсу. Реальні push-повідомлення, системна сирена та голосові оголошення запрацюють після підключення перевіреного джерела й Android-служби сповіщень.</p>
@@ -97,8 +168,8 @@ const regionList=document.getElementById('regionList');
 names.forEach(n=>{const row=document.createElement('label');row.className='region-item';row.innerHTML='<span class="rname">'+n+'</span><span class="rstate">Немає даних</span><input class="check" type="radio" name="myregion" value="'+n.replace(/"/g,'&quot;')+'">';const input=row.querySelector('input');input.checked=n===chosen;input.addEventListener('change',()=>{chosen=n;localStorage.setItem('airRegion',n);updateHomeRegion()});regionList.appendChild(row)});
 function updateHomeRegion(){document.getElementById('homeRegion').textContent=chosen||'Не вибрано';document.getElementById('homeCity').textContent=chosen?'Обрана область для відображення':'Додай свій регіон у списку областей'}
 updateHomeRegion();
-['notify','sound','vibrate','voice','auto'].forEach(id=>{document.getElementById(id).checked=localStorage.getItem('air_'+id)==='true'});
-document.getElementById('voiceType').value=localStorage.getItem('air_voiceType')||'default';document.getElementById('interval').value=localStorage.getItem('air_interval')||'3';
-function saveSettings(){['notify','sound','vibrate','voice','auto'].forEach(id=>localStorage.setItem('air_'+id,document.getElementById(id).checked));localStorage.setItem('air_voiceType',document.getElementById('voiceType').value);localStorage.setItem('air_interval',document.getElementById('interval').value);const b=document.querySelector('.action');b.textContent='Збережено ✓';setTimeout(()=>b.textContent='Зберегти налаштування',1500)}
+['notify','sound','vibrate','voice','auto','labels','gestures','compact','endSound','quietHours','confirmTest'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=localStorage.getItem('air_'+id)==='true'||(el.checked&&localStorage.getItem('air_'+id)===null)});
+document.getElementById('voiceType').value=localStorage.getItem('air_voiceType')||'default';document.getElementById('interval').value=localStorage.getItem('air_interval')||'3';['theme','language'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=localStorage.getItem('air_'+id)||(id==='theme'?'dark':'uk')});
+function saveSettings(){['notify','sound','vibrate','voice','auto','labels','gestures','compact','endSound','quietHours','confirmTest'].forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.checked)});['theme','language'].forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.value)});localStorage.setItem('air_voiceType',document.getElementById('voiceType').value);localStorage.setItem('air_interval',document.getElementById('interval').value);const b=document.querySelector('.action');b.textContent='Збережено ✓';setTimeout(()=>b.textContent='Зберегти налаштування',1500)}
 (function(){const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');if(!window.UKRAINE_GEOJSON)return;const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}data.features.forEach(f=>visit(f.geometry.coordinates));const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}let selected=null;data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.addEventListener('click',()=>select(f.properties.name,el));layer.appendChild(el)});function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Статус недоступний у деморежимі — офіційне джерело ще не підключено.'}let tx=0,ty=0,z=1,drag=null;function apply(){layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')')}function zoom(k){z=Math.max(1,Math.min(5,z*k));apply()}document.getElementById('zoomIn').onclick=()=>zoom(1.25);document.getElementById('zoomOut').onclick=()=>zoom(.8);document.getElementById('reset').onclick=()=>{tx=ty=0;z=1;apply()};svg.addEventListener('pointerdown',e=>{if(e.target.closest('path'))return;drag={x:e.clientX,y:e.clientY,tx,ty};svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();tx=drag.tx+(e.clientX-drag.x)/r.width*W;ty=drag.ty+(e.clientY-drag.y)/r.height*H;apply()});function end(){drag=null}svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)})();
 </script></body></html>
