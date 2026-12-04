@@ -168,10 +168,11 @@ const bounds=layer.getBBox();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function apply(){
  const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
- const minX=W-(bounds.x+bounds.width*z),maxX=-bounds.x*z;
- const minY=H-(bounds.y+bounds.height*z),maxY=-bounds.y*z;
- const roomX=Math.max(0,(maxX-minX)*0.22),roomY=Math.max(0,(maxY-minY)*0.22);
- tx=clamp(tx,minX-roomX,maxX+roomX);ty=clamp(ty,minY-roomY,maxY+roomY);
+ const scaledW=bounds.width*z,scaledH=bounds.height*z;
+ if(scaledW<=W){const centerX=W/2-(bounds.x+bounds.width/2)*z,roomX=W*0.18;tx=clamp(tx,centerX-roomX,centerX+roomX)}
+ else{const minX=W-(bounds.x+bounds.width)*z,maxX=-bounds.x*z;tx=clamp(tx,minX,maxX)}
+ if(scaledH<=H){const centerY=H/2-(bounds.y+bounds.height/2)*z,roomY=H*0.18;ty=clamp(ty,centerY-roomY,centerY+roomY)}
+ else{const minY=H-(bounds.y+bounds.height)*z,maxY=-bounds.y*z;ty=clamp(ty,minY,maxY)}
  layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
  if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
 }
