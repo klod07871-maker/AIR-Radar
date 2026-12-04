@@ -1,105 +1,42 @@
 package com.perpetio.alertapp.fragments
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.activityViewModels
-import com.perpetio.alertapp.data_models.StateModel
-import com.perpetio.alertapp.data_models.StatesInfoModel
+import android.webkit.WebViewClient
 import com.perpetio.alertapp.databinding.FragmentMainBinding
-import com.perpetio.alertapp.receivers.WidgetRefreshReminder
-import com.perpetio.alertapp.receivers.WidgetUpdateReceiver
-import com.perpetio.alertapp.utils.Formatter
-import com.perpetio.alertapp.utils.MapDrawer
-import com.perpetio.alertapp.utils.NotificationPublisher
-import com.perpetio.alertapp.view_models.MainViewModel
-import com.perpetio.alertapp.view_models.ViewModelState
 
 class MainFragment : BaseFragment<FragmentMainBinding>() {
-
-    private val viewModel by activityViewModels<MainViewModel>()
 
     override fun getViewBinding(): FragmentMainBinding {
         return FragmentMainBinding.inflate(layoutInflater)
     }
 
+    @SuppressLint("SetJavaScriptEnabled")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupObservers()
-        setupListeners()
-    }
-
-    override fun onStart() {
-        super.onStart()
-        WidgetRefreshReminder.cancel(requireContext())
-        if (app.storage.autoUpdateCheck) {
-            viewModel.refreshMapPeriodically(
-                app.storage.timeUpdate,
-                app.storage.minutesRepeatInterval
-            )
+        binding.mapWebView.apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = false
+            settings.allowFileAccess = true
+            settings.allowContentAccess = false
+            webViewClient = WebViewClient()
+            loadUrl("file:///android_asset/map.html")
         }
-        viewModel.refreshMap()
-    }
 
-    override fun onStop() {
-        if (app.storage.autoUpdateCheck) {
-            val refreshTime = viewModel.refreshTime.value!!
-            viewModel.cancelMapRefreshing()
-            WidgetRefreshReminder.startAtTime(refreshTime, requireContext())
-            app.storage.timeUpdate = refreshTime
-        }
-        super.onStop()
-    }
-
-    private fun setupObservers() {
-        viewModel.state.observe(viewLifecycleOwner) { state ->
-            when (state) {
-                ViewModelState.Loading -> showProgress()
-                is ViewModelState.Notification -> notifyUser(state.changeList)
-                is ViewModelState.Error -> showError(state.message)
-                is ViewModelState.Completed -> hideProgress()
-            }
-        }
-        viewModel.statesInfo.observe(viewLifecycleOwner) { statesInfo ->
-            refreshMap(statesInfo)
-            WidgetUpdateReceiver.checkUpdate(
-                statesInfo, requireContext()
-            )
+        binding.refreshLayout.setOnRefreshListener {
+            binding.mapWebView.reload()
+            binding.refreshLayout.isRefreshing = false
         }
     }
 
-    private fun setupListeners() {
-        binding.apply {
-            refreshLayout.setOnRefreshListener {
-                viewModel.refreshMapForce()
-            }
+    override fun onDestroyView() {
+        binding.mapWebView.apply {
+            stopLoading()
+            loadUrl("about:blank")
+            destroy()
         }
-    }
-
-    private fun refreshMap(statesInfo: StatesInfoModel) {
-        binding.apply {
-            tvRefreshDate.text = Formatter.getShortFormat(statesInfo.refreshTime!!)
-            imgMapHolder.setImageBitmap(
-                MapDrawer.drawMap(
-                    statesInfo.states, requireContext()
-                )
-            )
-        }
-    }
-
-    private fun notifyUser(changeList: List<StateModel>) {
-        if (changeList.isNotEmpty()) {
-            NotificationPublisher(requireContext()).showChangeList(
-                changeList, app.storage.soundCheck, app.storage.vibrationCheck
-            )
-        }
-    }
-
-    private fun showProgress() {
-        binding.refreshLayout.isRefreshing = true
-    }
-
-    private fun hideProgress() {
-        binding.refreshLayout.isRefreshing = false
+        super.onDestroyView()
     }
 }
