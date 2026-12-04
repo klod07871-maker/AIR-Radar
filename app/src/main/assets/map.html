@@ -174,7 +174,7 @@ toggleIds.forEach(id=>{const el=document.getElementById(id);if(el)el.checked=loc
 ['voiceType','interval','theme','language','zoomLimit'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=localStorage.getItem('air_'+id)||(id==='voiceType'?'default':id==='interval'?'3':id==='theme'?'dark':id==='language'?'uk':'6')});
 function applyPreferences(){document.body.classList.toggle('compact',document.getElementById('compact')?.checked===true);document.body.dataset.theme=document.getElementById('theme')?.value||'dark'}
 applyPreferences();
-function saveSettings(){toggleIds.forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.checked)});['voiceType','interval','theme','language','zoomLimit'].forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.value)});maxZoom=Number(document.getElementById('zoomLimit').value);z=Math.min(z,maxZoom);apply();applyPreferences();const btn=document.querySelector('.action');btn.textContent='Збережено ✓';setTimeout(()=>btn.textContent='Зберегти налаштування',1500)}
+function saveSettings(){toggleIds.forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.checked)});['voiceType','interval','theme','language','zoomLimit'].forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.value)});if(window.applyMapZoomLimit)window.applyMapZoomLimit(document.getElementById('zoomLimit').value);applyPreferences();const btn=document.querySelector('.action');btn.textContent='Збережено ✓';setTimeout(()=>btn.textContent='Зберегти налаштування',1500)}
 (function(){
  const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');
  if(!window.UKRAINE_GEOJSON){document.getElementById('mapStatus').textContent='Географічні дані не завантажилися.';return}
@@ -191,6 +191,7 @@ function saveSettings(){toggleIds.forEach(id=>{const el=document.getElementById(
  const bounds=layer.getBBox();
  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
  function apply(){const minX=Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z),minY=Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%'}
+ window.applyMapZoomLimit=function(v){maxZoom=Number(v)||6;z=Math.min(z,maxZoom);apply()};
  function zoom(k){const prev=z;z=clamp(z*k,1,maxZoom);const cx=W/2,cy=H/2;tx=cx-(cx-tx)*(z/prev);ty=cy-(cy-ty)*(z/prev);apply()}
  document.getElementById('zoomIn').onclick=()=>zoom(1.25);
  document.getElementById('zoomOut').onclick=()=>zoom(.8);
