@@ -37,3 +37,19 @@ App to inform about air raid alerts in Ukraine
  ```
 2. Open project in Android studio or IntelliJ IDEA
 3. Run on android device using your IDE's tools.
+
+## AIR-Radar build (no API key required to compile)
+
+The project includes a GitHub Actions workflow at `.github/workflows/android-apk.yml`.
+It builds a debug APK on pushes to `main` and can also be started manually from the
+repository's **Actions** tab.
+
+To download the APK:
+1. Open the repository's **Actions** tab.
+2. Open the latest **Android APK** run and wait for it to finish successfully.
+3. In **Artifacts**, download `AIR-Radar-debug` and extract the APK.
+
+The API key is intentionally blank in `repository/Keys.kt`. The app skips the
+authorization header while it is blank. Live alert data may therefore be unavailable
+until a valid key and the provider's required header format are configured. Do not
+treat a missing or failed connection as an all-clear; use official local alert channels.
