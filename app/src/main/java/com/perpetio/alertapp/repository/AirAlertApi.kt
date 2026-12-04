@@ -23,11 +23,11 @@ private val apiService: AirAlertApi by lazy {
             addInterceptor(loggingInterceptor)
         }
         addInterceptor { chain ->
-            val request: Request =
-                chain.request().newBuilder().addHeader(
-                    API_KEY_HEADER, API_KEY
-                ).build()
-            chain.proceed(request)
+            val builder = chain.request().newBuilder()
+            if (API_KEY.isNotBlank()) {
+                builder.addHeader(API_KEY_HEADER, API_KEY)
+            }
+            chain.proceed(builder.build())
         }
     }.build()
 
