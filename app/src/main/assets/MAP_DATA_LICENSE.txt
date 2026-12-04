@@ -1,0 +1,9 @@
+Administrative boundary data in app/src/main/assets/map-data.js is derived from OpenStreetMap contributors via darmat1/ukraine-geo-data.
+
+The OpenStreetMap database is available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Source project:
+https://github.com/darmat1/ukraine-geo-data
+
+This attribution is provided for the geographic boundary data. AIR-Radar application code is separate.
