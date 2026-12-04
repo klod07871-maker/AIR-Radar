@@ -1,37 +1,4 @@
-(function(){
-const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');
-if(!window.UKRAINE_GEOJSON){document.getElementById('mapStatus').textContent='Географічні дані не завантажилися.';return}
-const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];
-function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}
-data.features.forEach(f=>visit(f.geometry.coordinates));
-const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;
-function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}
-function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}
-let selected=null;
-data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.dataset.name=f.properties.name;el.addEventListener('click',()=>{if(didDrag)return;select(f.properties.name,el)});layer.appendChild(el)});
-function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Офіційний статус не підключено. Перевіряй повідомлення місцевої влади.'}
-let tx=0,ty=0,z=1,drag=null,didDrag=false,zoomLabel=document.getElementById('zoomLevel'),maxZoom=Number(localStorage.getItem('air_zoomLimit')||6);
-const bounds=layer.getBBox();
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function apply(){
- const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
- const minX= Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z);
- const minY= Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);
- tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);
- layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
- if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
-}
-function zoom(k){const old=z;z=clamp(z*k,1,maxZoom);const cx=W/2,cy=H/2;tx=cx-(cx-tx)*(z/old);ty=cy-(cy-ty)*(z/old);apply()}
-document.getElementById('zoomIn').onclick=()=>zoom(1.25);
-document.getElementById('zoomOut').onclick=()=>zoom(.8);
-document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
-svg.addEventListener('pointerdown',e=>{if(localStorage.getItem('air_gestures')==='false')return;drag={x:e.clientX,y:e.clientY,tx,ty};didDrag=false;svg.setPointerCapture(e.pointerId)});
-svg.addEventListener('pointermove',e=>{if(!drag||localStorage.getItem('air_gestures')==='false')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)didDrag=true;if(!didDrag)return;const r=svg.getBoundingClientRect();tx=drag.tx+dx/r.width*W;ty=drag.ty+dy/r.height*H;apply()});
-function end(){if(drag){setTimeout(()=>didDrag=false,80)}drag=null}
-svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-svg.addEventListener('wheel',e=>{if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
-window.addEventListener('resize',apply);apply();
-})();<!doctype html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -176,31 +143,36 @@ function applyPreferences(){document.body.classList.toggle('compact',document.ge
 applyPreferences();
 function saveSettings(){toggleIds.forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.checked)});['voiceType','interval','theme','language','zoomLimit'].forEach(id=>{const el=document.getElementById(id);if(el)localStorage.setItem('air_'+id,el.value)});if(window.applyMapZoomLimit)window.applyMapZoomLimit(document.getElementById('zoomLimit').value);applyPreferences();const btn=document.querySelector('.action');btn.textContent='Збережено ✓';setTimeout(()=>btn.textContent='Зберегти налаштування',1500)}
 (function(){
- const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');
- if(!window.UKRAINE_GEOJSON){document.getElementById('mapStatus').textContent='Географічні дані не завантажилися.';return}
- const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];
- function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}
- data.features.forEach(f=>visit(f.geometry.coordinates));
- const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;
- function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}
- function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}
- let selected=null;
- data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.addEventListener('click',()=>{if(!didDrag)select(f.properties.name,el)});layer.appendChild(el)});
- function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Офіційний статус не підключено. Перевіряй повідомлення місцевої влади.'}
- let tx=0,ty=0,z=1,drag=null,didDrag=false,zoomLabel=document.getElementById('zoomLevel'),maxZoom=Number(localStorage.getItem('air_zoomLimit')||6);
- const bounds=layer.getBBox();
- function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
- function apply(){const minX=Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z),minY=Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%'}
- window.applyMapZoomLimit=function(v){maxZoom=Number(v)||6;z=Math.min(z,maxZoom);apply()};
- function zoom(k){const prev=z;z=clamp(z*k,1,maxZoom);const cx=W/2,cy=H/2;tx=cx-(cx-tx)*(z/prev);ty=cy-(cy-ty)*(z/prev);apply()}
- document.getElementById('zoomIn').onclick=()=>zoom(1.25);
- document.getElementById('zoomOut').onclick=()=>zoom(.8);
- document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
- svg.addEventListener('pointerdown',e=>{if(localStorage.getItem('air_gestures')==='false')return;drag={x:e.clientX,y:e.clientY,tx,ty};didDrag=false;svg.setPointerCapture(e.pointerId)});
- svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)didDrag=true;if(!didDrag)return;const r=svg.getBoundingClientRect();tx=drag.tx+dx/r.width*W;ty=drag.ty+dy/r.height*H;apply()});
- function end(){if(drag)setTimeout(()=>didDrag=false,100);drag=null}
- svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
- svg.addEventListener('wheel',e=>{if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
- window.addEventListener('resize',apply);apply();
-})();
-</script></body></html>
+const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');
+if(!window.UKRAINE_GEOJSON){document.getElementById('mapStatus').textContent='Географічні дані не завантажилися.';return}
+const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];
+function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}
+data.features.forEach(f=>visit(f.geometry.coordinates));
+const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;
+function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}
+function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}
+let selected=null;
+data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.dataset.name=f.properties.name;el.addEventListener('click',()=>{if(didDrag)return;select(f.properties.name,el)});layer.appendChild(el)});
+function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Офіційний статус не підключено. Перевіряй повідомлення місцевої влади.'}
+let tx=0,ty=0,z=1,drag=null,didDrag=false,zoomLabel=document.getElementById('zoomLevel'),maxZoom=Number(localStorage.getItem('air_zoomLimit')||6);
+const bounds=layer.getBBox();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function apply(){
+ const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
+ const minX= Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z);
+ const minY= Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);
+ tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);
+ layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
+ if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
+}
+function zoom(k){const old=z;z=clamp(z*k,1,maxZoom);const cx=W/2,cy=H/2;tx=cx-(cx-tx)*(z/old);ty=cy-(cy-ty)*(z/old);apply()}
+document.getElementById('zoomIn').onclick=()=>zoom(1.25);
+document.getElementById('zoomOut').onclick=()=>zoom(.8);
+document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
+svg.addEventListener('pointerdown',e=>{if(localStorage.getItem('air_gestures')==='false')return;drag={x:e.clientX,y:e.clientY,tx,ty};didDrag=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag||localStorage.getItem('air_gestures')==='false')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)didDrag=true;if(!didDrag)return;const r=svg.getBoundingClientRect();tx=drag.tx+dx/r.width*W;ty=drag.ty+dy/r.height*H;apply()});
+function end(){if(drag){setTimeout(()=>didDrag=false,80)}drag=null}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('wheel',e=>{if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
+window.addEventListener('resize',apply);apply();
+})();</script></body></html>
