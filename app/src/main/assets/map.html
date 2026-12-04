@@ -1,137 +1,104 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0b1220">
-<title>AIR-Radar — карта областей</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1220"><title>AIR-Radar</title>
 <style>
-:root{color-scheme:dark;font-family:Roboto,"Arial",sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1220;color:#eef4ff}
-#root{position:relative;width:100%;height:100%;min-height:260px;background:radial-gradient(ellipse at 50% 42%,#182a40 0%,#0b1220 72%)}
-#map{width:100%;height:100%;display:block;touch-action:none}
-.region{fill:#52647b;stroke:#a8b7ca;stroke-width:1.25;vector-effect:non-scaling-stroke;fill-rule:evenodd;transition:fill .18s ease,stroke .18s ease}
-.region.alert{fill:#e34d59}
-.region.calm{fill:#239b70}
-.region.unknown{fill:#52647b}
-.region.selected{stroke:#fff;stroke-width:2.8}
-.region:active{filter:brightness(1.2)}
-#kyivCity{fill:#52647b;stroke:#dbe7f7;stroke-width:1.5;vector-effect:non-scaling-stroke}
-#kyivCity.alert{fill:#e34d59}#kyivCity.calm{fill:#239b70}
-#controls{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:7px}
-.ctrl{width:38px;height:38px;border:1px solid #42536a;border-radius:11px;background:#17263a;color:#f3f7ff;font-size:22px;line-height:1}
-#detail{position:absolute;left:12px;right:12px;bottom:10px;padding:12px 14px;border:1px solid #34465e;border-radius:15px;background:rgba(13,25,41,.94);box-shadow:0 8px 28px #0007;backdrop-filter:blur(8px)}
-#detailTitle{font-size:15px;font-weight:700;margin:0 0 4px}
-#detailStatus{font-size:13px;color:#b9c7d8}
-#legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:#b8c5d5}
-.legendItem{display:flex;align-items:center;gap:5px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.dot.alert{background:#e34d59}.dot.calm{background:#239b70}.dot.unknown{background:#8291a5}
-#credit{position:absolute;top:13px;left:12px;font-size:9px;color:#9aabc0;background:#101d2eaa;padding:5px 7px;border-radius:7px}
+:root{color-scheme:dark;font-family:Roboto,"Arial",sans-serif;--bg:#0b1220;--panel:#131f30;--panel2:#19283c;--line:#293b52;--muted:#91a2b8;--text:#f1f5fb;--blue:#4389ff;--green:#42b983;--red:#ed5964}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+#app{height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#172a43 0%,var(--bg) 48%)}
+header{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #ffffff0b}
+.brand{font-size:18px;font-weight:800;letter-spacing:.5px}.brand b{color:var(--blue)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-top:2px}
+.header-icon{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#dce8f7;font-size:17px}
+main{flex:1;min-height:0;overflow:auto;padding:16px 15px 20px}
+.page{display:none}.page.active{display:block}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase;font-weight:700;margin:3px 0 12px}
+.card{background:linear-gradient(145deg,#17263a,#111d2d);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 8px 24px #0002}
+.hero{padding:19px 17px 17px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-65px;background:#4389ff12}
+.status-row{display:flex;align-items:center;gap:13px}.status-icon{width:54px;height:54px;border-radius:17px;background:#4389ff20;color:#75aaff;display:grid;place-items:center;font-size:29px;font-weight:800}
+.status-title{font-size:21px;font-weight:800;line-height:1.15}.status-desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#27384e;color:#b9c8da;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.4px;margin-top:14px}
+.pill.demo{background:#49391d;color:#f4c879}.dot{width:6px;height:6px;border-radius:50%;background:#e5ae4c}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.section-head strong{font-size:14px}.text-btn{border:0;background:none;color:#79aaff;font-size:12px;font-weight:700}
+.location{display:flex;align-items:center;justify-content:space-between;gap:10px}.location small,.muted{color:var(--muted);font-size:11px}.location strong{display:block;font-size:15px;margin-top:4px}
+.row-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#142236;border:1px solid #263950;border-radius:14px;margin-bottom:8px}
+.row-icon{width:37px;height:37px;display:grid;place-items:center;background:#20334c;border-radius:12px;font-size:17px;flex:none}.row-main{flex:1;min-width:0}.row-main strong{font-size:13px;display:block}.row-main small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.chev{color:#8295ac;font-size:20px}
+.nav{height:65px;flex:none;display:flex;justify-content:space-around;align-items:center;padding:4px 5px max(4px,env(safe-area-inset-bottom));background:#0e1928;border-top:1px solid #29394e}
+.nav button{border:0;background:none;color:#8293a9;min-width:60px;height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px}
+.nav button span{font-size:19px;line-height:20px}.nav button.active{color:#77aaff}.nav button.active span{filter:drop-shadow(0 0 7px #4389ff66)}
+#mapRoot{position:relative;height:calc(100vh - 165px);min-height:360px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#182a40 0%,#0b1220 72%)}
+#map{width:100%;height:100%;display:block;touch-action:none}.region{fill:#53657c;stroke:#a8b7ca;stroke-width:1.25;vector-effect:non-scaling-stroke;fill-rule:evenodd}.region.alert{fill:#e34d59}.region.calm{fill:#239b70}.region.unknown{fill:#53657c}.region.selected{stroke:white;stroke-width:2.8}
+#mapDetail{position:absolute;left:10px;right:10px;bottom:10px;background:#101d2eee;border:1px solid #34465e;border-radius:13px;padding:10px 12px;font-size:12px}
+.map-controls{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.map-controls button{width:35px;height:35px;border-radius:10px;border:1px solid var(--line);background:#17263a;color:white;font-size:20px}
+.region-list{display:flex;flex-direction:column;gap:7px}.region-item{display:flex;align-items:center;padding:12px;background:#142236;border:1px solid #263950;border-radius:13px;gap:10px}.region-item .rname{flex:1;font-size:13px}.region-item .rstate{font-size:10px;color:var(--muted)}.check{width:18px;height:18px;accent-color:var(--blue)}
+.setting-group{margin-bottom:18px}.setting-title{font-size:12px;color:#8fa3bb;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:0 2px 9px}.setting{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid #29394c}.setting:first-of-type{border-radius:13px 13px 0 0}.setting:last-child{border-bottom:0;border-radius:0 0 13px 13px}.setting-wrap{background:#142236;border:1px solid #263950;border-radius:13px;overflow:hidden}.setting .info{flex:1}.setting strong{font-size:13px;display:block}.setting small{font-size:10px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+.switch{width:42px;height:24px;position:relative;flex:none}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:20px;background:#45566b;transition:.2s}.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch input:checked+.slider{background:#367be5}.switch input:checked+.slider:before{transform:translateX(18px)}
+select{background:#203149;color:#edf4ff;border:1px solid #3b506b;border-radius:9px;padding:8px 9px;font-size:11px;max-width:130px}
+.action{width:100%;padding:13px;border-radius:12px;border:1px solid #3b5f91;background:#1b3555;color:#cfe2ff;font-weight:700;font-size:12px;margin-top:8px}
+.about-logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#4389ff,#2453a4);display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:12px}
+.footer-note{font-size:10px;line-height:1.5;color:#7f91a8;margin:12px 3px}
 </style>
 </head>
-<body>
-<div id="root">
-  <svg id="map" viewBox="0 0 1000 650" role="img" aria-label="Карта областей України">
-    <g id="mapLayer"></g>
-  </svg>
-  <div id="credit">Геодані: OpenStreetMap · ODbL 1.0</div>
-  <div id="controls">
-    <button class="ctrl" id="zoomIn" aria-label="Збільшити">+</button>
-    <button class="ctrl" id="zoomOut" aria-label="Зменшити">−</button>
-    <button class="ctrl" id="reset" aria-label="Скинути масштаб">⌂</button>
-  </div>
-  <div id="detail">
-    <div id="detailTitle">Карта областей України</div>
-    <div id="detailStatus">Натисни на область, щоб переглянути її статус.</div>
-    <div id="legend">
-      <span class="legendItem"><i class="dot alert"></i>Тривога</span>
-      <span class="legendItem"><i class="dot calm"></i>Спокій</span>
-      <span class="legendItem"><i class="dot unknown"></i>Немає даних</span>
-    </div>
-  </div>
+<body><div id="app">
+<header><div><div class="brand">AIR-<b>RADAR</b></div><div class="sub">CIVIL ALERT SYSTEM</div></div><button class="header-icon" onclick="showPage('settings')" aria-label="Налаштування">⚙</button></header>
+<main>
+<section id="home" class="page active">
+<div class="eyebrow">Головна · огляд безпеки</div>
+<div class="card hero">
+<div class="status-row"><div class="status-icon">✓</div><div><div class="status-title">Статус очікує даних</div><div class="status-desc">Підключи офіційне джерело, щоб бачити актуальний стан тривог.</div></div></div>
+<div class="pill demo"><i class="dot"></i> ДЕМО-РЕЖИМ · НЕ Є ДАНИМИ В РЕАЛЬНОМУ ЧАСІ</div>
 </div>
+<div class="section-head"><strong>Мій регіон</strong><button class="text-btn" onclick="showPage('regions')">Змінити →</button></div>
+<div class="card location"><div><small>Обрана область</small><strong id="homeRegion">Не вибрано</strong><small id="homeCity">Додай свій регіон у налаштуваннях</small></div><div class="row-icon">⌖</div></div>
+<div class="section-head"><strong>Швидкий доступ</strong></div>
+<div class="row-card" onclick="showPage('map')"><div class="row-icon">▧</div><div class="row-main"><strong>Карта України</strong><small>Перегляд статусів областей</small></div><div class="chev">›</div></div>
+<div class="row-card" onclick="showPage('regions')"><div class="row-icon">☷</div><div class="row-main"><strong>Список областей</strong><small>Обрати регіони для спостереження</small></div><div class="chev">›</div></div>
+<div class="row-card" onclick="showPage('settings')"><div class="row-icon">⚙</div><div class="row-main"><strong>Сповіщення та звук</strong><small>Параметри майбутніх оповіщень</small></div><div class="chev">›</div></div>
+<div class="footer-note">AIR-Radar не замінює офіційні канали оповіщення. Під час небезпеки дотримуйся повідомлень місцевої влади та прямуй до укриття.</div>
+</section>
+<section id="mapPage" class="page"><div class="eyebrow">Інтерактивна карта</div><div id="mapRoot"><svg id="map" viewBox="0 0 1000 650" aria-label="Карта областей України"><g id="mapLayer"></g></svg><div class="map-controls"><button id="zoomIn">+</button><button id="zoomOut">−</button><button id="reset">⌂</button></div><div id="mapDetail"><b id="mapTitle">Карта областей України</b><div id="mapStatus" class="muted" style="margin-top:4px">Обери область, щоб переглянути її статус.</div></div></div></section>
+<section id="regions" class="page"><div class="eyebrow">Мої регіони</div><div class="card"><strong style="font-size:15px">Обери області для спостереження</strong><p class="muted">Вибраний регіон відображатиметься на головному екрані. Статуси зараз недоступні в деморежимі.</p></div><div id="regionList" class="region-list"></div></section>
+<section id="settings" class="page"><div class="eyebrow">Параметри застосунку</div>
+<div class="setting-group"><div class="setting-title">Оповіщення</div><div class="setting-wrap">
+<div class="setting"><div class="info"><strong>Push-сповіщення</strong><small>Дозволити повідомлення про офіційні зміни статусу</small></div><label class="switch"><input id="notify" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Звукове сповіщення</strong><small>Звук разом із повідомленням</small></div><label class="switch"><input id="sound" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Вібрація</strong><small>Вібраційний сигнал під час сповіщення</small></div><label class="switch"><input id="vibrate" type="checkbox"><span class="slider"></span></label></div>
+</div></div>
+<div class="setting-group"><div class="setting-title">Голосові повідомлення</div><div class="setting-wrap">
+<div class="setting"><div class="info"><strong>Голосове оголошення</strong><small>Озвучувати текст сповіщення через синтез мовлення Android</small></div><label class="switch"><input id="voice" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Голос</strong><small>Доступність чоловічого або жіночого голосу залежить від рушія мовлення телефона</small></div><select id="voiceType"><option value="default">За замовчуванням</option><option value="female">Жіночий</option><option value="male">Чоловічий</option></select></div>
+</div></div>
+<div class="setting-group"><div class="setting-title">Оновлення</div><div class="setting-wrap">
+<div class="setting"><div class="info"><strong>Автоматичне оновлення</strong><small>Оновлювати офіційні статуси у фоновому режимі</small></div><label class="switch"><input id="auto" type="checkbox"><span class="slider"></span></label></div>
+<div class="setting"><div class="info"><strong>Інтервал оновлення</strong><small>Бажана частота перевірки</small></div><select id="interval"><option value="1">Щохвилини</option><option value="3">Кожні 3 хв</option><option value="5">Кожні 5 хв</option><option value="10">Кожні 10 хв</option></select></div>
+</div></div>
+<button class="action" onclick="saveSettings()">Зберегти налаштування</button>
+<p class="footer-note">Зараз це налаштування інтерфейсу. Реальні push-повідомлення, системна сирена та голосові оголошення запрацюють після підключення перевіреного джерела й Android-служби сповіщень.</p>
+</section>
+<section id="about" class="page"><div class="eyebrow">Інформація</div><div class="card"><div class="about-logo">A</div><div style="font-size:20px;font-weight:800">AIR-Radar</div><div class="muted" style="margin-top:5px">Цивільний інформаційний застосунок</div><div class="pill demo">ВЕРСІЯ 1.1 · РОЗРОБКА</div><p style="font-size:13px;line-height:1.6;color:#c2cfdf;margin-top:18px">Застосунок створений для зручного перегляду офіційних повідомлень про повітряні тривоги та інших цивільних оповіщень на рівні областей України.</p></div>
+<div class="row-card"><div class="row-icon">ℹ</div><div class="row-main"><strong>Джерело даних</strong><small>Офіційний сервіс оповіщень — буде вказаний після інтеграції</small></div></div>
+<div class="row-card"><div class="row-icon">⌖</div><div class="row-main"><strong>Географічні дані</strong><small>Межі областей · OpenStreetMap · ODbL 1.0</small></div></div>
+<div class="row-card"><div class="row-icon">🛡</div><div class="row-main"><strong>Важливо</strong><small>Не замінює сирени, офіційні сповіщення та вказівки служб</small></div></div>
+<div class="footer-note">Розробка AIR-Radar · Інтерфейс створюється на основі відкритих геоданих. Статуси не показуються як реальні, доки джерело не підключено.</div></section>
+</main>
+<nav class="nav">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Головна</button>
+<button data-page="map" onclick="showPage('map')"><span>▧</span>Карта</button>
+<button data-page="regions" onclick="showPage('regions')"><span>☷</span>Області</button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Налаштування</button>
+<button data-page="about" onclick="showPage('about')"><span>ⓘ</span>Про нас</button>
+</nav></div>
 <script src="map-data.js"></script>
 <script>
-(function(){
-  const svg=document.getElementById('map'), layer=document.getElementById('mapLayer');
-  const data=window.UKRAINE_GEOJSON;
-  const NS='http://www.w3.org/2000/svg';
-  const W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180);
-  const coords=[];
-  function visit(v){if(typeof v[0]==='number'){coords.push(v)}else v.forEach(visit)}
-  data.features.forEach(f=>visit(f.geometry.coordinates));
-  const xs=coords.map(p=>p[0]*cos), ys=coords.map(p=>p[1]);
-  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY));
-  const offsetX=(W-(maxX-minX)*scale)/2, offsetY=(H-(maxY-minY)*scale)/2;
-  function project(p){return [offsetX+(p[0]*cos-minX)*scale,offsetY+(maxY-p[1])*scale]}
-  function ringToPath(ring){
-    return ring.map((p,i)=>{const q=project(p);return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z';
-  }
-  const featureByIso={};
-  data.features.forEach(f=>{
-    const iso=f.properties.iso, name=f.properties.name;
-    featureByIso[iso]=f;
-    const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates];
-    const path=document.createElementNS(NS,'path');
-    path.setAttribute('d',polys.map(poly=>poly.map(ringToPath).join(' ')).join(' '));
-    path.setAttribute('class','region unknown');
-    path.setAttribute('data-iso',iso);
-    path.addEventListener('click',()=>selectRegion(iso,name,path));
-    layer.appendChild(path);
-  });
-  const kyiv=project([30.5234,50.4501]);
-  const kyivDot=document.createElementNS(NS,'circle');
-  kyivDot.setAttribute('id','kyivCity');kyivDot.setAttribute('cx',kyiv[0]);kyivDot.setAttribute('cy',kyiv[1]);kyivDot.setAttribute('r','5');
-  kyivDot.setAttribute('data-iso','UA-30');layer.appendChild(kyivDot);
-  kyivDot.addEventListener('click',()=>selectRegion('UA-30','м. Київ',kyivDot));
-  let statuses={},selected=null;
-  function statusText(s){return s==='alert'?'Оголошено повітряну тривогу':s==='calm'?'За останніми отриманими даними тривоги немає':'Немає даних — API ще не підключено або статус не отримано'}
-  function selectRegion(iso,name,node){
-    if(selected)selected.classList.remove('selected');
-    selected=node;node.classList.add('selected');
-    const s=statuses[iso]||'unknown';
-    document.getElementById('detailTitle').textContent=name;
-    document.getElementById('detailStatus').textContent=statusText(s);
-  }
-  window.setRegionStatuses=function(next){
-    statuses=next||{};
-    layer.querySelectorAll('.region').forEach(el=>{
-      const s=statuses[el.dataset.iso]||'unknown';
-      el.setAttribute('class','region '+s+(el===selected?' selected':''));
-    });
-    const ks=statuses['UA-30']||'unknown';
-    kyivDot.setAttribute('class',ks+(selected===kyivDot?' selected':''));
-    if(selected){
-      const iso=selected.dataset.iso;
-      const f=featureByIso[iso];
-      selectRegion(iso,iso==='UA-30'?'м. Київ':(f?.properties.name||'Область'),selected);
-    }
-  };
-  let tx=0,ty=0,z=1,drag=null;
-  function apply(){layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')')}
-  function zoom(factor,cx=W/2,cy=H/2){
-    const old=z;z=Math.max(1,Math.min(5,z*factor));
-    const k=z/old;tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;apply();
-  }
-  document.getElementById('zoomIn').onclick=()=>zoom(1.25);
-  document.getElementById('zoomOut').onclick=()=>zoom(.8);
-  document.getElementById('reset').onclick=()=>{tx=0;ty=0;z=1;apply()};
-  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)},{passive:false});
-  let pointers=new Map(),lastDistance=0,lastMid=null;
-  svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)drag={x:e.clientX,y:e.clientY,tx,ty};if(pointers.size===2){const a=[...pointers.values()];lastDistance=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);lastMid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};drag=null}});
-  svg.addEventListener('pointermove',e=>{
-    if(!pointers.has(e.pointerId))return;
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    const r=svg.getBoundingClientRect();
-    if(pointers.size===1&&drag){tx=drag.tx+(e.clientX-drag.x)/r.width*W;ty=drag.ty+(e.clientY-drag.y)/r.height*H;apply()}
-    if(pointers.size===2){const a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};if(lastDistance){const c={x:(mid.x-r.left)/r.width*W,y:(mid.y-r.top)/r.height*H};zoom(d/lastDistance,c.x,c.y)}lastDistance=d;lastMid=mid}
-  });
-  function endPointer(e){pointers.delete(e.pointerId);if(pointers.size<2)lastDistance=0;if(pointers.size===0)drag=null}
-  svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
-})();
-</script>
-</body>
-</html>
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p==='map'?'mapPage':p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='map')setTimeout(()=>window.dispatchEvent(new Event('resize')),30)}
+const names=['Вінницька область','Волинська область','Дніпропетровська область','Донецька область','Житомирська область','Закарпатська область','Запорізька область','Івано-Франківська область','Київська область','Кіровоградська область','Луганська область','Львівська область','Миколаївська область','Одеська область','Полтавська область','Рівненська область','Сумська область','Тернопільська область','Харківська область','Херсонська область','Хмельницька область','Черкаська область','Чернівецька область','Чернігівська область','м. Київ'];
+let chosen=localStorage.getItem('airRegion')||'';
+const regionList=document.getElementById('regionList');
+names.forEach(n=>{const row=document.createElement('label');row.className='region-item';row.innerHTML='<span class="rname">'+n+'</span><span class="rstate">Немає даних</span><input class="check" type="radio" name="myregion" value="'+n.replace(/"/g,'&quot;')+'">';const input=row.querySelector('input');input.checked=n===chosen;input.addEventListener('change',()=>{chosen=n;localStorage.setItem('airRegion',n);updateHomeRegion()});regionList.appendChild(row)});
+function updateHomeRegion(){document.getElementById('homeRegion').textContent=chosen||'Не вибрано';document.getElementById('homeCity').textContent=chosen?'Обрана область для відображення':'Додай свій регіон у списку областей'}
+updateHomeRegion();
+['notify','sound','vibrate','voice','auto'].forEach(id=>{document.getElementById(id).checked=localStorage.getItem('air_'+id)==='true'});
+document.getElementById('voiceType').value=localStorage.getItem('air_voiceType')||'default';document.getElementById('interval').value=localStorage.getItem('air_interval')||'3';
+function saveSettings(){['notify','sound','vibrate','voice','auto'].forEach(id=>localStorage.setItem('air_'+id,document.getElementById(id).checked));localStorage.setItem('air_voiceType',document.getElementById('voiceType').value);localStorage.setItem('air_interval',document.getElementById('interval').value);const b=document.querySelector('.action');b.textContent='Збережено ✓';setTimeout(()=>b.textContent='Зберегти налаштування',1500)}
+(function(){const svg=document.getElementById('map'),layer=document.getElementById('mapLayer');if(!window.UKRAINE_GEOJSON)return;const data=window.UKRAINE_GEOJSON,NS='http://www.w3.org/2000/svg',W=1000,H=650,pad=34,cos=Math.cos(49*Math.PI/180),coords=[];function visit(v){if(typeof v[0]==='number')coords.push(v);else v.forEach(visit)}data.features.forEach(f=>visit(f.geometry.coordinates));const xs=coords.map(p=>p[0]*cos),ys=coords.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY)),ox=(W-(maxX-minX)*scale)/2,oy=(H-(maxY-minY)*scale)/2;function proj(p){return[ox+(p[0]*cos-minX)*scale,oy+(maxY-p[1])*scale]}function path(r){return r.map((p,i)=>{const q=proj(p);return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ')+' Z'}let selected=null;data.features.forEach(f=>{const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates],el=document.createElementNS(NS,'path');el.setAttribute('d',polys.map(poly=>poly.map(path).join(' ')).join(' '));el.setAttribute('class','region unknown');el.addEventListener('click',()=>select(f.properties.name,el));layer.appendChild(el)});function select(n,el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');document.getElementById('mapTitle').textContent=n;document.getElementById('mapStatus').textContent='Статус недоступний у деморежимі — офіційне джерело ще не підключено.'}let tx=0,ty=0,z=1,drag=null;function apply(){layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')')}function zoom(k){z=Math.max(1,Math.min(5,z*k));apply()}document.getElementById('zoomIn').onclick=()=>zoom(1.25);document.getElementById('zoomOut').onclick=()=>zoom(.8);document.getElementById('reset').onclick=()=>{tx=ty=0;z=1;apply()};svg.addEventListener('pointerdown',e=>{if(e.target.closest('path'))return;drag={x:e.clientX,y:e.clientY,tx,ty};svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();tx=drag.tx+(e.clientX-drag.x)/r.width*W;ty=drag.ty+(e.clientY-drag.y)/r.height*H;apply()});function end(){drag=null}svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)})();
+</script></body></html>
