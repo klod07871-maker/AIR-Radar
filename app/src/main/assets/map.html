@@ -159,8 +159,9 @@ const bounds=layer.getBBox();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function apply(){
  const r=svg.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
- const minX= Math.min(0,W-(bounds.x+bounds.width*z)),maxX=Math.max(0,-bounds.x*z);
- const minY= Math.min(0,H-(bounds.y+bounds.height*z)),maxY=Math.max(0,-bounds.y*z);
+ const panRoom= z<=1.001 ? 70 : 0;
+ const minX= Math.min(0,W-(bounds.x+bounds.width*z))-panRoom,maxX=Math.max(0,-bounds.x*z)+panRoom;
+ const minY= Math.min(0,H-(bounds.y+bounds.height*z))-panRoom,maxY=Math.max(0,-bounds.y*z)+panRoom;
  tx=clamp(tx,minX,maxX);ty=clamp(ty,minY,maxY);
  layer.setAttribute('transform','translate('+tx+' '+ty+') scale('+z+')');
  if(zoomLabel)zoomLabel.textContent=Math.round(z*100)+'%';
@@ -171,34 +172,60 @@ document.getElementById('zoomOut').onclick=()=>zoom(.8);
 document.getElementById('reset').onclick=()=>{z=1;tx=ty=0;apply()};
 const pointers=new Map();let panStart=null,pinchStart=null,suppressClickUntil=0;
 function point(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function touchPoint(t){const r=svg.getBoundingClientRect();return{x:(t.clientX-r.left)/r.width*W,y:(t.clientY-r.top)/r.height*H}}
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function midpoint(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function beginPan(p){panStart={point:p,tx,ty};pinchStart=null}
+function beginPinch(){
+ const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);
+ pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),z,anchorX:(mid.x-tx)/z,anchorY:(mid.y-ty)/z};panStart=null;
+}
+function movePointers(){
+ if(pointers.size>=2){
+  const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);
+  if(!pinchStart)beginPinch();
+  z=clamp(pinchStart.z*distance(pts[0],pts[1])/pinchStart.distance,1,maxZoom);
+  tx=mid.x-pinchStart.anchorX*z;ty=mid.y-pinchStart.anchorY*z;apply();
+  didDrag=true;suppressClickUntil=Date.now()+500;
+ }else if(pointers.size===1&&panStart){
+  const p=[...pointers.values()][0],dx=p.x-panStart.point.x,dy=p.y-panStart.point.y;
+  if(Math.abs(dx)+Math.abs(dy)>1){didDrag=true;suppressClickUntil=Date.now()+500}
+  tx=panStart.tx+dx;ty=panStart.ty+dy;apply();
+ }
+}
+function addPointer(id,p){
+ pointers.set(id,p);didDrag=false;
+ if(pointers.size===1)beginPan(p);
+ else if(pointers.size===2){beginPinch();didDrag=true;suppressClickUntil=Date.now()+500}
+}
+function removePointer(id){
+ pointers.delete(id);
+ if(pointers.size===1)beginPan([...pointers.values()][0]);
+ else if(!pointers.size){panStart=null;pinchStart=null;setTimeout(()=>{if(Date.now()>suppressClickUntil)didDrag=false},550)}
+}
 svg.addEventListener('pointerdown',e=>{
  if(localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();svg.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));didDrag=false;
- if(pointers.size===1){const p=pointers.get(e.pointerId);panStart={point:p,tx,ty}}
- else if(pointers.size===2){const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),z,anchorX:(mid.x-tx)/z,anchorY:(mid.y-ty)/z};panStart=null;didDrag=true;suppressClickUntil=Date.now()+500}
+ e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ addPointer(e.pointerId,point(e));
 });
 svg.addEventListener('pointermove',e=>{
  if(!pointers.has(e.pointerId)||localStorage.getItem('air_gestures')==='false')return;
- e.preventDefault();pointers.set(e.pointerId,point(e));
- if(pointers.size>=2){
-  const pts=[...pointers.values()],mid=midpoint(pts[0],pts[1]);
-  if(!pinchStart)pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),z,anchorX:(mid.x-tx)/z,anchorY:(mid.y-ty)/z};
-  z=clamp(pinchStart.z*distance(pts[0],pts[1])/pinchStart.distance,1,maxZoom);
-  tx=mid.x-pinchStart.anchorX*z;ty=mid.y-pinchStart.anchorY*z;apply();didDrag=true;suppressClickUntil=Date.now()+500;
- }else if(panStart){
-  const p=pointers.get(e.pointerId),dx=p.x-panStart.point.x,dy=p.y-panStart.point.y;
-  if(Math.abs(dx)+Math.abs(dy)>2){didDrag=true;suppressClickUntil=Date.now()+500}
-  tx=panStart.tx+dx;ty=panStart.ty+dy;apply();
- }
+ e.preventDefault();pointers.set(e.pointerId,point(e));movePointers();
 });
-function endPointer(e){
- pointers.delete(e.pointerId);
- if(pointers.size===1){const entry=[...pointers.entries()][0];panStart={point:entry[1],tx,ty};pinchStart=null}
- else if(pointers.size===0){panStart=null;pinchStart=null;setTimeout(()=>{if(Date.now()>suppressClickUntil)didDrag=false},550)}
-}
-svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);svg.addEventListener('lostpointercapture',endPointer);
+svg.addEventListener('pointerup',e=>removePointer(e.pointerId));
+svg.addEventListener('pointercancel',e=>removePointer(e.pointerId));
+svg.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))removePointer(e.pointerId)});
+svg.addEventListener('touchstart',e=>{
+ if(localStorage.getItem('air_gestures')==='false')return;
+ e.preventDefault();for(const t of e.changedTouches)addPointer('t'+t.identifier,touchPoint(t));
+},{passive:false});
+svg.addEventListener('touchmove',e=>{
+ if(localStorage.getItem('air_gestures')==='false')return;
+ e.preventDefault();for(const t of e.changedTouches){const id='t'+t.identifier;if(pointers.has(id))pointers.set(id,touchPoint(t))}movePointers();
+},{passive:false});
+function endTouches(e){for(const t of e.changedTouches)removePointer('t'+t.identifier)}
+svg.addEventListener('touchend',endTouches,{passive:false});
+svg.addEventListener('touchcancel',endTouches,{passive:false});
 svg.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}},true);
 svg.addEventListener('wheel',e=>{if(localStorage.getItem('air_gestures')==='false')return;e.preventDefault();const p=point(e),old=z;z=clamp(z*(e.deltaY<0?1.12:.89),1,maxZoom);tx=p.x-(p.x-tx)*(z/old);ty=p.y-(p.y-ty)*(z/old);apply()},{passive:false});
 window.addEventListener('resize',apply);apply();
