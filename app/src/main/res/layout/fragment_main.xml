@@ -1,51 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/refresh_layout"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:swipeRefreshLayoutProgressSpinnerBackgroundColor="@color/calm">
-
-    <LinearLayout
+    android:background="#0b1220">
+    <WebView
+        android:id="@+id/map_web_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="8dp">
-
-            <TextView
-                style="@style/BigText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="AIR-Radar" />
-
-            <TextView
-                android:id="@+id/tv_refresh_date"
-                style="@style/MainText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ДЕМО-РЕЖИМ · API не подключён"
-                android:textColor="@color/noInfo" />
-        </LinearLayout>
-
-        <WebView
-            android:id="@+id/map_web_view"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="#0b1220" />
-
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/fr_settings"
-            android:name="com.perpetio.alertapp.fragments.SettingsFragment"
-            android:layout_width="match_parent"
-            android:layout_height="280dp"
-            tools:layout="@layout/fragment_settings" />
-    </LinearLayout>
-</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        android:background="#0b1220" />
+</FrameLayout>
