@@ -7,27 +7,18 @@ import android.webkit.WebViewClient
 import com.perpetio.alertapp.databinding.FragmentMainBinding
 
 class MainFragment : BaseFragment<FragmentMainBinding>() {
-
-    override fun getViewBinding(): FragmentMainBinding {
-        return FragmentMainBinding.inflate(layoutInflater)
-    }
+    override fun getViewBinding(): FragmentMainBinding = FragmentMainBinding.inflate(layoutInflater)
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         binding.mapWebView.apply {
             settings.javaScriptEnabled = true
-            settings.domStorageEnabled = false
+            settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
             webViewClient = WebViewClient()
             loadUrl("file:///android_asset/map.html")
-        }
-
-        binding.refreshLayout.setOnRefreshListener {
-            binding.mapWebView.reload()
-            binding.refreshLayout.isRefreshing = false
         }
     }
 
