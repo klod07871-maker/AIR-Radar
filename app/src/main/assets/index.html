@@ -78,6 +78,7 @@ input,select{font:inherit;color:inherit}
 .legend{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:2;flex-wrap:wrap;right:64px}
 .legend span{font-size:11px;font-weight:700;padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);display:flex;align-items:center;gap:7px}
 .legend i{width:9px;height:9px;border-radius:3px}
+.live-summary{position:absolute;left:12px;top:76px;z-index:2;max-width:calc(100% - 24px);padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);font-size:11px;font-weight:700;color:var(--text)}
 .counter{position:absolute;left:12px;top:12px;z-index:2;background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:10px 13px;box-shadow:0 6px 22px rgba(0,0,0,.2);display:flex;gap:18px}
 .counter b{font-size:19px;color:var(--alert);display:block;line-height:1.1}
 .counter span{font-size:10.5px;color:var(--muted);font-weight:600}
@@ -260,6 +261,7 @@ input,select{font:inherit;color:inherit}
       <div class="mapwrap" id="mapwrap">
         <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="vp"><g id="gU"></g><g id="gK"></g><g id="gO"></g><path id="mineHl" class="hl"/><path id="selHl" class="hl"/><g id="gLO"></g><g id="gLR"></g><g id="gLK"></g><g id="gT"></g></g></svg>
         <div class="counter"><div><b class="mono" id="cntO">0</b><span data-i="cntO">областей</span></div><div><b class="mono" id="cntR">0</b><span data-i="cntR">районів</span></div></div>
+        <div class="live-summary" id="liveSummary">Завантаження статусів…</div>
         <div class="mapctl">
           <button id="zin" aria-label="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
           <button id="zout" aria-label="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -540,6 +542,7 @@ $("#sheet").addEventListener("touchend",e=>{if(sy0!==null&&e.changedTouches[0].c
 function paint(){
   G.U.forEach(u=>u.el.classList.toggle("al",!!ST[u.id]?.al));G.K.forEach(k=>k.el.classList.toggle("al",!!ST[k.id]?.al));
   const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
+  const summary=$("#liveSummary");if(summary)summary.textContent=!dataReady?(S.lang==="en"?"Loading official alert statuses…":"Завантаження офіційних статусів…"):feedError?(S.lang==="en"?"Status feed unavailable — check official alerts":"Дані недоступні — перевір офіційні сигнали"):(S.lang==="en"?`Active now: ${oa} regions · ${ra} districts`:`Зараз тривога: ${oa} областей · ${ra} районів`);
   const u=U[S.mine],s=ST[u.id],c=$("#mycard");c.className="mycard"+(s.al?" alert":"");
   $("#myName").textContent=nm(u);
   hl();fillSheet();if($("#s-reg").classList.contains("on"))renderList();if($("#s-stat").classList.contains("on"))renderStats();
@@ -618,8 +621,8 @@ $("#vol").value=S.vol;$("#vol").oninput=e=>{S.vol=+e.target.value;save();if(sire
 
 function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
   const region=U[id]||G.K.find(k=>k.id===id);if(!region)return;
-  if(start&&S.nAlert){toast(t("alertIn")(nm(region)),true);if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
-  if(!start&&S.nClear){toast(t("clearIn")(nm(region)))}}
+  if(start&&S.nAlert){const title=t("alertIn")(nm(region));toast(title,true);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Follow official safety instructions.":"Дотримуйся офіційних сигналів безпеки.");if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
+  if(!start&&S.nClear){const title=t("clearIn")(nm(region));toast(title);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Check official sources for updates.":"Перевір офіційні джерела для оновлень.")}}
 
 function updateFeedUI(){
   const pill=$("#modePill"),notice=$("#feedNotice");
@@ -738,7 +741,7 @@ function fillSelects(){const so=$("#setObl"),sr=$("#setRay");so.innerHTML="";
   so.value=U[S.mine].o;sr.innerHTML="";O[so.value].units.forEach(u=>{const op=document.createElement("option");op.value=u.id;op.textContent=nm(u);sr.appendChild(op)});sr.value=S.mine}
 $("#setObl").onchange=e=>{S.mine=O[e.target.value].units[0].id;save();refreshAll();toast(t("saved"))};
 $("#setRay").onchange=e=>{S.mine=e.target.value;save();refreshAll();toast(t("saved"))};
-$$("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox"){el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;save();applyPrefs()}}else{el.value=S[k];el.onchange=()=>{S[k]=el.value;save();applyPrefs();toast(t("saved"))}}});
+$("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox"){el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;save();applyPrefs();if(k==="nAlert"&&el.checked&&window.AndroidBridge)AndroidBridge.requestNotificationPermission()}}else{el.value=S[k];el.onchange=()=>{S[k]=el.value;save();applyPrefs();toast(t("saved"))}}});
 $("#resetBtn").onclick=()=>{S={...DEF,fav:[...DEF.fav]};save();$$("[data-k]").forEach(el=>el.type==="checkbox"?el.checked=!!S[el.dataset.k]:el.value=S[el.dataset.k]);$("#vol").value=S.vol;applyPrefs();toast(t("resetDone"))};
 $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t("geoFail");return}
   navigator.geolocation.getCurrentPosition(p=>{const k=Math.cos(48.5*Math.PI/180),B=G.B;const x=(p.coords.longitude*k-B.minx)*B.s,y=(B.maxy-p.coords.latitude)*B.s;
