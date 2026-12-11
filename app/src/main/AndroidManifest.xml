@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application android:label="OralUA" android:icon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme" android:hardwareAccelerated="true" android:allowBackup="true">
         <activity android:name=".MainActivity" android:exported="true"
