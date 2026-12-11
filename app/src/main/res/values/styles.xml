@@ -1,17 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="MainText">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textStyle">bold</item>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
     </style>
-
-    <style name="BoldText" parent="MainText">
-        <item name="android:textSize">15sp</item>
-    </style>
-
-    <style name="BigText" parent="MainText">
-        <item name="android:textSize">18sp</item>
-    </style>
+    <color name="bg">#0A0C0F</color>
 </resources>

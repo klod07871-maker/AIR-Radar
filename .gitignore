@@ -1,13 +1,6 @@
-*.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.gradle/
+build/
+app/build/
 local.properties
-
-# API keys
-app/src/main/java/com/perpetio/alertapp/repository/Keys.kt
+*.iml
+.idea/
