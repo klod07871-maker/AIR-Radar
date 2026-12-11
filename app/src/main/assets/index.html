@@ -52,18 +52,19 @@ input,select{font:inherit;color:inherit}
 .mycard .tm b{display:block;font-size:15px}
 .mycard .tm span{font-size:11px;color:var(--muted)}
 
-.mapwrap{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden;background:var(--sea)}
+.mapwrap{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden;background:radial-gradient(ellipse at 52% 44%,rgba(56,112,150,.18),transparent 62%),linear-gradient(145deg,var(--sea),color-mix(in srgb,var(--sea) 78%,#101d2b))}
 .mapwrap svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;transform-origin:0 0;will-change:transform;overflow:visible;contain:layout}
 .moving .u.al{animation:none!important}
 .u{transition:none}
 #vp{transform-origin:0 0}
-.u{fill:var(--land);stroke:var(--rstroke);stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .4s}
-.u.al{fill:var(--alert-fill)}
+.u{fill:var(--land);stroke:var(--rstroke);stroke-width:.75;vector-effect:non-scaling-stroke;transition:fill .25s,stroke .25s}
+.u.al{fill:var(--alert-fill);stroke:color-mix(in srgb,var(--alert) 72%,white);stroke-width:1.05}
+.u:active{filter:brightness(1.14)}
 .animate .u.al{animation:breath 2.8s ease-in-out infinite}
 @keyframes breath{50%{opacity:.8}}
-.ob{fill:none;stroke:var(--ostroke);stroke-width:1.3;vector-effect:non-scaling-stroke;pointer-events:none}
-.kd{fill:transparent;stroke:var(--rstroke);stroke-width:.6;vector-effect:non-scaling-stroke}
-.kd.al{fill:var(--alert-fill)}
+.ob{fill:none;stroke:color-mix(in srgb,var(--ostroke) 82%,white);stroke-width:1.7;vector-effect:non-scaling-stroke;pointer-events:none}
+.kd{fill:transparent;stroke:var(--rstroke);stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill .25s}
+.kd.al{fill:var(--alert-fill);stroke:color-mix(in srgb,var(--alert) 72%,white);stroke-width:1.05}
 .hl{fill:none;stroke:var(--text);vector-effect:non-scaling-stroke;pointer-events:none}
 #mineHl{stroke-width:2.2}
 #selHl{stroke-width:2.6;stroke-dasharray:5 4}
@@ -71,12 +72,13 @@ input,select{font:inherit;color:inherit}
 .lbl.o{opacity:.9}
 .lbl.r{font-weight:600;opacity:.85}
 .mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
-.mapctl button{width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow)}
+.mapctl button{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--line) 80%,white);display:grid;place-items:center;box-shadow:0 5px 18px rgba(0,0,0,.2);transition:transform .15s,background .15s}
+.mapctl button:active{transform:scale(.94);background:var(--surface2)}
 .mapctl svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round}
 .legend{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:2;flex-wrap:wrap;right:64px}
-.legend span{font-size:11px;font-weight:700;padding:6px 9px;border-radius:9px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.legend span{font-size:11px;font-weight:700;padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);display:flex;align-items:center;gap:7px}
 .legend i{width:9px;height:9px;border-radius:3px}
-.counter{position:absolute;left:12px;top:12px;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 11px;box-shadow:var(--shadow);display:flex;gap:14px}
+.counter{position:absolute;left:12px;top:12px;z-index:2;background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:10px 13px;box-shadow:0 6px 22px rgba(0,0,0,.2);display:flex;gap:18px}
 .counter b{font-size:19px;color:var(--alert);display:block;line-height:1.1}
 .counter span{font-size:10.5px;color:var(--muted);font-weight:600}
 #gT .mk{cursor:pointer}
@@ -425,9 +427,10 @@ const M=60000;
 let dataReady=false,feedError=false,lastDataAt=0;
 const ST={};
 G.U.forEach(u=>ST[u.id]={al:false,since:Date.now(),today:0,week:0});
+G.K.forEach(k=>ST[k.id]={al:false,since:Date.now(),today:0,week:0});
 const PERM=[];
 function unitStatus(id){return ST[id].al}
-function oStat(o){const n=O[o].units.length,a=O[o].units.filter(u=>ST[u.id].al).length;return{a,n,s:a===0?"ok":a===n?"al":"pt"}}
+function oStat(o){const units=o==="UA80"?[...O[o].units,...G.K]:O[o].units,n=units.length,a=units.filter(u=>ST[u.id]?.al).length;return{a,n,s:a===0?"ok":a===n?"al":"pt"}}
 
 /* ---------- build map ---------- */
 const ns="http://www.w3.org/2000/svg",svg=$("#map"),vp=$("#vp"),wrap=$("#mapwrap");
@@ -535,8 +538,8 @@ $("#sheet").addEventListener("touchend",e=>{if(sy0!==null&&e.changedTouches[0].c
 
 /* ---------- paint ---------- */
 function paint(){
-  G.U.forEach(u=>u.el.classList.toggle("al",ST[u.id].al));G.K.forEach(k=>k.el.classList.toggle("al",ST.UA80.al));
-  const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id].al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
+  G.U.forEach(u=>u.el.classList.toggle("al",!!ST[u.id]?.al));G.K.forEach(k=>k.el.classList.toggle("al",!!ST[k.id]?.al));
+  const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
   const u=U[S.mine],s=ST[u.id],c=$("#mycard");c.className="mycard"+(s.al?" alert":"");
   $("#myName").textContent=nm(u);
   hl();fillSheet();if($("#s-reg").classList.contains("on"))renderList();if($("#s-stat").classList.contains("on"))renderStats();
@@ -614,8 +617,9 @@ setInterval(()=>{if(siren&&AC&&siren.oscs.length){/* auto-reset UI after end */}
 $("#vol").value=S.vol;$("#vol").oninput=e=>{S.vol=+e.target.value;save();if(siren)siren.master.gain.value=S.vol/100*.35};
 
 function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
-  if(start&&S.nAlert){toast(t("alertIn")(nm(U[id])),true);if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
-  if(!start&&S.nClear){toast(t("clearIn")(nm(U[id])))}}
+  const region=U[id]||G.K.find(k=>k.id===id);if(!region)return;
+  if(start&&S.nAlert){toast(t("alertIn")(nm(region)),true);if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
+  if(!start&&S.nClear){toast(t("clearIn")(nm(region)))}}
 
 function updateFeedUI(){
   const pill=$("#modePill"),notice=$("#feedNotice");
@@ -639,22 +643,21 @@ async function syncNeptunAlerts(){
     if(!response.ok)throw new Error("HTTP "+response.status);
     const payload=await response.json();
     if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
-    const next={};G.U.forEach(u=>next[u.id]=null);
+    const next={};G.U.forEach(u=>next[u.id]=null);G.K.forEach(k=>next[k.id]=null);
     payload.oblasts.forEach(item=>{
       const o=G.O.find(x=>isOblastMatch(item.name||item.oblast,x)||isOblastMatch(item.oblast,x));
       if(!o)return;
-      G.U.filter(u=>u.o===o.id).forEach(u=>{next[u.id]={since:item.since||null}});
-      if(o.id==="UA80"&&next.UA80===null)next.UA80={since:item.since||null};
+      const regionUnits=[...G.U.filter(u=>u.o===o.id),...(o.id==="UA80"?G.K:[])];
+      regionUnits.forEach(u=>{next[u.id]={since:item.since||null}});
     });
     payload.raions.forEach(item=>{
       G.U.filter(u=>normRegion(u.n)===normRegion(item.name)&&(!item.oblast||isOblastMatch(item.oblast,O[u.o])))
         .forEach(u=>{next[u.id]={since:item.since||null}});
-      if(G.K.some(k=>normRegion(k.n)===normRegion(item.name))&&(!item.oblast||normRegion(item.oblast).includes(normRegion("Київ")))){
-        if(next.UA80===null)next.UA80={since:item.since||null};
-      }
+      G.K.filter(k=>normRegion(k.n)===normRegion(item.name))
+        .forEach(k=>{next[k.id]={since:item.since||null}});
     });
     const hadData=dataReady;
-    G.U.forEach(u=>{
+    [...G.U,...G.K].forEach(u=>{
       const active=!!next[u.id],was=ST[u.id].al;
       ST[u.id].al=active;
       if(active){const ts=Date.parse(next[u.id].since||"");ST[u.id].since=Number.isFinite(ts)?ts:(was?ST[u.id].since:Date.now())}
