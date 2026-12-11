@@ -10,12 +10,12 @@
 :root{
   --bg:#F3F4F6;--surface:#FFFFFF;--surface2:#EEF0F3;--line:#DCDFE4;--text:#0E1116;--muted:#667080;
   --land:#E2E5EA;--rstroke:rgba(255,255,255,.9);--ostroke:#8E97A5;--alert:#D93A3F;--alert-fill:#E0565A;--alert-soft:rgba(217,58,63,.13);--warn:#C98A12;--warn-soft:rgba(201,138,18,.15);
-  --ok:#1F8F5F;--ok-soft:rgba(31,143,95,.12);--accent:#0E1116;--accent-ink:#FFFFFF;--sea:#E9EDF2;--shadow:0 10px 30px rgba(15,20,30,.12);--bar:#C5CAD3;
+  --ok:#1F8F5F;--drone:#D99A12;--drone-fill:#E9B53C;--ok-soft:rgba(31,143,95,.12);--accent:#0E1116;--accent-ink:#FFFFFF;--sea:#E9EDF2;--shadow:0 10px 30px rgba(15,20,30,.12);--bar:#C5CAD3;
 }
 :root[data-theme="dark"]{
   --bg:#0A0C0F;--surface:#12151A;--surface2:#191D23;--line:#242932;--text:#EEF1F5;--muted:#8A93A1;
   --land:#1B2027;--rstroke:rgba(10,12,15,.75);--ostroke:#4A5361;--alert:#F0484E;--alert-fill:#A93238;--alert-soft:rgba(240,72,78,.15);--warn:#E3A62A;--warn-soft:rgba(227,166,42,.15);
-  --ok:#2FBF7F;--ok-soft:rgba(47,191,127,.12);--accent:#EEF1F5;--accent-ink:#0A0C0F;--sea:#0D1014;--shadow:0 10px 30px rgba(0,0,0,.5);--bar:#2E3540;
+  --ok:#2FBF7F;--drone:#E8AE2E;--drone-fill:#A97A17;--ok-soft:rgba(47,191,127,.12);--accent:#EEF1F5;--accent-ink:#0A0C0F;--sea:#0D1014;--shadow:0 10px 30px rgba(0,0,0,.5);--bar:#2E3540;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overscroll-behavior:none}
@@ -59,6 +59,11 @@ input,select{font:inherit;color:inherit}
 #vp{transform-origin:0 0}
 .u{fill:var(--land);stroke:var(--rstroke);stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .4s}
 .u.al{fill:var(--alert-fill)}
+.u.al.dr,.kd.al.dr{fill:var(--drone-fill)}
+.mkc.dr{fill:var(--drone)}
+.mki.dr{color:#1A1406}
+.chip .b.dr,.thg .it.on .b.dr,.tsh .big.dr{background:var(--drone);border-color:var(--drone);color:#1A1406}
+.thg .it.on.dr span{color:var(--drone)}
 .animate .u.al{animation:breath 2.8s ease-in-out infinite}
 @keyframes breath{50%{opacity:.8}}
 .ob{fill:none;stroke:var(--ostroke);stroke-width:1.3;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -114,6 +119,36 @@ input,select{font:inherit;color:inherit}
 .zl{position:absolute;right:12px;bottom:12px;z-index:2;font-size:11px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
 .zoomhint{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
 
+
+/* ===== map redesign v9 ===== */
+:root{--land:#1A2029;--land2:#202833;--rstroke:rgba(255,255,255,.07);--ostroke:rgba(190,205,225,.38);--sea:#080A0D;--glass:rgba(16,19,24,.78)}
+:root:not([data-theme="dark"]){--land:#E3E7EC;--rstroke:rgba(15,20,30,.10);--ostroke:rgba(60,70,90,.45);--sea:#EEF1F5;--glass:rgba(255,255,255,.82)}
+#s-map{position:absolute}
+.mapwrap{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,#10141a 0%,var(--sea) 70%)}
+:root:not([data-theme="dark"]) .mapwrap{background:radial-gradient(120% 90% at 50% 45%,#fff 0%,var(--sea) 75%)}
+.mycard{position:absolute;z-index:6;top:8px;left:12px;right:12px;width:auto;margin:0;padding:10px 14px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mycard .t2{font-size:15px}
+.counter{top:64px;left:12px;padding:8px 12px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);gap:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.counter b{font-size:18px}
+.mapctl{top:64px;right:12px;gap:0;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mapctl button{width:42px;height:42px;border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none}
+.mapctl button:last-child{border-bottom:0}
+.legend{left:12px;right:auto;bottom:12px;gap:0;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;padding:3px}
+.legend span{border:0;background:none;padding:5px 9px;font-size:11px}
+.zl{bottom:12px;right:12px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:10px}
+.zoomhint{display:none}
+.u{fill:var(--land);stroke:var(--rstroke);stroke-width:.5}
+.far .u{stroke:transparent}
+.ob{stroke-width:1.1}
+.u.al{fill:var(--alert-fill);filter:none}
+.u.al.dr{fill:var(--drone-fill)}
+.lbl{font-weight:600;fill:var(--muted);letter-spacing:.02em;stroke:var(--sea);opacity:1}
+.lbl.o{fill:#C9D2DE;font-weight:700;opacity:.85}
+:root:not([data-theme="dark"]) .lbl.o{fill:#3A4352}
+.lbl.r{fill:#8F9AAA;font-weight:500}
+.mkc{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.mkc.dr{stroke:#1A1406}
+.sheet{box-shadow:0 -14px 40px rgba(0,0,0,.45)}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:60%;display:flex;flex-direction:column}
 .sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .sheet .body{overflow-y:auto;min-height:0}
@@ -263,7 +298,8 @@ input,select{font:inherit;color:inherit}
           <button id="zmine" aria-label="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
         </div>
         <div class="legend">
-          <span><i style="background:var(--alert-fill)"></i><b data-i="lAlert">Тривога</b></span>
+          <span><i style="background:var(--alert-fill)"></i><b data-i="lMissile">Ракети</b></span>
+          <span><i style="background:var(--drone-fill)"></i><b data-i="lDrone">БпЛА</b></span>
           <span><i style="background:var(--land);border:1px solid var(--line)"></i><b data-i="lCalm">Спокійно</b></span>
         </div>
         <div class="zl mono" id="zl">×1</div>
@@ -396,14 +432,14 @@ uk:{demo:"Демо",live:"Онлайн",cntO:"областей",cntR:"район
  cNotif:"Сповіщення",nAlert:"Початок тривоги",nClear:"Відбій тривоги",nSound:"Звук сирени",nVibro:"Вібрація",nNight:"Нічний режим",nNightSub:"Тихо 23:00–07:00, крім мого району",nFav:"Обрані регіони",cMap:"Карта",mLabels:"Назви на карті",mAnim:"Пульсація тривог",theme:"Тема",tSys:"Системна",tDark:"Темна",tLight:"Світла",lang:"Мова",cData:"Джерело даних",keyPh:"API-ключ тривог",keyNote:"Поки ключа немає — працює демо-режим з тестовими даними. Ключ зберігається лише на цьому пристрої.",ver:"Версія",reset:"Скинути налаштування",
  kToday:"За добу",kWeek:"За тиждень",kDur:"Триває",kCalm:"Без тривоги",sAl:"Повітряна тривога",sPt:"Тривога в частині районів",sOk:"Тривоги немає",isMine:"✓ Мій район",setMine:"Мій район",fav:"В обрані",unfav:"Прибрати",obl:"обл.",raions:"Райони області",kyivD:"Райони Києва",
  favCount:n=>n?`Стежите за: ${n}`:"Не обрано",noRes:"Нічого не знайдено",calm:"спокійно",saved:"Збережено",geoOk:"Визначено",geoFail:"Не вдалося визначити",resetDone:"Налаштування скинуто",alertIn:n=>`Повітряна тривога: ${n}`,clearIn:n=>`Відбій тривоги: ${n}`,
- mIcons:"Іконки загроз на карті",tActive:"Активна загроза",tFixed:"Зафіксовано",tDist:"Від дому",tArea:"Район",tSrc:"Джерело",tShow:"Показати на карті",tGeoBtn:"Моя геолокація",tAgo:n=>`${n} тому`,tUnknown:"Немає даних",tNoteExact:"Відстань рахується від вашої геолокації. Дані про загрозу — демо.",tNoteApprox:"Приблизно: від центру вашого району. Увімкніть геолокацію для точної відстані.",tSrcDemo:"Демо",km:"км",mm:"м",tAgoNow:"щойно",cTh:"Типи загроз",cThs:"Що зараз у повітрі та на землі",thNone:"немає",thOn:n=>`зараз: ${n} обл.`,h:"год",m:"хв",d:"дн",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],nowL:"зараз",partOf:(a,b)=>`${a} з ${b} районів`,raionsAl:n=>`${n} під тривогою`,whole:"Уся область",mineTag:"МІЙ"},
+ mIcons:"Іконки загроз на карті",lMissile:"Ракети / інше",lDrone:"БпЛА",tActive:"Активна загроза",tFixed:"Зафіксовано",tDist:"Від дому",tArea:"Район",tSrc:"Джерело",tShow:"Показати на карті",tGeoBtn:"Моя геолокація",tAgo:n=>`${n} тому`,tUnknown:"Немає даних",tNoteExact:"Відстань рахується від вашої геолокації. Дані про загрозу — демо.",tNoteApprox:"Приблизно: від центру вашого району. Увімкніть геолокацію для точної відстані.",tSrcDemo:"Демо",km:"км",mm:"м",tAgoNow:"щойно",cTh:"Типи загроз",cThs:"Що зараз у повітрі та на землі",thNone:"немає",thOn:n=>`зараз: ${n} обл.`,h:"год",m:"хв",d:"дн",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],nowL:"зараз",partOf:(a,b)=>`${a} з ${b} районів`,raionsAl:n=>`${n} під тривогою`,whole:"Уся область",mineTag:"МІЙ"},
 en:{demo:"Demo",live:"Live",cntO:"oblasts",cntR:"districts",lAlert:"Alert",lCalm:"Clear",hint:"Zoom in to see districts",regions:"Regions",search:"Search oblast or district",fAll:"All",fAlert:"Alert",fFav:"Saved",stats:"Stats",settings:"Settings",tMap:"Map",
  stNow:"Active alerts",stToday:"Alerts, 24h",stAcross:"nationwide",stMine:"In my district",stMineDur:"Time under alert",stToday2:"today",c24:"Alerts by hour",c24s:"Last 24 hours, nationwide",c7:"My district this week",cTop:"Longest under alert",cTops:"Oblasts, hours in 7 days",statNote:"Demo stats. Real data will appear once the API is connected.",
  cRegion:"My region",oblast:"Oblast",raion:"District",geo:"Detect by location",geoSub:"Permission required",cSiren:"Siren",sirenPlay:"Play siren",sirenStop:"Stop siren",vol:"Volume",test:"Test alert",testSub:"Simulates an alert in your district",
  cNotif:"Notifications",nAlert:"Alert started",nClear:"All clear",nSound:"Siren sound",nVibro:"Vibration",nNight:"Night mode",nNightSub:"Quiet 23:00–07:00, except my district",nFav:"Saved regions",cMap:"Map",mLabels:"Labels on map",mAnim:"Pulse alerts",theme:"Theme",tSys:"System",tDark:"Dark",tLight:"Light",lang:"Language",cData:"Data source",keyPh:"Alerts API key",keyNote:"No key yet — the app runs in demo mode with test data. The key is stored on this device only.",ver:"Version",reset:"Reset settings",
  kToday:"24h",kWeek:"7 days",kDur:"Ongoing",kCalm:"Clear for",sAl:"Air raid alert",sPt:"Alert in some districts",sOk:"No alert",isMine:"✓ My district",setMine:"My district",fav:"Save",unfav:"Unsave",obl:"Oblast",raions:"Districts of the oblast",kyivD:"Kyiv districts",
  favCount:n=>n?`Following: ${n}`:"None selected",noRes:"Nothing found",calm:"clear",saved:"Saved",geoOk:"Detected",geoFail:"Couldn't detect",resetDone:"Settings reset",alertIn:n=>`Air raid alert: ${n}`,clearIn:n=>`All clear: ${n}`,
- mIcons:"Threat icons on map",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
+ mIcons:"Threat icons on map",lMissile:"Missiles / other",lDrone:"Drones",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
 };
 const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",key:"",vol:70};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}"))}catch(e){S={...DEF}}
@@ -461,7 +497,7 @@ function apply(anim){
   $("#gLR").style.fontSize=fr+"px";$("#gLR").style.strokeWidth=(2.6/r)+"px";
   $("#gLK").style.fontSize=fr+"px";$("#gLK").style.strokeWidth=(2.6/r)+"px";
   if(showO)G.O.forEach(o=>o.lb&&(o.lb.style.display=(o.id==="UA80"&&T.k<2)?"none":""));
-  $("#zl").textContent="×"+(T.k<10?T.k.toFixed(1):Math.round(T.k));
+  wrap.classList.toggle("far",T.k<2.4);$("#zl").textContent="×"+(T.k<10?T.k.toFixed(1):Math.round(T.k));
 }
 let live=false,m0=null,L0=null,Tc=null,lraf=0,wt=0;
 function beginLive(){if(live)return;m0=svg.getScreenCTM();const r=svg.getBoundingClientRect();L0=[r.left,r.top];Tc={...T};live=true;wrap.classList.add("moving")}
@@ -625,22 +661,33 @@ function demoTick(){const pool=G.O.filter(o=>!PERM.includes(o.id));const o=pool[
   else{const frac=Math.random()<.4?1:.3+Math.random()*.4;o.units.forEach(u=>{if(!ST[u.id].al&&Math.random()<frac&&u.id!==S.mine){ST[u.id]={...ST[u.id],al:true,since:Date.now(),today:ST[u.id].today+1,week:ST[u.id].week+1};onAlert(u.id,true)}})}
   paint()}
 
+/* ---------- label collision culling ---------- */
+let cullT=0;
+function cull(){const groups=[["#gLO",G.O.map(o=>o.lb).filter(Boolean)],["#gLR",G.U.map(u=>u.lb).filter(Boolean)],["#gLK",G.K.map(k=>k.lb)]];
+  groups.forEach(([sel,els])=>{if($(sel).style.display==="none")return;const vis=[];
+    els.forEach(e=>{e.style.visibility="";const r=e.getBoundingClientRect();
+      if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight){e.style.visibility="hidden";return}
+      for(const q of vis){if(r.left<q.right+2&&r.right>q.left-2&&r.top<q.bottom+1&&r.bottom>q.top-1){e.style.visibility="hidden";return}}
+      vis.push(r)})})}
+function cullSoon(){clearTimeout(cullT);cullT=setTimeout(()=>{if(!live)cull()},120)}
 /* ---------- threats ---------- */
 const TKEYS=["shahed","recon","cruise","ballistic","hyper","kab","aviation","mig","art","street","chem","nuke"];
 const TN={uk:{shahed:["Ударні БпЛА (шахеди)","Шахеди"],recon:["Розвідувальні БпЛА","Розвід. БпЛА"],cruise:["Крилаті ракети","Крилаті ракети"],ballistic:["Балістичні ракети","Балістика"],hyper:["Гіперзвук (Кинджал)","Кинджал"],kab:["КАБ (керовані авіабомби)","КАБ"],aviation:["Тактична авіація","Авіація"],mig:["Зліт МіГ-31К","МіГ-31К"],art:["Артобстріл","Артобстріл"],street:["Вуличні бої","Вуличні бої"],chem:["Хімічна загроза","Хім. загроза"],nuke:["Ядерна загроза","Ядерна загроза"]},
  en:{shahed:["Attack drones (Shahed)","Shahed"],recon:["Recon drones","Recon UAV"],cruise:["Cruise missiles","Cruise missile"],ballistic:["Ballistic missiles","Ballistic"],hyper:["Hypersonic (Kinzhal)","Kinzhal"],kab:["Guided bombs (KAB)","KAB"],aviation:["Tactical aviation","Aviation"],mig:["MiG-31K takeoff","MiG-31K"],art:["Artillery shelling","Shelling"],street:["Street fighting","Street fighting"],chem:["Chemical threat","Chemical"],nuke:["Nuclear threat","Nuclear"]}};
 const TH={UA63:["shahed","kab"],UA59:["kab","recon"],UA14:["kab","art"],UA23:["kab","shahed"],UA65:["art","recon"],UA12:["art"],UA74:["shahed"]};
-const ico=(k,cls)=>`<span class="b"><svg viewBox="0 0 24 24"><use href="#i-${k}"/></svg></span>`;
+const ico=(k,cls)=>`<span class="b ${isDr(k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${k}"/></svg></span>`;
+const DRONES=["shahed","recon"],isDr=k=>DRONES.includes(k);
+const droneOnly=o=>{const th=thOf(o);return th.length>0&&th.every(isDr)};
 const thOf=o=>oStat(o).a>0?(TH[o]||[]):[];
 function randThreats(){const p=["shahed","shahed","recon","cruise","ballistic","kab","aviation","hyper"];const a=p[Math.floor(Math.random()*p.length)];const b=Math.random()<.35?p[Math.floor(Math.random()*p.length)]:a;return a===b?[a]:[a,b]}
 function drawMarkers(){const gT=$("#gT");gT.innerHTML="";if(!S.icons)return;
   G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;const g=mk("g",{class:"mk"},gT);g._c=[o.c[0],o.c[1]+(o.id==="UA32"?32:0)];
-    th.forEach((k,i)=>{const x=(i-(th.length-1)/2)*25,a=o.id+"|"+k;mk("circle",{cx:x,cy:-22,r:11.5,class:"mkc","data-th":a},g);mk("use",{href:"#i-"+k,x:x-7.5,y:-29.5,width:15,height:15,class:"mki","data-th":a},g)})});scaleMarkers()}
+    th.forEach((k,i)=>{const x=(i-(th.length-1)/2)*25,a=o.id+"|"+k;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:10.5,class:"mkc"+dc,"data-th":a},g);mk("use",{href:"#i-"+k,x:x-7.5,y:-29.5,width:15,height:15,class:"mki"+dc,"data-th":a},g)})});scaleMarkers()}
 function scaleMarkers(){const r=ratio()*T.k,s=(T.k<1.6?.8:1)/r;[...document.querySelectorAll("#gT .mk")].forEach(g=>g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${s})`))}
 function thList(oid){return thOf(oid).map(k=>`<span class="chip" onclick="openThreat('${oid}','${k}')">${ico(k)}${TN[S.lang][k][1]}</span>`).join("")}
-function renderThreatGrid(){const g=$("#thg");if(!g)return;g.innerHTML=TKEYS.map(k=>{const n=G.O.filter(o=>thOf(o.id).includes(k)).length;const fo=G.O.find(o=>thOf(o.id).includes(k));return`<div class="it ${n?"on":""}" ${fo?`onclick="go('s-map');openThreat('${fo.id}','${k}')" style="cursor:pointer"`:""}>${ico(k)}<b>${TN[S.lang][k][0]}</b><span>${n?t("thOn")(n):t("thNone")}</span></div>`}).join("")}
-const _apply=apply;apply=function(a){_apply(a);scaleMarkers()};
-const _paint=paint;paint=function(){_paint();drawMarkers();if($("#s-stat").classList.contains("on"))renderThreatGrid()};
+function renderThreatGrid(){const g=$("#thg");if(!g)return;g.innerHTML=TKEYS.map(k=>{const n=G.O.filter(o=>thOf(o.id).includes(k)).length;const fo=G.O.find(o=>thOf(o.id).includes(k));return`<div class="it ${n?"on":""} ${isDr(k)?"dr":""}" ${fo?`onclick="go('s-map');openThreat('${fo.id}','${k}')" style="cursor:pointer"`:""}>${ico(k)}<b>${TN[S.lang][k][0]}</b><span>${n?t("thOn")(n):t("thNone")}</span></div>`}).join("")}
+const _apply=apply;apply=function(a){_apply(a);scaleMarkers();cullSoon()};
+const _paint=paint;paint=function(){_paint();G.U.forEach(u=>u.el.classList.toggle("dr",ST[u.id].al&&droneOnly(u.o)));G.K.forEach(k=>k.el.classList.toggle("dr",ST.UA80.al&&droneOnly("UA80")));drawMarkers();if($("#s-stat").classList.contains("on"))renderThreatGrid()};
 const _fill=fillSheet;fillSheet=function(){_fill();if(!cur)return;const oid=cur.startsWith("O:")?cur.slice(2):cur.startsWith("K:")?"UA80":U[cur].o;$("#shTh").innerHTML=thList(oid)};
 const _rs=renderStats;renderStats=function(){_rs();renderThreatGrid()};
 const _dt=demoTick;demoTick=function(){_dt();G.O.forEach(o=>{if(PERM.includes(o.id))return;const a=oStat(o.id).a;if(!a)delete TH[o.id];else if(!TH[o.id])TH[o.id]=randThreats()});paint()};
@@ -660,7 +707,7 @@ function ping(p){const g=$("#gT");[...g.querySelectorAll(".ping")].forEach(e=>e.
   const a=document.createElementNS(ns,"animate");a.setAttribute("attributeName","r");a.setAttribute("values",`${6*r};${26*r}`);a.setAttribute("dur","1.6s");a.setAttribute("repeatCount","indefinite");ring.appendChild(a);
   const b=document.createElementNS(ns,"animate");b.setAttribute("attributeName","opacity");b.setAttribute("values","1;0");b.setAttribute("dur","1.6s");b.setAttribute("repeatCount","indefinite");ring.appendChild(b)}
 function openThreat(oid,k){if(!thOf(oid).includes(k))return;curT=[oid,k];const inf=thInfo(oid,k);
-  $("#tIco").innerHTML=`<svg viewBox="0 0 24 24"><use href="#i-${k}"/></svg>`;$("#tName").textContent=TN[S.lang][k][0];$("#tWhere").textContent=oName(O[oid]);
+  $("#tIco").classList.toggle("dr",isDr(k));$("#tIco").innerHTML=`<svg viewBox="0 0 24 24"><use href="#i-${k}"/></svg>`;$("#tName").textContent=TN[S.lang][k][0];$("#tWhere").textContent=oName(O[oid]);
   const d=new Date(inf.t);$("#tTime").innerHTML=d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})+`<small>${fmtAgo(inf.t)}</small>`;
   const home=S.home?S.home:U[S.mine]?U[S.mine].c:null;
   if(home){const km=hav(svgToLL(home),svgToLL(inf.pt));$("#tDistV").innerHTML=(S.home?"":"≈ ")+fmtDist(km);$("#tNote").textContent=S.home?t("tNoteExact"):t("tNoteApprox")}
