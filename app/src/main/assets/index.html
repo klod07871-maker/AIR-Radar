@@ -430,7 +430,7 @@ G.U.forEach(u=>ST[u.id]={al:false,since:Date.now(),today:0,week:0});
 G.K.forEach(k=>ST[k.id]={al:false,since:Date.now(),today:0,week:0});
 const PERM=[];
 function unitStatus(id){return ST[id].al}
-function oStat(o){const units=o==="UA80"?G.K:O[o].units,n=units.length,a=units.filter(u=>ST[u.id]?.al).length;return{a,n,s:a===0?"ok":a===n?"al":"pt"}}
+function oStat(o){const units=o==="UA80"?[...O[o].units,...G.K]:O[o].units,n=units.length,a=units.filter(u=>ST[u.id]?.al).length;return{a,n,s:a===0?"ok":a===n?"al":"pt"}}
 
 /* ---------- build map ---------- */
 const ns="http://www.w3.org/2000/svg",svg=$("#map"),vp=$("#vp"),wrap=$("#mapwrap");
@@ -617,8 +617,9 @@ setInterval(()=>{if(siren&&AC&&siren.oscs.length){/* auto-reset UI after end */}
 $("#vol").value=S.vol;$("#vol").oninput=e=>{S.vol=+e.target.value;save();if(siren)siren.master.gain.value=S.vol/100*.35};
 
 function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
-  if(start&&S.nAlert){toast(t("alertIn")(nm(U[id])),true);if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
-  if(!start&&S.nClear){toast(t("clearIn")(nm(U[id])))}}
+  const region=U[id]||G.K.find(k=>k.id===id);if(!region)return;
+  if(start&&S.nAlert){toast(t("alertIn")(nm(region)),true);if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
+  if(!start&&S.nClear){toast(t("clearIn")(nm(region)))}}
 
 function updateFeedUI(){
   const pill=$("#modePill"),notice=$("#feedNotice");
@@ -646,7 +647,7 @@ async function syncNeptunAlerts(){
     payload.oblasts.forEach(item=>{
       const o=G.O.find(x=>isOblastMatch(item.name||item.oblast,x)||isOblastMatch(item.oblast,x));
       if(!o)return;
-      const regionUnits=o.id==="UA80"?G.K:G.U.filter(u=>u.o===o.id);
+      const regionUnits=[...G.U.filter(u=>u.o===o.id),...(o.id==="UA80"?G.K:[])];
       regionUnits.forEach(u=>{next[u.id]={since:item.since||null}});
     });
     payload.raions.forEach(item=>{
