@@ -14,3 +14,11 @@ Android-приложение с картой официальных регион
 APK автоматически собирается через GitHub Actions: **Actions → Build APK → Artifacts → OralUA-apk**.
 
 Приложение: `app/src/main/assets/index.html` + Android WebView wrapper.
+
+
+## Official alert notifications
+
+- The app can show Android local notifications when the official regional alert status changes while the app is running.
+- Android 13+ asks for notification permission when alert notifications are enabled in Settings.
+- This is **not remote push delivery**: the current project has no Firebase Cloud Messaging server or background push service, so notifications are not guaranteed after the app is closed or the OS stops it.
+- The map summary shows current oblast and district alert totals from NEPTUN's official-alert endpoint. It does not show live positions or counts of military objects.
