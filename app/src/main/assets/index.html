@@ -57,7 +57,7 @@ input,select{font:inherit;color:inherit}
 .moving .u.al{animation:none!important}
 .u{transition:none}
 #vp{transform-origin:0 0}
-.u{fill:var(--land);stroke:var(--rstroke);stroke-width:.75;vector-effect:non-scaling-stroke;transition:fill .25s,stroke .25s}
+.u{fill:var(--land);stroke:var(--rstroke);stroke-width:.75;vector-effect:non-scaling-stroke;}
 .u.al{fill:var(--alert-fill);stroke:color-mix(in srgb,var(--alert) 72%,white);stroke-width:1.05}
 .u:active{filter:brightness(1.14)}
 .u.al.dr,.kd.al.dr{fill:var(--drone-fill)}
@@ -65,10 +65,10 @@ input,select{font:inherit;color:inherit}
 .mki.dr{color:#1A1406}
 .chip .b.dr,.thg .it.on .b.dr,.tsh .big.dr{background:var(--drone);border-color:var(--drone);color:#1A1406}
 .thg .it.on.dr span{color:var(--drone)}
-.animate .u.al{animation:breath 2.8s ease-in-out infinite}
+
 @keyframes breath{50%{opacity:.8}}
 .ob{fill:none;stroke:color-mix(in srgb,var(--ostroke) 82%,white);stroke-width:1.7;vector-effect:non-scaling-stroke;pointer-events:none}
-.kd{fill:transparent;stroke:var(--rstroke);stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill .25s}
+.kd{fill:transparent;stroke:var(--rstroke);stroke-width:.8;vector-effect:non-scaling-stroke}
 .kd.al{fill:var(--alert-fill);stroke:color-mix(in srgb,var(--alert) 72%,white);stroke-width:1.05}
 .hl{fill:none;stroke:var(--text);vector-effect:non-scaling-stroke;pointer-events:none}
 #mineHl{stroke-width:2.2}
@@ -349,6 +349,10 @@ input,select{font:inherit;color:inherit}
 :root{--glass:rgba(16,19,24,.93)}
 :root:not([data-theme="dark"]){--glass:rgba(255,255,255,.95)}
 .mkc{filter:none!important}
+html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .u.al{fill-opacity:.62}
+.u,.kd,.ob{shape-rendering:optimizeSpeed;transition:none!important}
+.mapwrap svg text{text-rendering:optimizeSpeed}
+.moving #gL,.moving #gLO,.moving #gLR,.moving #gLK,.moving #gH{visibility:hidden}
 .mapctl,.legend,.thbtn,.thpanel,.tabs,.morebtn{box-shadow:0 2px 8px rgba(0,0,0,.28)!important}
 .mkc,.mkc.dr{fill:transparent!important;stroke:none!important}
 .mki,.mki.dr{color:#fff!important;pointer-events:none}
@@ -502,6 +506,7 @@ input,select{font:inherit;color:inherit}
         <div class="group">
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></div><div class="nm" data-i="mLabels">Назви на карті</div><div class="r"><label class="sw"><input type="checkbox" data-k="labels"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24" style="stroke:none;fill:var(--text)"><use href="#i-shahed"/></svg></div><div class="nm" data-i="mIcons">Іконки загроз на карті</div><div class="r"><label class="sw"><input type="checkbox" data-k="icons"><i></i></label></div></div>
+          <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="nm" data-i="mSat">Супутникова карта</div><div class="r"><label class="sw"><input type="checkbox" data-k="sat"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="nm" data-i="mAnim">Пульсація тривог</div><div class="r"><label class="sw"><input type="checkbox" data-k="anim"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><div class="nm" data-i="theme">Тема</div><div class="r"><select class="selbox" data-k="theme"><option value="system" data-i="tSys">Системна</option><option value="dark" data-i="tDark">Темна</option><option value="light" data-i="tLight">Світла</option></select></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="nm" data-i="lang">Мова</div><div class="r"><select class="selbox" data-k="lang"><option value="uk">Українська</option><option value="en">English</option></select></div></div>
@@ -606,14 +611,14 @@ uk:{demo:"Демо",live:"Онлайн",cntO:"областей",cntR:"район
  cNotif:"Сповіщення",nAlert:"Початок тривоги",nClear:"Відбій тривоги",nSound:"Звук сирени",nVibro:"Вібрація",nNight:"Нічний режим",nNightSub:"Тихо 23:00–07:00, крім мого району",nFav:"Обрані регіони",cMap:"Карта",mLabels:"Назви на карті",mAnim:"Пульсація тривог",theme:"Тема",tSys:"Системна",tDark:"Темна",tLight:"Світла",lang:"Мова",cData:"Джерело даних",keyPh:"API-ключ тривог",keyNote:"Працює без API-ключа. Дані тривог — NEPTUN; це інформаційний агрегатор, не офіційна система оповіщення.",ver:"Версія",reset:"Скинути налаштування",
  kToday:"За добу",kWeek:"За тиждень",kDur:"Триває",kCalm:"Без тривоги",sAl:"Повітряна тривога",sPt:"Тривога в частині районів",sOk:"Тривоги немає",isMine:"✓ Мій район",setMine:"Мій район",fav:"В обрані",unfav:"Прибрати",obl:"обл.",raions:"Райони області",kyivD:"Райони Києва",
  favCount:n=>n?`Стежите за: ${n}`:"Не обрано",noRes:"Нічого не знайдено",calm:"спокійно",saved:"Збережено",geoOk:"Визначено",geoFail:"Не вдалося визначити",resetDone:"Налаштування скинуто",alertIn:n=>`Повітряна тривога: ${n}`,clearIn:n=>`Відбій тривоги: ${n}`,
- mIcons:"Іконки загроз на карті",lMissile:"Ракети / інше",lDrone:"БпЛА",tActive:"Активна загроза",tFixed:"Зафіксовано",tDist:"Від дому",tArea:"Район",tSrc:"Джерело",tShow:"Показати на карті",tGeoBtn:"Моя геолокація",tAgo:n=>`${n} тому`,tUnknown:"Немає даних",tNoteExact:"Відстань рахується від вашої геолокації. Дані про загрозу — демо.",tNoteApprox:"Приблизно: від центру вашого району. Увімкніть геолокацію для точної відстані.",tSrcDemo:"Демо",km:"км",mm:"м",tAgoNow:"щойно",cTh:"Типи загроз",cThs:"Що зараз у повітрі та на землі",thNone:"немає",thOn:n=>`зараз: ${n} обл.`,h:"год",m:"хв",d:"дн",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],nowL:"зараз",partOf:(a,b)=>`${a} з ${b} районів`,raionsAl:n=>`${n} під тривогою`,whole:"Уся область",mineTag:"МІЙ"},
+ mIcons:"Іконки загроз на карті",mSat:"Супутникова карта",lMissile:"Ракети / інше",lDrone:"БпЛА",tActive:"Активна загроза",tFixed:"Зафіксовано",tDist:"Від дому",tArea:"Район",tSrc:"Джерело",tShow:"Показати на карті",tGeoBtn:"Моя геолокація",tAgo:n=>`${n} тому`,tUnknown:"Немає даних",tNoteExact:"Відстань рахується від вашої геолокації. Дані про загрозу — демо.",tNoteApprox:"Приблизно: від центру вашого району. Увімкніть геолокацію для точної відстані.",tSrcDemo:"Демо",km:"км",mm:"м",tAgoNow:"щойно",cTh:"Типи загроз",cThs:"Що зараз у повітрі та на землі",thNone:"немає",thOn:n=>`зараз: ${n} обл.`,h:"год",m:"хв",d:"дн",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],nowL:"зараз",partOf:(a,b)=>`${a} з ${b} районів`,raionsAl:n=>`${n} під тривогою`,whole:"Уся область",mineTag:"МІЙ"},
 en:{demo:"Demo",live:"Live",cntO:"oblasts",cntR:"districts",lAlert:"Alert",lCalm:"Clear",hint:"Zoom in to see districts",regions:"Regions",search:"Search oblast or district",fAll:"All",fAlert:"Alert",fFav:"Saved",stats:"Stats",settings:"Settings",tMap:"Map",
  stNow:"Active alerts",stToday:"Alerts, 24h",stAcross:"nationwide",stMine:"In my district",stMineDur:"Time under alert",stToday2:"today",c24:"Alerts by hour",c24s:"Last 24 hours, nationwide",c7:"My district this week",cTop:"Longest under alert",cTops:"Oblasts, hours in 7 days",statNote:"The current NEPTUN feed does not provide historical statistics in this app.",
  cRegion:"My region",oblast:"Oblast",raion:"District",geo:"Detect by location",geoSub:"Permission required",cSiren:"Siren",sirenPlay:"Play siren",sirenStop:"Stop siren",vol:"Volume",test:"Test alert",testSub:"Simulates an alert in your district",
  cNotif:"Notifications",nAlert:"Alert started",nClear:"All clear",nSound:"Siren sound",nVibro:"Vibration",nNight:"Night mode",nNightSub:"Quiet 23:00–07:00, except my district",nFav:"Saved regions",cMap:"Map",mLabels:"Labels on map",mAnim:"Pulse alerts",theme:"Theme",tSys:"System",tDark:"Dark",tLight:"Light",lang:"Language",cData:"Data source",keyPh:"Alerts API key",keyNote:"No API key is required. Alert data comes from NEPTUN, an information aggregator, not an official alert system.",ver:"Version",reset:"Reset settings",
  kToday:"24h",kWeek:"7 days",kDur:"Ongoing",kCalm:"Clear for",sAl:"Air raid alert",sPt:"Alert in some districts",sOk:"No alert",isMine:"✓ My district",setMine:"My district",fav:"Save",unfav:"Unsave",obl:"Oblast",raions:"Districts of the oblast",kyivD:"Kyiv districts",
  favCount:n=>n?`Following: ${n}`:"None selected",noRes:"Nothing found",calm:"clear",saved:"Saved",geoOk:"Detected",geoFail:"Couldn't detect",resetDone:"Settings reset",alertIn:n=>`Air raid alert: ${n}`,clearIn:n=>`All clear: ${n}`,
- mIcons:"Threat icons on map",lMissile:"Missiles / other",lDrone:"Drones",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
+ mIcons:"Threat icons on map",mSat:"Satellite map",lMissile:"Missiles / other",lDrone:"Drones",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
 };
 const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",vol:70};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}"))}catch(e){S={...DEF}}
@@ -751,11 +756,26 @@ let sy0=null;$("#sheet").addEventListener("touchstart",e=>sy0=e.touches[0].clien
 $("#sheet").addEventListener("touchend",e=>{if(sy0!==null&&e.changedTouches[0].clientY-sy0>70&&$("#sheet .body").scrollTop<=0)closeSheet();sy0=null});
 
 /* ---------- paint ---------- */
+let _wSig="",_wAt=0,_wImg="";
+function widgetImage(){const W=640,Hh=Math.round(W*VB.h/VB.w),c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d"),k=W/VB.w;
+  x.fillStyle="#111821";x.fillRect(0,0,W,Hh);x.setTransform(k,0,0,k,-VB.x*k,-VB.y*k);
+  const P=o=>o._p||(o._p=new Path2D(o.d));
+  x.lineJoin="round";x.fillStyle="#26303B";G.O.forEach(o=>x.fill(P(o)));
+  [...G.U,...G.K].forEach(u=>{const a=ST[u.id]&&ST[u.id].al;if(!a)return;x.fillStyle=ST[u.id].lvl==="yellow"?"#C9971E":"#D23B42";x.fill(P(u))});
+  x.strokeStyle="#0E1218";x.lineWidth=1.4/k;G.O.forEach(o=>x.stroke(P(o)));
+  Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(kk=>{const i=TI[o+"|"+kk];if(!i||!i.live)return;x.beginPath();x.arc(i.pt[0],i.pt[1],7/k,0,7);x.fillStyle=isDr(kk)?"#FFD23F":"#FF5A5F";x.fill();x.lineWidth=2/k;x.strokeStyle="#fff";x.stroke()}));
+  (S.places||[]).forEach(pl=>{x.beginPath();x.arc(pl.p[0],pl.p[1],5/k,0,7);x.fillStyle="#4FA8FF";x.fill();x.lineWidth=2/k;x.strokeStyle="#fff";x.stroke()});
+  return c.toDataURL("image/png").split(",")[1]}
 function pushWidget(){try{if(!window.AndroidBridge||!AndroidBridge.updateWidget)return;
   const regs=[],seen={};const add=(name,id)=>{if(!id||seen[id]||regs.length>=4)return;seen[id]=1;regs.push({name,alert:!!(ST[id]&&ST[id].al)})};
   (S.places||[]).forEach(pl=>{const u=unitAtAll(pl.p);if(u)add(pl.n+" · "+uName(u.id),u.id)});
   if(S.mine&&U[S.mine])add(uName(S.mine),S.mine);
-  AndroidBridge.updateWidget(JSON.stringify({active:regs.some(r=>r.alert),regions:regs,updatedAt:lastDataAt,stale:!dataReady||feedError}))}catch(e){}}
+  const cnt={};Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(kk=>{const i=TI[o+"|"+kk];if(i&&i.live)cnt[kk]=(cnt[kk]||0)+1}));
+  const counts=TKEYS.filter(kk=>cnt[kk]).map(kk=>({k:kk,n:cnt[kk],name:TN[S.lang][kk][0]}));
+  const al=[...G.U,...G.K].filter(u=>ST[u.id]&&ST[u.id].al);
+  const sig=al.map(u=>u.id+(ST[u.id].lvl||"")).join(",")+"|"+counts.map(c=>c.k+c.n).join(",")+"|"+Object.keys(TH_LIVE).map(o=>TH_LIVE[o].map(kk=>{const i=TI[o+"|"+kk];return i&&i.live?Math.round(i.pt[0]/6)+"_"+Math.round(i.pt[1]/6):""}).join("")).join("")+"|"+S.lang+(S.places||[]).length;
+  let img="";if(sig!==_wSig&&dataReady){if(Date.now()-_wAt>8000){_wSig=sig;_wAt=Date.now();_wImg=widgetImage();img=_wImg}else if(!window._wT){window._wT=setTimeout(()=>{window._wT=0;pushWidget()},8200-(Date.now()-_wAt))}}
+  AndroidBridge.updateWidget(JSON.stringify({active:al.length,regions:regs,counts,img,updatedAt:lastDataAt,stale:!dataReady||feedError,lang:S.lang}))}catch(e){}}
 function paint(){
   G.U.forEach(u=>u.el.classList.toggle("al",!!ST[u.id]?.al));G.K.forEach(k=>k.el.classList.toggle("al",!!ST[k.id]?.al));
   const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
@@ -965,7 +985,7 @@ function tileUpdate(){
   const loc=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(inv);return[(q.x-T.x)/T.k,(q.y-T.y)/T.k]};
   const a=loc(r.left,r.top),b=loc(r.right,r.bottom);
   const z=Math.max(4,Math.min(14,Math.round(Math.log2(sc*360*ratio()*T.k/256))));
-  const n=2**z,tw=sc*360/n,style=document.documentElement.dataset.theme==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base",tok=style+z;
+  const n=2**z,tw=sc*360/n,style=S.sat?"sat":document.documentElement.dataset.theme==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base",tok=style+z;
   const tx0=Math.max(0,Math.floor((a[0]/sc+lon0+180)/360*n)-0),tx1=Math.min(n-1,Math.floor((b[0]/sc+lon0+180)/360*n));
   const ty0=Math.max(0,Math.floor((180-(MY0-a[1]/sc))/360*n)),ty1=Math.min(n-1,Math.floor((180-(MY0-b[1]/sc))/360*n));
   if((tx1-tx0+1)*(ty1-ty0+1)>40)return;
@@ -973,11 +993,11 @@ function tileUpdate(){
   for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
     const key=tok+"/"+tx+"/"+ty;need.add(key);
     if(gB.querySelector('[data-key="'+key+'"]'))continue;
-    const im=mk("image",{x:sc*(tx*360/n-180-lon0),y:sc*(MY0-(180-ty*360/n)),width:tw+.4,height:tw+.4,preserveAspectRatio:"none","data-key":key,"data-tok":tok},gB);
-    im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/"+style+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
+    const im=mk("image",{x:sc*(tx*360/n-180-lon0),y:sc*(MY0-(180-ty*360/n)),width:tw+.4,height:tw+.4,preserveAspectRatio:"none","data-key":key,"data-tok":tok,"data-st":style},gB);
+    im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/"+(S.sat?"World_Imagery":"Canvas/"+style)+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
     im.addEventListener("error",()=>im.remove());
   }
-  [...gB.children].forEach(e=>{if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
+  [...gB.children].forEach(e=>{if(e.dataset.st!==style)e.remove();else if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
   TL.tok=tok;clearTimeout(TL.old);TL.old=setTimeout(()=>[...gB.children].forEach(e=>{if(e.dataset.tok!==TL.tok)e.remove()}),800);
 }
 const _apT=apply;apply=function(an){_apT(an);clearTimeout(TL.timer);TL.timer=setTimeout(tileUpdate,260)};
@@ -1145,7 +1165,7 @@ function fillSelects(){const so=$("#setObl"),sr=$("#setRay");so.innerHTML="";
   so.value=U[S.mine].o;sr.innerHTML="";O[so.value].units.forEach(u=>{const op=document.createElement("option");op.value=u.id;op.textContent=nm(u);sr.appendChild(op)});sr.value=S.mine}
 $("#setObl").onchange=e=>{S.mine=O[e.target.value].units[0].id;save();refreshAll();toast(t("saved"))};
 $("#setRay").onchange=e=>{S.mine=e.target.value;save();refreshAll();toast(t("saved"))};
-$$("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox"){el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;save();applyPrefs();if(k==="nAlert"&&el.checked&&window.AndroidBridge)AndroidBridge.requestNotificationPermission()}}else{el.value=S[k];el.onchange=()=>{S[k]=el.value;save();applyPrefs();toast(t("saved"))}}});
+$$("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox"){el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;save();applyPrefs();if(k==="sat")tileUpdate();if(k==="nAlert"&&el.checked&&window.AndroidBridge)AndroidBridge.requestNotificationPermission()}}else{el.value=S[k];el.onchange=()=>{S[k]=el.value;save();applyPrefs();toast(t("saved"))}}});
 $("#resetBtn").onclick=()=>{S={...DEF,fav:[...DEF.fav]};save();$$("[data-k]").forEach(el=>el.type==="checkbox"?el.checked=!!S[el.dataset.k]:el.value=S[el.dataset.k]);$("#vol").value=S.vol;applyPrefs();toast(t("resetDone"))};
 $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t("geoFail");return}
   navigator.geolocation.getCurrentPosition(p=>{const[x,y]=LL2P(p.coords.latitude,p.coords.longitude);
@@ -1154,7 +1174,7 @@ $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t(
     setHomePt([x,y]);if(hit){S.mine=hit.id;save();refreshAll();$("#geoSub").textContent=t("geoOk")+": "+nm(hit)}else $("#geoSub").textContent=t("geoFail")},()=>$("#geoSub").textContent=t("geoFail"),{timeout:8000})};
 
 function refreshAll(){fillSelects();paint()}
-function applyPrefs(){const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
+function applyPrefs(){document.documentElement.classList.toggle("sat",!!S.sat);const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
   $("#app").classList.toggle("animate",S.anim);document.documentElement.lang=S.lang;
   $$("[data-i]").forEach(e=>{const v=L[S.lang][e.dataset.i];if(typeof v==="string")e.textContent=v});$$("[data-ip]").forEach(e=>e.placeholder=L[S.lang][e.dataset.ip]);
   updateFeedUI();

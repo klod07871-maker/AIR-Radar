@@ -21,6 +21,13 @@ public class AirRadarWidgetProvider extends AppWidgetProvider {
     public static void updateAll(Context context, String json) {
         try {
             JSONObject obj = new JSONObject(json);
+            String img = obj.optString("img", "");
+            if (img.length() > 0) {
+                byte[] raw = android.util.Base64.decode(img, android.util.Base64.DEFAULT);
+                java.io.FileOutputStream fo = new java.io.FileOutputStream(new java.io.File(context.getFilesDir(), "widget_map.png"));
+                fo.write(raw); fo.close();
+            }
+            obj.remove("img");
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_DATA, obj.toString()).apply();
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             ComponentName component = new ComponentName(context, AirRadarWidgetProvider.class);
@@ -36,7 +43,22 @@ public class AirRadarWidgetProvider extends AppWidgetProvider {
         for (int id : ids) {
             RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_air_radar);
             try {
+                java.io.File mf = new java.io.File(context.getFilesDir(), "widget_map.png");
+                if (mf.exists()) {
+                    android.graphics.Bitmap bm = android.graphics.BitmapFactory.decodeFile(mf.getAbsolutePath());
+                    if (bm != null) views.setImageViewBitmap(R.id.widget_map, bm);
+                }
                 JSONObject data = new JSONObject(raw);
+                JSONArray counts = data.optJSONArray("counts");
+                StringBuilder sb = new StringBuilder();
+                if (counts != null) for (int i = 0; i < counts.length(); i++) {
+                    JSONObject c = counts.optJSONObject(i);
+                    if (c == null) continue;
+                    if (sb.length() > 0) sb.append("  ·  ");
+                    sb.append(c.optString("name")).append(' ').append(c.optInt("n"));
+                }
+                boolean en = "en".equals(data.optString("lang"));
+                views.setTextViewText(R.id.widget_threats, sb.length() > 0 ? sb.toString() : (en ? "No threats on the map" : "Загроз на карті немає"));
                 boolean stale = data.optBoolean("stale", true);
                 int active = data.optInt("active", 0);
                 long updatedAt = data.optLong("updatedAt", 0L);
@@ -59,7 +81,7 @@ public class AirRadarWidgetProvider extends AppWidgetProvider {
                 views.setTextViewText(R.id.widget_region1, first);
                 views.setTextViewText(R.id.widget_region2, second);
             } catch (Exception ignored) {
-                views.setTextViewText(R.id.widget_status, "ВІДКРИЙ AIR RADAR");
+                views.setTextViewText(R.id.widget_status, "ВІДКРИЙ ORALUA");
                 views.setTextViewText(R.id.widget_count, "—");
                 views.setTextViewText(R.id.widget_updated, "Немає збережених даних");
                 views.setTextViewText(R.id.widget_region1, "Дані з’являться після синхронізації");
