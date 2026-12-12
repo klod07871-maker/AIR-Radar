@@ -5,7 +5,8 @@ Android-приложение с картой официальных регион
 ## Источник данных
 
 - NEPTUN: `https://neptun.in.ua/api/v1/alerts` (REST, без API-ключа).
-- Используются только статусы тревог по областям и районам. Данные об отдельных перемещающихся объектах не отображаются.
+- Статусы тревог по областям и районам (`/api/v1/alerts`) и активные угрозы с координатами и курсом (`/api/v1/threats`).
+- Подложка карты: © Esri, © OpenStreetMap contributors.
 - NEPTUN — информационный агрегатор, а не официальная система оповещения. Всегда ориентируйтесь на официальные сигналы тревоги.
 - На экране приложения есть обязательная ссылка на NEPTUN.
 
@@ -16,9 +17,12 @@ APK автоматически собирается через GitHub Actions: *
 Приложение: `app/src/main/assets/index.html` + Android WebView wrapper.
 
 
-## Official alert notifications
+## Added features
 
-- The app can show Android local notifications when the official regional alert status changes while the app is running.
-- Android 13+ asks for notification permission when alert notifications are enabled in Settings.
-- This is **not remote push delivery**: the current project has no Firebase Cloud Messaging server or background push service, so notifications are not guaranteed after the app is closed or the OS stops it.
-- The map summary shows current oblast and district alert totals from NEPTUN's official-alert endpoint. It does not show live positions or counts of military objects.
+- Offline snapshot of the last successfully received regional alert statuses.
+- A stale-data warning when the connection is unavailable, with manual refresh when online.
+- Last successful update time and a live elapsed-time counter.
+- Saved places from the Regions screen and a local history of alert starts / all-clear changes.
+- Android home-screen widget showing regional alert status and the last successful update time.
+
+The widget and cached map are informational only. A cached status may be outdated; always follow official alerts and local authorities.

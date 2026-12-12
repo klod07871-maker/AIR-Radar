@@ -751,6 +751,11 @@ let sy0=null;$("#sheet").addEventListener("touchstart",e=>sy0=e.touches[0].clien
 $("#sheet").addEventListener("touchend",e=>{if(sy0!==null&&e.changedTouches[0].clientY-sy0>70&&$("#sheet .body").scrollTop<=0)closeSheet();sy0=null});
 
 /* ---------- paint ---------- */
+function pushWidget(){try{if(!window.AndroidBridge||!AndroidBridge.updateWidget)return;
+  const regs=[],seen={};const add=(name,id)=>{if(!id||seen[id]||regs.length>=4)return;seen[id]=1;regs.push({name,alert:!!(ST[id]&&ST[id].al)})};
+  (S.places||[]).forEach(pl=>{const u=unitAtAll(pl.p);if(u)add(pl.n+" · "+uName(u.id),u.id)});
+  if(S.mine&&U[S.mine])add(uName(S.mine),S.mine);
+  AndroidBridge.updateWidget(JSON.stringify({active:regs.some(r=>r.alert),regions:regs,updatedAt:lastDataAt,stale:!dataReady||feedError}))}catch(e){}}
 function paint(){
   G.U.forEach(u=>u.el.classList.toggle("al",!!ST[u.id]?.al));G.K.forEach(k=>k.el.classList.toggle("al",!!ST[k.id]?.al));
   const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
@@ -758,6 +763,7 @@ function paint(){
   const u=U[S.mine],s=ST[u.id],c=$("#mycard");c.className="mycard"+(s.al?" alert":"");
   $("#myName").textContent=nm(u);
   hl();fillSheet();if($("#s-reg").classList.contains("on"))renderList();if($("#s-stat").classList.contains("on"))renderStats();
+  pushWidget();
 }
 
 /* ---------- list ---------- */

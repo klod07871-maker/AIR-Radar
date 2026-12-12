@@ -40,6 +40,9 @@ public class MainActivity extends Activity {
                 }
             });
         }
+        @JavascriptInterface public void updateWidget(String data) {
+            AirRadarWidgetProvider.updateAll(MainActivity.this, data);
+        }
         @JavascriptInterface public void notifyAlert(String title, String message) {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
