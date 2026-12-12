@@ -611,7 +611,7 @@ function renderList(){const q=$("#q").value.trim().toLowerCase(),Lst=$("#list");
     Lst.appendChild(acc)});
   if(!any)Lst.innerHTML=`<div class="row"><div class="sub">${t("noRes")}</div></div>`}
 const starHtml=id=>`<button class="star ${S.fav.includes(id)?"on":""}" aria-label="fav"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>`;
-function toggleFav(id){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();renderList();$("#favSub").textContent=t("favCount")(S.fav.length)}
+function toggleFav(id){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();renderList();renderPlaces();$("#favSub").textContent=t("favCount")(S.fav.length)}
 $("#q").oninput=renderList;
 $$("#seg button").forEach(b=>b.onclick=()=>{$$("#seg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filt=b.dataset.f;renderList()});
 
@@ -669,8 +669,8 @@ function updateFeedUI(){
   if(notice){
     const stale=!online;notice.style.display=stale?"flex":"none";
     if(noticeText)noticeText.textContent=!navigator.onLine
-      ?"Немає інтернету. Показано останні збережені дані. Після появи мережі натисни «Оновити»."
-      :feedError?"Не вдалося оновити дані NEPTUN. Показано останній збережений стан. Натисни «Оновити» ще раз."
+      ?(dataReady?"Немає інтернету. Показано останні збережені дані, вони можуть бути застарілими. Після появи мережі натисни «Оновити».":"Немає інтернету та збережених даних. Поточний статус невідомий — перевір офіційні сповіщення.")
+      :feedError?(dataReady?"Не вдалося оновити NEPTUN. Показано останній збережений стан. Натисни «Оновити» ще раз.":"Не вдалося отримати дані NEPTUN. Статус поки невідомий.")
       :"Підключення до NEPTUN…";
   }
   const n=$("#lastUpdateClock");if(n)n.textContent=lastDataAt?"Останнє оновлення · "+new Date(lastDataAt).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"Останнє оновлення ще не виконувалося";
