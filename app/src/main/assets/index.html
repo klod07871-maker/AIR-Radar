@@ -366,6 +366,27 @@ input,select{font:inherit;color:inherit}
 .feedbad .updbtn{top:calc(env(safe-area-inset-top) + 194px)}
 .feedbad .thpanel{top:calc(env(safe-area-inset-top) + 240px)}
 .feedbad #s-map .mapctl{top:calc(env(safe-area-inset-top) + 148px)}
+
+.pr{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none;position:relative}
+.pr.on .pdot{border-color:var(--ok)}.pr.on .pdot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ok)}
+.pi{flex:1;min-width:0}
+.pn{width:100%;font-size:17px;font-weight:700;color:var(--text);background:transparent;border:0;padding:0;outline:0}
+.pi small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.pi small.al{color:var(--alert)}
+.pdel{width:34px;height:34px;border-radius:50%;background:var(--surface2);color:var(--muted);font-size:13px;flex:none}
+.padd{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.padd input{width:100%;padding:13px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:16px;outline:0;margin-bottom:10px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prow button{padding:13px 10px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px}
+.prow button+button{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.pnote{margin-top:10px;font-size:12px;color:var(--muted);min-height:16px}
+.pickbar{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 62px);z-index:9;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--ok);font-size:14px;font-weight:600}
+.pickbar[hidden]{display:none}.pickbar span{flex:1}.pickbar button{padding:8px 13px;border-radius:12px;background:var(--surface2);font-weight:700;font-size:13px}
+.hd2{fill:#2FBF7F;stroke:#fff;stroke-width:1.8}
+.hr2{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.hr2:last-child{border-bottom:0}.hr2>div{flex:1;min-width:0}.hr2 b{display:block;font-size:14px}.hr2 small{font-size:12px;color:var(--muted)}.hr2 span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.hr2 span.red{color:var(--alert)}
 </style>
 </head>
 <body>
@@ -438,15 +459,15 @@ input,select{font:inherit;color:inherit}
         <div class="h1" data-i="stats">Статистика</div>
         <div class="tiles">
           <div class="tile"><span data-i="stNow">Тривог зараз</span><b class="mono red" id="stNow">0</b><small id="stNowSub"></small></div>
-          <div class="tile"><span data-i="stToday">Тривог за добу</span><b class="mono" id="stToday">0</b><small data-i="stAcross">по всій країні</small></div>
-          <div class="tile"><span data-i="stMine">У моєму районі</span><b class="mono" id="stMine">0</b><small data-i="stToday2">сьогодні</small></div>
-          <div class="tile"><span data-i="stMineDur">Під тривогою</span><b class="mono" id="stMineDur">0</b><small data-i="stToday2">сьогодні</small></div>
+          <div class="tile"><span id="stT1"></span><b class="mono" id="stToday">0</b><small id="stT1s"></small></div>
+          <div class="tile"><span id="stT2"></span><b class="mono" id="stMine">0</b><small id="stT2s"></small></div>
+          <div class="tile"><span id="stT3"></span><b class="mono" id="stMineDur">0</b><small id="stT3s"></small></div>
         </div>
         <div class="card"><h4 data-i="cTh">Типи загроз</h4><div class="cs" data-i="cThs">Що зараз у повітрі та на землі</div><div class="thg" id="thg"></div></div>
-        <div class="card"><h4 data-i="c24">Тривоги по годинах</h4><div class="cs" data-i="c24s">Остання доба, вся країна</div><div class="bars" id="bars24"></div><div class="axis" id="ax24"></div></div>
-        <div class="card"><h4 data-i="c7">Мій район за тиждень</h4><div class="cs" id="c7s">—</div><div class="wk" id="wk"></div></div>
-        <div class="card top5"><h4 data-i="cTop">Найдовше під тривогою</h4><div class="cs" data-i="cTops">Області, години за 7 днів</div><div id="top5"></div></div>
-        <div class="note" style="margin-top:0" data-i="statNote">Демо-статистика. Після підключення API тут будуть реальні дані.</div>
+        <div class="card"><h4 id="hH1"></h4><div class="cs" id="hH1s"></div><div class="bars" id="bars24"></div><div class="axis" id="ax24"></div></div>
+        <div class="card"><h4 id="hH2"></h4><div class="cs" id="c7s">—</div><div class="wk" id="wk"></div></div>
+        <div class="card"><h4 id="hH3"></h4><div id="hList"></div></div>
+        <div class="note" style="margin-top:0" id="hNote"></div>
       </div>
     </section>
 
@@ -519,6 +540,14 @@ input,select{font:inherit;color:inherit}
     </div>
   </div>
 
+  <div class="mbd" id="pBd"></div>
+  <div class="msheet" id="psheet"><div class="mgrip"></div>
+    <div class="mhead"><h3 id="pTitle"></h3><button class="mx" id="pClose">✕</button></div>
+    <div id="pList"></div>
+    <div class="padd"><input id="pName" maxlength="24" autocomplete="off"><div class="prow"><button id="pGeo"></button><button id="pPick"></button></div><div class="pnote" id="pNote"></div></div>
+  </div>
+  <div class="pickbar" id="pickBar" hidden><span id="pickT"></span><button id="pickX"></button></div>
+
   <div class="backdrop" id="bd"></div>
   <div class="sheet" id="sheet">
     <div class="grab"></div>
@@ -589,7 +618,13 @@ en:{demo:"Demo",live:"Live",cntO:"oblasts",cntR:"districts",lAlert:"Alert",lCalm
 const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",vol:70};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}"))}catch(e){S={...DEF}}
 if(!S._i2){S.icons=true;S._i2=1}
+if(!S.places){S.places=S.home?[{n:"Дім",p:S.home}]:[];S.pi=0}
+if(!Array.isArray(S.hist))S.hist=[];
 if(!S._mp){if(S.home){const ll=OLD2LL(S.home);S.home=LL2P(ll[1],ll[0])}S._mp=1;try{localStorage.setItem("oralua2",JSON.stringify(S))}catch(e){}}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const syncHome=()=>{S.home=S.places[S.pi]?S.places[S.pi].p:null};
+function setHomePt(pt){if(!S.places.length){S.places.push({n:"Дім",p:pt});S.pi=0}else S.places[S.pi].p=pt;syncHome()}
+syncHome();
 if(!["uk","en"].includes(S.lang))S.lang="uk";
 if(S.v!==3){S.anim=false;S.v=3}
 const save=()=>{try{localStorage.setItem("oralua2",JSON.stringify(S))}catch(e){}};
@@ -659,13 +694,13 @@ function bboxOf(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);let x0=1e9,y0=1
 function focusD(d){const b=bboxOf(d);const k=Math.min(KMAX,Math.max(1,.75*Math.min(VB.w/(b[2]-b[0]),VB.h/(b[3]-b[1]))));focus([(b[0]+b[2])/2,(b[1]+b[3])/2],k)}
 
 const P=new Map();let g0=null,moved=0,downT=0,lastTap=0;
-wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel,.updbtn"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel,.updbtn,.pickbar"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
 wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const pts=[...P.values()];
   if(pts.length===1&&g0){moved=Math.max(moved,Math.hypot(e.clientX-g0.cx,e.clientY-g0.cy));if(moved<6)return;beginLive();const a=toSvg(pts[0].x,pts[0].y);T.x=g0.T.x+(a.x-g0.p.x);T.y=g0.T.y+(a.y-g0.p.y);clamp();liveReq()}
   else if(pts.length>=2&&g0){moved=99;beginLive();const a=toSvg(pts[0].x,pts[0].y),b=toSvg(pts[1].x,pts[1].y);const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
     const nk=Math.min(KMAX,Math.max(1,g0.T.k*d/g0.d)),ux=(g0.m.x-g0.T.x)/g0.T.k,uy=(g0.m.y-g0.T.y)/g0.T.k;T.k=nk;T.x=mx-ux*nk;T.y=my-uy*nk;clamp();liveReq()}});
 const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size===0)commit();
-  if(P.size===0&&moved<14&&Date.now()-downT<500){const tn=Date.now(),p=toSvg(e.clientX,e.clientY);
+  if(P.size===0&&moved<14&&Date.now()-downT<500){const tn=Date.now(),p=toSvg(e.clientX,e.clientY);if(window._pick){const pk=window._pick;window._pick=null;pickDone(pk,[(p.x-T.x)/T.k,(p.y-T.y)/T.k]);return}
     if(tn-lastTap<300){zoomAt(2.2,p.x,p.y,true);lastTap=0;return}
     lastTap=tn;const el=document.elementFromPoint(e.clientX,e.clientY);
     let thA=null;{let best=26;document.querySelectorAll("#gT .mkc").forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<best){best=d;thA=c.getAttribute("data-th")}})}if(thA){lastTap=0;const [oo,kk]=thA.split("|");openThreat(oo,kk);return}
@@ -761,17 +796,6 @@ const TOPH={};G.O.forEach(o=>TOPH[o.id]=0);
 function renderStats(){
   const ra=G.U.filter(u=>ST[u.id].al).length,oa=G.O.filter(o=>oStat(o.id).a>0).length;
   $("#stNow").textContent=ra;$("#stNowSub").textContent=`${oa} ${t("cntO")}`;
-  $("#stToday").textContent=H24.reduce((a,b)=>a+b,0);
-  const s=ST[S.mine];$("#stMine").textContent=s.today;
-  const md=s.today*37+(s.al?Math.floor((Date.now()-s.since)/M):0);$("#stMineDur").textContent=md>=60*24?"24+ "+t("h"):(md>=60?Math.floor(md/60)+t("h")+" "+(md%60)+t("m"):md+" "+t("m"));
-  const hr=new Date().getHours(),mx=Math.max(1,...H24);
-  $("#bars24").innerHTML=H24.map((v,i)=>{const h=(i+hr+1)%24;return`<div class="${v>mx*.7?"hot":""} ${i===23?"now":""}" style="height:${v/mx*100}%" title="${h}:00 — ${v}"></div>`}).join("");
-  const lab=i=>String((i+hr+1)%24).padStart(2,"0")+":00";$("#ax24").innerHTML=`<span>${lab(0)}</span><span>${lab(8)}</span><span>${lab(16)}</span><span>${t("nowL")}</span>`;
-  $("#c7s").textContent=nm(U[S.mine]);
-  const wd=(new Date().getDay()+6)%7,wm=Math.max(1,...WEEK,s.today);
-  $("#wk").innerHTML=WEEK.map((v,i)=>{const day=(wd-6+i+7)%7;const val=i===6?s.today:v;return`<div class="c ${i===6?"today":""}"><em class="mono">${val}</em><i style="height:${Math.max(4,val/wm*70)}px"></i><span>${t("days")[day]}</span></div>`}).join("");
-  const top=G.O.slice().sort((a,b)=>TOPH[b.id]-TOPH[a.id]).slice(0,6);
-  $("#top5").innerHTML=top.map((o,i)=>`<div class="tr"><span class="n mono">${i+1}</span><span class="nm">${oName(o)}</span><span class="bw"><i style="width:${TOPH[o.id]/168*100}%"></i></span><span class="v mono">${TOPH[o.id]} ${t("h")}</span></div>`).join("");
 }
 
 /* ---------- siren (Web Audio, synthesized) ---------- */
@@ -796,10 +820,10 @@ $("#sirenBtn").onclick=()=>{if(siren){sirenStop()}else sirenStart(14)};
 setInterval(()=>{if(siren&&AC&&siren.oscs.length){/* auto-reset UI after end */}},1000);
 $("#vol").value=S.vol;$("#vol").oninput=e=>{S.vol=+e.target.value;save();if(siren)siren.master.gain.value=S.vol/100*.35};
 
-function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
+function onAlert(id,start){const pl=S.places.find(p=>{const u=unitAtAll(p.p);return u&&u.id===id});if(id!==S.mine&&!(S.nFav&&S.fav.includes(id))&&!pl)return;
   const region=U[id]||G.K.find(k=>k.id===id);if(!region)return;
-  if(start&&S.nAlert){const title=t("alertIn")(nm(region));toast(title,true);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Follow official safety instructions.":"Дотримуйся офіційних сигналів безпеки.");if(S.nSound&&id===S.mine)sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
-  if(!start&&S.nClear){const title=t("clearIn")(nm(region));toast(title);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Check official sources for updates.":"Перевір офіційні джерела для оновлень.")}}
+  if(start&&S.nAlert){const title=(pl?pl.n+": ":"")+t("alertIn")(nm(region));toast(title,true);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Follow official safety instructions.":"Дотримуйся офіційних сигналів безпеки.");if(S.nSound&&(id===S.mine||(pl&&S.places[S.pi]===pl)))sirenStart(12);else if(S.nVibro&&navigator.vibrate)navigator.vibrate(300)}
+  if(!start&&S.nClear){const title=(pl?pl.n+": ":"")+t("clearIn")(nm(region));toast(title);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Check official sources for updates.":"Перевір офіційні джерела для оновлень.")}}
 
 function updateFeedUI(){
   const pill=$("#modePill"),notice=$("#feedNotice"),en=S.lang==="en";
@@ -853,7 +877,7 @@ async function syncNeptunAlerts(){
     if(!response.ok)throw new Error("HTTP "+response.status);
     const payload=await response.json();
     if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
-    applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());
+    applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());histUpdate(histBoot);histBoot=false;
   }catch(error){
     feedError=true;updateFeedUI();
     if(!dataReady)console.warn("NEPTUN feed unavailable",error);
@@ -923,7 +947,7 @@ function closeThreat(){$("#tsheet").classList.remove("on");curT=null;if(!$("#she
 $("#tClose").onclick=closeThreat;
 $("#bd").addEventListener("click",()=>{if(Date.now()-(window._openedAt||0)<500)return;closeThreat()});
 $("#tShow").onclick=()=>{const p=thInfo(...curT).pt;const keep=curT;closeThreat();closeSheet();focus(p,5);setTimeout(()=>ping(p),450)};
-$("#tGeo").onclick=()=>{if(!navigator.geolocation){toast(t("geoFail"));return}navigator.geolocation.getCurrentPosition(p=>{S.home=LL2P(p.coords.latitude,p.coords.longitude);save();if(curT)openThreat(...curT);toast(t("geoOk"))},()=>toast(t("geoFail")),{timeout:8000})};
+$("#tGeo").onclick=()=>{if(!navigator.geolocation){toast(t("geoFail"));return}navigator.geolocation.getCurrentPosition(p=>{setHomePt(LL2P(p.coords.latitude,p.coords.longitude));save();if(curT)openThreat(...curT);toast(t("geoOk"))},()=>toast(t("geoFail")),{timeout:8000})};
 {let ty=null;$("#tsheet").addEventListener("touchstart",e=>ty=e.touches[0].clientY,{passive:true});$("#tsheet").addEventListener("touchend",e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>70)closeThreat();ty=null})}
 
 /* ---------- base map tiles (OpenStreetMap data, CARTO style) ---------- */
@@ -972,6 +996,16 @@ function applyThreatsArr(arr){
   const sig=JSON.stringify(next)+JSON.stringify(Object.keys(TI).filter(k=>TI[k].live).map(k=>[k,TI[k].t]));
   if(sig!==window._thSig){window._thSig=sig;TH_LIVE=next;paint()}else TH_LIVE=next;
 }
+function unitAtAll(p){try{const pt=new DOMPoint(p[0],p[1]);return [...G.K,...G.U].find(u=>u.el.isPointInFill(pt))||null}catch(e){return null}}
+const uName=id=>{const u=U[id]||G.K.find(k=>k.id===id);return u?nm(u):""};
+function trackedIds(){const st=new Set();if(S.mine&&ST[S.mine])st.add(S.mine);S.places.forEach(p=>{const u=unitAtAll(p.p);if(u)st.add(u.id)});return [...st]}
+let histBoot=true;
+function histUpdate(boot){const now=Date.now(),ids=trackedIds(),tr=new Set(ids);
+  ids.forEach(id=>{const st=ST[id];if(!st)return;const open=S.hist.find(h=>h.u===id&&h.e==null);
+    if(st.al){if(!open)S.hist.push({u:id,s:st.since||now,e:null,l:now});else open.l=now}
+    else if(open)open.e=boot?open.l:now});
+  S.hist.forEach(h=>{if(h.e==null&&!tr.has(h.u))h.e=h.l});
+  if(S.hist.length>600)S.hist=S.hist.slice(-600);save()}
 async function syncThreats(){
   try{
     const r=await fetch("https://neptun.in.ua/api/v1/threats",{method:"GET",cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
@@ -985,25 +1019,31 @@ syncThreats();setInterval(syncThreats,15000);
 /* ---------- shell v10: home beacon, nearest threat, menu ---------- */
 const gH=mk("g",{id:"gH"},vp);gH.style.pointerEvents="none";
 const homePt=()=>S.home||(U[S.mine]?U[S.mine].c:null);
-function hscale(){const g=gH.querySelector(".hm");if(g)g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${1/(ratio()*T.k)})`)}
-function drawHome(){gH.innerHTML="";const h=homePt();if(!h)return;
+function hscale(){const r=1/(ratio()*T.k);gH.querySelectorAll(".hm").forEach(g=>g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${r})`))}
+function drawHome(){gH.innerHTML="";
+  S.places.forEach((pl,i)=>{if(i===S.pi)return;const g=mk("g",{class:"hm"},gH);g._c=pl.p;g.classList.add("hm2");mk("circle",{r:5,class:"hd2"},g);mk("text",{y:19,class:"homelbl"},g).textContent=pl.n});
+  const h=homePt();if(!h){hscale();return}
   const ll=P2LL(h),upk=G.B.s*KX/(111.32*Math.cos(ll[1]*RAD));
   [25,50,100].forEach(km=>mk("circle",{cx:h[0],cy:h[1],r:km*upk,class:"hr"},gH));
-  const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"homelbl"},g).textContent=S.lang==="en"?"Home":"Дім";hscale()}
+  const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"homelbl"},g).textContent=(S.places[S.pi]&&S.places[S.pi].n)||(S.lang==="en"?"Home":"Дім");hscale()}
 function nearUpdate(){const h=homePt(),en=S.lang==="en";let list=[];
   Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;list.push({o,k,i,d:h?hav(P2LL(h),P2LL(i.pt)):null})}));
   list.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
   const btn=$("#thBtn");$("#thBtnT").textContent=list.length?(en?"Threats":"Загрози")+" · "+list.length:(en?"No threats":"Загроз немає");
   btn.classList.toggle("hot",list.some(x=>!isDr(x.k)||(x.d!=null&&x.d<25)));
   const oa=G.O.filter(o=>oStat(o.id).a>0).length;
-  $("#thHead").textContent=(en?"Under alert: ":"Під тривогою: ")+oa+(en?" oblasts":" областей")+(h?"":(en?" · set home to see distance":" · познач дім, щоб бачити відстань"));
+  const pu=h?unitAtAll(h):null,pn=(S.places[S.pi]&&S.places[S.pi].n)||(en?"Home":"Дім");
+  let l1=(en?"Under alert: ":"Під тривогою: ")+oa+(en?" oblasts":" областей");
+  if(pu){l1=pn+": "+(ST[pu.id]&&ST[pu.id].al?(en?"alert for ":"тривога вже ")+fmtHMS(Date.now()-ST[pu.id].since):(en?"calm":"спокійно"))+"  ·  "+l1}
+  else if(!h)l1+=en?" · set a place to see distance":" · познач місце, щоб бачити відстань";
+  $("#thHead").textContent=l1;
   $("#thRows").innerHTML=list.length?list.map((x,n)=>`<button class="thr" data-n="${n}"><span class="b ${isDr(x.k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${x.k}"/></svg></span><span class="n">${TN[S.lang][x.k][0]}<small>${oName(O[x.o])} · ${fmtAgo(x.i.t)}</small></span><span class="d ${x.d!=null&&x.d<25?"hot":""}">${x.d!=null?fmtDist(x.d):"—"}</span></button>`).join(""):`<div class="thempty">${en?"No active threats on the map right now":"Зараз на карті немає активних загроз"}</div>`;
   $$("#thRows .thr").forEach(el=>el.onclick=()=>{const x=list[+el.dataset.n];$("#thPanel").hidden=true;btn.classList.remove("open");openThreat(x.o,x.k)})}
 $("#thBtn").onclick=()=>{const p=$("#thPanel");p.hidden=!p.hidden;$("#thBtn").classList.toggle("open",!p.hidden)};
 const _pS=paint;paint=function(){_pS();drawHome();nearUpdate()};
 const _aS=apply;apply=function(a){_aS(a);hscale()};
 function openMore(){const en=S.lang==="en";
-  $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My location":"Мій дім";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
+  $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
   $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator). Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор). Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
   $("#mxAbt").textContent=en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.";
@@ -1012,7 +1052,7 @@ function openMore(){const en=S.lang==="en";
 function closeMore(){$("#more").classList.remove("on");$("#moreBd").classList.remove("on")}
 $("#moreBtn").onclick=openMore;$("#moreBd").onclick=closeMore;$("#mClose").onclick=closeMore;
 $("#mSet").onclick=$("#mNot").onclick=()=>{closeMore();go("s-set")};
-$("#mHome").onclick=()=>{closeMore();go("s-map");$("#geoBtn").click()};
+$("#mHome").onclick=()=>{closeMore();openPlaces()};
 $$(".mlang button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();const sel=document.querySelector('[data-k="lang"]');if(sel)sel.value=S.lang;applyPrefs();openMore()});
 $$(".mrow").forEach(b=>b.onclick=()=>{const x=$(b.dataset.x==="src"?"#mxSrc":"#mxAbt");const on=!x.classList.contains("on");$$(".mtxt").forEach(e=>e.classList.remove("on"));$$(".mrow").forEach(e=>e.classList.remove("open"));if(on){x.classList.add("on");b.classList.add("open")}});
 
@@ -1030,10 +1070,64 @@ function tickUpd(){const en=S.lang==="en",el=$("#updT");if(!el)return;
   el.textContent=age==null?(en?"No data · tap to refresh":"Немає даних · натисни"):(en?"Updated ":"Оновлено ")+fmtHMS(age)+(en?" ago":" тому");
   $("#updBtn").classList.toggle("old",age==null||age>90000||feedError);
   const nt=$("#feedAge");if(nt)nt.textContent=age==null?"":fmtHMS(age)}
-setInterval(tickUpd,1000);
+setInterval(tickUpd,1000);setInterval(()=>{if(!$("#thPanel").hidden)nearUpdate()},1000);
 $("#updBtn").onclick=refreshNow;
 addEventListener("online",()=>refreshNow());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNow()});
+
+/* ---------- places ---------- */
+const PDEF=["Дім","Робота","Родина"];
+function placeStatus(pl){const en=S.lang==="en",u=unitAtAll(pl.p);if(!u)return{t:en?"outside the map":"поза картою",al:false};
+  const al=ST[u.id]&&ST[u.id].al;let line=uName(u.id)+" · "+(al?(en?"alert ":"тривога ")+fmtHMS(Date.now()-ST[u.id].since):(en?"calm":"спокійно"));
+  let best=null;Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;const d=hav(P2LL(pl.p),P2LL(i.pt));if(best==null||d<best)best=d}));
+  if(best!=null)line+=" · "+(en?"nearest threat ":"найближча загроза ")+fmtDist(best);return{t:line,al}}
+function renderPlaces(){const en=S.lang==="en";
+  $("#pTitle").textContent=en?"My places":"Мої місця";
+  $("#pList").innerHTML=S.places.length?S.places.map((pl,i)=>{const st=placeStatus(pl);return`<div class="pr ${i===S.pi?"on":""}" data-i="${i}"><button class="pdot" aria-label="select"></button><div class="pi"><input class="pn" value="${esc(pl.n)}" maxlength="24"><small class="${st.al?"al":""}">${esc(st.t)}</small></div><button class="pdel" aria-label="delete">✕</button></div>`}).join(""):`<div class="thempty">${en?"No places yet. Add your first one below.":"Місць ще немає. Додай перше нижче."}</div>`;
+  $("#pName").placeholder=en?"Name (e.g. Work)":"Назва (напр. Робота)";
+  if(!$("#pName").value)$("#pName").value=PDEF[S.places.length]||(en?"Place ":"Місце ")+(S.places.length+1);
+  $("#pGeo").textContent=en?"My location":"Моя геолокація";$("#pPick").textContent=en?"Pick on map":"Вибрати на карті";
+  $("#pNote").textContent=S.places.length>=6?(en?"Maximum 6 places.":"Максимум 6 місць."):"";
+  $$("#pList .pr").forEach(row=>{const i=+row.dataset.i;
+    row.onclick=e=>{if(e.target.closest(".pn")||e.target.closest(".pdel"))return;S.pi=i;syncHome();save();paint();renderPlaces()};
+    row.querySelector(".pn").oninput=e=>{S.places[i].n=e.target.value.slice(0,24)||"…";save();drawHome()};
+    row.querySelector(".pdel").onclick=()=>{S.places.splice(i,1);if(S.pi>=S.places.length)S.pi=Math.max(0,S.places.length-1);syncHome();save();paint();renderPlaces()}})}
+function openPlaces(){renderPlaces();$("#psheet").classList.add("on");$("#pBd").classList.add("on")}
+function closePlaces(){$("#psheet").classList.remove("on");$("#pBd").classList.remove("on")}
+function addPlace(name,pt){if(S.places.length>=6)return;S.places.push({n:(name||"").trim()||PDEF[S.places.length]||"Місце",p:pt});S.pi=S.places.length-1;syncHome();save();$("#pName").value="";paint();histUpdate(false)}
+$("#pBd").onclick=closePlaces;$("#pClose").onclick=closePlaces;
+$("#pGeo").onclick=()=>{if(S.places.length>=6)return;if(!navigator.geolocation){toast(t("geoFail"));return}
+  navigator.geolocation.getCurrentPosition(p=>{addPlace($("#pName").value,LL2P(p.coords.latitude,p.coords.longitude));renderPlaces();toast(t("geoOk"))},()=>toast(t("geoFail")),{timeout:8000})};
+$("#pPick").onclick=()=>{if(S.places.length>=6)return;const en=S.lang==="en",nm0=$("#pName").value.trim()||PDEF[S.places.length]||"Місце";
+  window._pick={name:nm0};closePlaces();go("s-map");$("#pickT").textContent=(en?"Tap the map to place “":"Торкнись карти, щоб поставити «")+nm0+(en?"”":"»");$("#pickX").textContent=en?"Cancel":"Скасувати";$("#pickBar").hidden=false};
+$("#pickX").onclick=()=>{window._pick=null;$("#pickBar").hidden=true};
+function pickDone(pk,p){$("#pickBar").hidden=true;addPlace(pk.name,p);toast(S.lang==="en"?"Place added":"Місце додано")}
+
+/* ---------- history (real, collected by the app) ---------- */
+function renderHist(){const en=S.lang==="en",now=Date.now(),D=864e5,ids=new Set(trackedIds());
+  const ev=S.hist.filter(h=>ids.has(h.u)).map(h=>({u:h.u,s:h.s,e:h.e==null?now:h.e,open:h.e==null}));
+  const ov=(a,b,x,y)=>Math.max(0,Math.min(b,y)-Math.max(a,x));
+  const cnt=(from)=>ev.filter(h=>h.e>from).length,dur=(from)=>ev.reduce((a,h)=>a+ov(h.s,h.e,from,now),0);
+  const fm=ms=>{const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+(en?"h ":" г ")+(m%60)+(en?"m":" хв"):m+(en?" min":" хв")};
+  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+  set("#stT1",en?"Alerts, 24h":"Тривог за 24 год");$("#stToday").textContent=cnt(now-D);set("#stT1s",en?"my places":"мої місця");
+  set("#stT2",en?"Alerts, 7 days":"Тривог за 7 днів");$("#stMine").textContent=cnt(now-7*D);set("#stT2s",en?"my places":"мої місця");
+  set("#stT3",en?"Under alert, 24h":"Під тривогою, 24 год");$("#stMineDur").textContent=fm(dur(now-D));set("#stT3s",en?"total time":"сумарно");
+  set("#hH1",en?"Alerts by hour":"Тривоги по годинах");set("#hH1s",en?"Last 24 hours, minutes under alert":"Остання доба, хвилин під тривогою");
+  const hr0=new Date();hr0.setMinutes(0,0,0);const slots=[];for(let i=23;i>=0;i--){const a=hr0.getTime()-i*36e5;slots.push({a,v:ev.reduce((x,h)=>x+ov(h.s,h.e,a,a+36e5),0)/60000})}
+  const mx=Math.max(1,...slots.map(x=>x.v));
+  $("#bars24").innerHTML=slots.map((x,i)=>`<div class="${x.v>30?"hot":""} ${i===23?"now":""}" style="height:${Math.max(x.v?6:0,x.v/mx*100)}%" title="${new Date(x.a).getHours()}:00 — ${Math.round(x.v)}"></div>`).join("");
+  $("#ax24").innerHTML=`<span>${String(new Date(slots[0].a).getHours()).padStart(2,"0")}:00</span><span>${String(new Date(slots[8].a).getHours()).padStart(2,"0")}:00</span><span>${String(new Date(slots[16].a).getHours()).padStart(2,"0")}:00</span><span>${t("nowL")}</span>`;
+  set("#hH2",en?"Last 7 days":"Останні 7 днів");set("#c7s",en?"Number of alerts per day":"Кількість тривог по днях");
+  const d0=new Date();d0.setHours(0,0,0,0);const days=[];for(let i=6;i>=0;i--){const a=d0.getTime()-i*D;days.push({a,v:ev.filter(h=>h.s<a+D&&h.e>a).length})}
+  const wm=Math.max(1,...days.map(x=>x.v));
+  $("#wk").innerHTML=days.map((x,i)=>`<div class="c ${i===6?"today":""}"><em class="mono">${x.v}</em><i style="height:${Math.max(4,x.v/wm*70)}px"></i><span>${t("days")[(new Date(x.a).getDay()+6)%7]}</span></div>`).join("");
+  set("#hH3",en?"Recent alerts":"Останні тривоги");
+  const fmt=ts=>new Date(ts).toLocaleString(en?"en-GB":"uk-UA",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  const last=ev.slice().sort((a,b)=>b.s-a.s).slice(0,8);
+  $("#hList").innerHTML=last.length?last.map(h=>`<div class="hr2"><div><b>${esc(uName(h.u))}</b><small>${fmt(h.s)}${h.open?"":" → "+new Date(h.e).toLocaleTimeString(en?"en-GB":"uk-UA",{hour:"2-digit",minute:"2-digit"})}</small></div><span class="${h.open?"red":""}">${h.open?(en?"now · ":"триває · ")+fm(h.e-h.s):fm(h.e-h.s)}</span></div>`).join(""):`<div class="thempty">${en?"No alerts recorded yet.":"Тривог ще не записано."}</div>`;
+  set("#hNote",en?"History is collected by this app from the moment it first sees an alert for your places. Older alerts are not available.":"Історію збирає сам застосунок з моменту, коли вперше побачив тривогу у твоїх місцях. Старіших тривог немає.")}
+const _rs2=renderStats;renderStats=function(){_rs2();renderHist()};
 
 /* ---------- tabs ---------- */
 function go(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id));$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));if(id!=="s-map")closeSheet();if(id==="s-reg")renderList();if(id==="s-stat")renderStats();if(id==="s-map")requestAnimationFrame(()=>apply())}
@@ -1051,7 +1145,7 @@ $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t(
   navigator.geolocation.getCurrentPosition(p=>{const[x,y]=LL2P(p.coords.latitude,p.coords.longitude);
     let hit=null;try{const pt=new DOMPoint(x,y);hit=G.U.find(u=>u.el.isPointInFill(pt))}catch(e){}
     if(!hit){let bd=1e9;G.U.forEach(u=>{const d=Math.hypot(u.c[0]-x,u.c[1]-y);if(d<bd){bd=d;hit=bd<60?u:null}})}
-    S.home=[x,y];if(hit){S.mine=hit.id;save();refreshAll();$("#geoSub").textContent=t("geoOk")+": "+nm(hit)}else $("#geoSub").textContent=t("geoFail")},()=>$("#geoSub").textContent=t("geoFail"),{timeout:8000})};
+    setHomePt([x,y]);if(hit){S.mine=hit.id;save();refreshAll();$("#geoSub").textContent=t("geoOk")+": "+nm(hit)}else $("#geoSub").textContent=t("geoFail")},()=>$("#geoSub").textContent=t("geoFail"),{timeout:8000})};
 
 function refreshAll(){fillSelects();paint()}
 function applyPrefs(){const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
