@@ -397,9 +397,53 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
 .hd2{fill:#2FBF7F;stroke:#fff;stroke-width:1.8}
 .hr2{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
 .hr2:last-child{border-bottom:0}.hr2>div{flex:1;min-width:0}.hr2 b{display:block;font-size:14px}.hr2 small{font-size:12px;color:var(--muted)}.hr2 span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.hr2 span.red{color:var(--alert)}
+
+/* ===== v2.7 ULTRA skin ===== */
+:root{--glass:rgba(13,16,21,.9)}
+:root:not([data-theme="dark"]){--glass:rgba(255,255,255,.94)}
+.tabs{left:94px!important;height:68px!important;padding:7px!important;gap:4px;border-radius:34px!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
+.tabs button{height:54px!important;border-radius:27px;flex-direction:row!important;gap:7px!important;font-size:13px!important;transition:background .22s,color .22s,flex .22s}
+.tabs button span{display:none}.tabs button.on span{display:inline}
+.tabs button.on{flex:1.9;background:var(--text);color:var(--bg)!important}
+.morebtn{width:68px!important;height:68px!important}
+#s-map .legend,#s-map .zl{bottom:calc(env(safe-area-inset-bottom) + 104px)!important}
+.attr{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
+.brand .ver{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;margin-left:7px;padding:2px 6px;border-radius:7px;background:linear-gradient(135deg,#FF5A5F,#E8AE2E);color:#111}
+.mapctl{border-radius:22px!important;overflow:hidden}
+.mapctl button{width:46px!important;height:44px!important}
+.thbtn,.updbtn{border-radius:18px!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.thbtn{font-weight:800}
+.thbtn.hot{box-shadow:0 0 0 1.5px rgba(255,90,95,.7),0 6px 22px rgba(255,60,70,.35)}
+.updbtn svg.rg{width:17px;height:17px;overflow:visible}
+.updbtn svg.rg circle{fill:none;stroke-width:2.8}
+.updbtn svg.rg .rb{stroke:var(--line)}
+.updbtn svg.rg .rp{stroke:currentColor;stroke-dasharray:56.5;stroke-dashoffset:56.5;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset 1s linear}
+.updbtn.spin svg.rg{animation:spin .7s linear infinite}
+.abar{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 66px);z-index:7;display:none;align-items:center;gap:12px;padding:10px 15px;border-radius:20px;background:linear-gradient(135deg,#D32F36,#8A1A20);color:#fff;box-shadow:0 10px 28px rgba(210,40,50,.5)}
+html.hasab .abar{display:flex}
+.abar i{width:12px;height:12px;border-radius:50%;background:#fff;flex:none;animation:ab 1.2s ease-in-out infinite}
+.abar>div{min-width:0}.abar b{display:block;font-size:14px;letter-spacing:.02em}.abar small{display:block;opacity:.92;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ab{50%{opacity:.3;transform:scale(.7)}}
+html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html.hasab .lypop{transform:translateY(74px)}
+.lypop{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 62px + 236px);z-index:9;width:236px;padding:13px;border-radius:20px;background:var(--glass);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.lypop[hidden]{display:none}
+.lypop .mviews button{padding:7px 10px;font-size:12px}.lypop h5{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lyrow{display:flex;gap:7px;margin-top:10px}
+.lyrow button{flex:1;padding:9px 6px;border-radius:12px;border:1.5px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.lyrow button.on{color:var(--text);border-color:var(--text)}
+#splash{position:fixed;inset:0;z-index:999;background:#07090C;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+#splash.gone{opacity:0;visibility:hidden}
+.spl{text-align:center;color:#EEF1F5}
+.splm{position:relative;width:86px;height:86px;margin:0 auto 16px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#1B2129,#0C0F13);border:1px solid rgba(255,255,255,.1)}
+.splm svg{width:44px;height:44px}
+.splm i{position:absolute;inset:-2px;border-radius:28px;border:2px solid rgba(255,90,95,.55);animation:splr 1.6s ease-out infinite}
+.splm i+i{animation-delay:.8s}
+@keyframes splr{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.spl b{display:block;font-size:30px;letter-spacing:.02em}.spl small{display:block;margin-top:6px;font-size:11px;letter-spacing:.34em;color:#8C97A6}
 </style>
 </head>
 <body>
+<div id="splash"><div class="spl"><div class="splm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><i></i><i></i></div><b>OralUA</b><small>2.7 · ULTRA</small></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-shahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2l1.3 3.6 7.9 10.6-.5 1.7-6.6-1.1L12 19.6 9.9 17l-6.6 1.1-.5-1.7 7.9-10.6z"/><path d="M9.3 21.3h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-jetshahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6l1.5 6.2 7.6 7.4-.5 1.6-7-1.9-.5 3.1-1.1.7-1.1-.7-.5-3.1-7 1.9-.5-1.6 7.6-7.4z"/><path d="M10.4 20.6v2M13.6 20.6v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
@@ -417,7 +461,7 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
 </defs></svg>
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA</div>
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA<em class="ver">2.7</em></div>
     <div class="sp"></div>
     <div class="pill" id="modePill"><i></i><span>Демо</span></div>
     <div class="clock mono" id="clock">--:--</div>
@@ -436,11 +480,13 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
         <div class="counter"><div><b class="mono" id="cntO">0</b><span data-i="cntO">областей</span></div><div><b class="mono" id="cntR">0</b><span data-i="cntR">районів</span></div></div>
         <div class="live-summary" id="liveSummary">Завантаження статусів…</div>
         <div class="mapctl">
+          <button id="zlay" aria-label="layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
           <button id="zin" aria-label="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
           <button id="zout" aria-label="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
           <button id="zreset" aria-label="reset"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button id="zmine" aria-label="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
         </div>
+        <div class="lypop" id="lyPop" hidden><h5 id="lyT"></h5><div class="mviews" id="lyViews"></div><div class="lyrow"><button id="lyLab"></button><button id="lyIco"></button></div></div>
         <div class="legend">
           <span><i style="background:var(--alert-fill)"></i><b data-i="lMissile">Ракети</b></span>
           <span><i style="background:var(--drone-fill)"></i><b data-i="lDrone">БпЛА</b></span>
@@ -449,7 +495,8 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
         <div class="zl mono" id="zl">×1</div>
         <div class="attr" id="attr">NEPTUN · Карта © Esri, © OpenStreetMap</div>
         <button class="thbtn" id="thBtn"><svg viewBox="0 0 24 24"><use href="#i-shahed"/></svg><span id="thBtnT"></span><i>▾</i></button>
-        <button class="updbtn" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg><span id="updT"></span></button>
+        <div class="abar" id="abar"><i></i><div><b id="abT"></b><small id="abS"></small></div></div>
+        <button class="updbtn" id="updBtn"><svg class="rg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="rb"/><circle cx="12" cy="12" r="9" class="rp" id="updRing"/></svg><span id="updT"></span></button>
         <div class="thpanel" id="thPanel" hidden><div class="thh" id="thHead"></div><div id="thRows"></div></div>
         <div class="zoomhint" id="hint" data-i="hint">Наблизьте, щоб побачити райони</div>
       </div>
@@ -714,7 +761,7 @@ function bboxOf(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);let x0=1e9,y0=1
 function focusD(d){const b=bboxOf(d);const k=Math.min(KMAX,Math.max(1,.75*Math.min(VB.w/(b[2]-b[0]),VB.h/(b[3]-b[1]))));focus([(b[0]+b[2])/2,(b[1]+b[3])/2],k)}
 
 const P=new Map();let g0=null,moved=0,downT=0,lastTap=0;
-wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel,.updbtn,.pickbar"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel,.updbtn,.pickbar,.lypop,.abar"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
 wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const pts=[...P.values()];
   if(pts.length===1&&g0){moved=Math.max(moved,Math.hypot(e.clientX-g0.cx,e.clientY-g0.cy));if(moved<6)return;beginLive();const a=toSvg(pts[0].x,pts[0].y);T.x=g0.T.x+(a.x-g0.p.x);T.y=g0.T.y+(a.y-g0.p.y);clamp();liveReq()}
   else if(pts.length>=2&&g0){moved=99;beginLive();const a=toSvg(pts[0].x,pts[0].y),b=toSvg(pts[1].x,pts[1].y);const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
@@ -914,9 +961,7 @@ function applyAlertsPayload(payload,silent){
 }
 async function syncNeptunAlerts(){
   try{
-    const response=await fetch("https://neptun.in.ua/api/v1/alerts",{method:"GET",cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const payload=await response.json();
+    const payload=await getJson("https://neptun.in.ua/api/v1/alerts");
     if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
     applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());histUpdate(histBoot);histBoot=false;
   }catch(error){
@@ -1017,9 +1062,10 @@ function tileUpdate(){
     if(gB.querySelector('[data-key="'+key+'"]'))continue;
     const im=mk("image",{x:sc*(tx*360/n-180-lon0),y:sc*(MY0-(180-ty*360/n)),width:tw+.4,height:tw+.4,preserveAspectRatio:"none","data-key":key,"data-tok":tok,"data-st":style},gB);
     im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/"+MV[style]+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
-    im.addEventListener("error",()=>im.remove());
+    im.addEventListener("error",()=>im.remove());im.addEventListener("load",()=>{im.dataset.ok=1});
   }
   [...gB.children].forEach(e=>{if(e.dataset.st!==style)e.remove();else if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
+  const sid=window._sw=(window._sw||0)+1;(function sweep(n){if(sid!==window._sw)return;const pend=[...gB.children].filter(e=>e.dataset.tok===tok&&!e.dataset.ok);if(pend.length&&n<8){setTimeout(()=>sweep(n+1),700);return}[...gB.children].forEach(e=>{if(e.dataset.tok!==tok)e.remove()})})(0);
   TL.tok=tok;clearTimeout(TL.old);TL.old=setTimeout(()=>[...gB.children].forEach(e=>{if(e.dataset.tok!==TL.tok)e.remove()}),800);
 }
 const _apT=apply;apply=function(an){_apT(an);clearTimeout(TL.timer);TL.timer=setTimeout(tileUpdate,260)};
@@ -1058,7 +1104,7 @@ function histUpdate(boot){const now=Date.now(),ids=trackedIds(),tr=new Set(ids);
   window.__geo=(id,lat,lon,acc)=>{const c=cb[id];if(!c)return;delete cb[id];if(lat==null)c.err&&c.err({code:acc||2,message:"geo"});else c.ok({coords:{latitude:lat,longitude:lon,accuracy:acc||50},timestamp:Date.now()})};
   Object.defineProperty(navigator,"geolocation",{configurable:true,value:{getCurrentPosition(ok,err){const id=++n;cb[id]={ok,err};AndroidBridge.getLocation(id)},watchPosition(){return 0},clearWatch(){}}})})();
 let _nfId=0;const _nfCb={};window.__nf=(id,body,code)=>{const c=_nfCb[id];delete _nfCb[id];if(c)c(body,code)};
-function getJson(url){return new Promise((res,rej)=>{if(window.AndroidBridge&&AndroidBridge.httpGet){const id=++_nfId;_nfCb[id]=(b,c)=>{if(b==null||c<200||c>=300)rej(new Error("HTTP "+c));else try{res(JSON.parse(b))}catch(e){rej(e)}};setTimeout(()=>{if(_nfCb[id]){delete _nfCb[id];rej(new Error("timeout"))}},20000);AndroidBridge.httpGet(id,url)}else fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res,rej)})}
+function getJson(url){return new Promise((res,rej)=>{if(window.AndroidBridge&&AndroidBridge.httpGet){const id=++_nfId;_nfCb[id]=(b,c)=>{if(b==null||c<200||c>=300)rej(new Error("HTTP "+c));else try{res(JSON.parse(b))}catch(e){rej(e)}};setTimeout(()=>{if(_nfCb[id]){delete _nfCb[id];rej(new Error("timeout"))}},12000);AndroidBridge.httpGet(id,url)}else{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);fetch(url,{cache:"no-store",signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res,rej)}})}
 const MAPA_K={drone_piston:"shahed",drone_jet:"jetshahed",drone_fpv:"recon",missile_cruise:"cruise",missile_ballistic:"ballistic",bomb:"kab"};
 function mapaItems(j){const out=[],seen=new Set();(function w(v,d){if(!v||typeof v!=="object"||d>6||seen.has(v))return;seen.add(v);if(Array.isArray(v)){v.forEach(x=>w(x,d+1));return}
   if("lat" in v&&"lon" in v&&v.kind){out.push(v);return}Object.keys(v).forEach(k=>{if(k!=="trail"&&k!=="trails")w(v[k],d+1)})})(j,0);
@@ -1105,7 +1151,7 @@ function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
   $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
-  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v0.7.0";
+  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v2.7.0 ULTRA";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
   $("#mvT").textContent=en?"Map view":"Вигляд карти";
   $("#mviews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
@@ -1235,6 +1281,27 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>S.t
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}
 applyPrefs();if(S.nAlert&&window.AndroidBridge&&AndroidBridge.requestNotificationPermission)setTimeout(()=>AndroidBridge.requestNotificationPermission(),1500);tick();setInterval(tick,10000);setInterval(paint,30000);loadCache();syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);tickUpd();
 window.addEventListener("resize",()=>apply());
+
+/* ===== v2.7 ULTRA ===== */
+function alertBarUpdate(){try{const h=homePt(),en=S.lang==="en";let on=false;
+  if(h){const u=unitAtAll(h);if(u&&ST[u.id]&&ST[u.id].al){on=true;let best=null;
+    Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;const d=hav(P2LL(h),P2LL(i.pt));if(best==null||d<best.d)best={d,k}}));
+    const pn=(S.places[S.pi]&&S.places[S.pi].n)||(en?"Home":"Дім");
+    $("#abT").textContent=(en?"AIR RAID ALERT · ":"ПОВІТРЯНА ТРИВОГА · ")+pn;
+    $("#abS").textContent=uName(u.id)+" · "+fmtHMS(Date.now()-ST[u.id].since)+(best?" · "+TN[S.lang][best.k][0]+" "+fmtDist(best.d):"")}}
+  document.documentElement.classList.toggle("hasab",on)}catch(e){}}
+function ringUpdate(){const r=$("#updRing");if(!r)return;const age=lastDataAt?Date.now()-lastDataAt:15000;r.style.strokeDashoffset=String(56.5*(1-Math.min(1,age/15000)))}
+setInterval(()=>{alertBarUpdate();ringUpdate()},1000);alertBarUpdate();
+function lyRender(){const en=S.lang==="en";$("#lyT").textContent=en?"Map layers":"Шари карти";
+  $("#lyViews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
+  $$("#lyViews button").forEach(b=>b.onclick=()=>{S.mapv=b.dataset.mv;S.eco=false;save();applyPrefs();lyRender()});
+  $("#lyLab").textContent=en?"Labels":"Назви";$("#lyIco").textContent=en?"Threat icons":"Іконки загроз";
+  $("#lyLab").classList.toggle("on",!!S.labels);$("#lyIco").classList.toggle("on",!!S.icons)}
+$("#zlay").onclick=()=>{const p=$("#lyPop");p.hidden=!p.hidden;if(!p.hidden)lyRender()};
+$("#lyLab").onclick=()=>{S.labels=!S.labels;save();applyPrefs();lyRender()};
+$("#lyIco").onclick=()=>{S.icons=!S.icons;save();applyPrefs();lyRender()};
+wrap.addEventListener("pointerdown",e=>{if(!e.target.closest(".lypop,#zlay"))$("#lyPop").hidden=true},true);
+setTimeout(()=>{const s=$("#splash");if(s){s.classList.add("gone");setTimeout(()=>s.remove(),700)}},1400);
 </script>
 </body>
 </html>
