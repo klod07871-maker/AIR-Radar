@@ -350,6 +350,9 @@ input,select{font:inherit;color:inherit}
 :root:not([data-theme="dark"]){--glass:rgba(255,255,255,.95)}
 .mkc{filter:none!important}
 .mapctl,.legend,.thbtn,.thpanel,.tabs,.morebtn{box-shadow:0 2px 8px rgba(0,0,0,.28)!important}
+.mkc,.mkc.dr{fill:transparent!important;stroke:none!important}
+.mki,.mki.dr{color:#fff!important;pointer-events:none}
+.mkh{color:#0B0D10;stroke:#0B0D10;stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
 </style>
 </head>
 <body>
@@ -862,7 +865,7 @@ let TH_LIVE={};
 const thOf=o=>TH_LIVE[o]||[];
 function randThreats(){const p=["shahed","shahed","recon","cruise","ballistic","kab","aviation","hyper"];const a=p[Math.floor(Math.random()*p.length)];const b=Math.random()<.35?p[Math.floor(Math.random()*p.length)]:a;return a===b?[a]:[a,b]}
 function drawMarkers(){const gT=$("#gT");gT.innerHTML="";if(!S.icons)return;
-  G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;th.forEach((k,i)=>{const a=o.id+"|"+k,li=TI[a]&&TI[a].live?TI[a]:null;const g=mk("g",{class:"mk"},gT);g._live=!!li;g._c=li?[li.pt[0],li.pt[1]]:[o.c[0]+(i-(th.length-1)/2)*0,o.c[1]+(o.id==="UA32"?32:0)];const x=li?0:(i-(th.length-1)/2)*25;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:10.5,class:"mkc"+dc,"data-th":a},g);mk("use",{href:"#i-"+k,x:x-7.5,y:-29.5,width:15,height:15,class:"mki"+dc,"data-th":a,transform:(li&&li.hd!=null&&!["art","street","chem","nuke"].includes(k))?`rotate(${li.hd.toFixed(0)} ${x} -22)`:null},g)})});scaleMarkers()}
+  G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;th.forEach((k,i)=>{const a=o.id+"|"+k,li=TI[a]&&TI[a].live?TI[a]:null;const g=mk("g",{class:"mk"},gT);g._live=!!li;g._c=li?[li.pt[0],li.pt[1]]:[o.c[0]+(i-(th.length-1)/2)*0,o.c[1]+(o.id==="UA32"?32:0)];const x=li?0:(i-(th.length-1)/2)*25;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:15,class:"mkc"+dc,"data-th":a},g);const _rt=(li&&li.hd!=null&&!["art","street","chem","nuke"].includes(k))?`rotate(${li.hd.toFixed(0)} ${x} -22)`:null;mk("use",{href:"#i-"+k,x:x-12,y:-34,width:24,height:24,class:"mkh","data-th":a,transform:_rt},g);mk("use",{href:"#i-"+k,x:x-12,y:-34,width:24,height:24,class:"mki","data-th":a,transform:(li&&li.hd!=null&&!["art","street","chem","nuke"].includes(k))?`rotate(${li.hd.toFixed(0)} ${x} -22)`:null},g)})});scaleMarkers()}
 function scaleMarkers(){const r=ratio()*T.k,s=(T.k<1.6?.8:1)/r;[...document.querySelectorAll("#gT .mk")].forEach(g=>g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${s})${g._live?" translate(0 22)":""}`))}
 function thList(oid){return thOf(oid).map(k=>`<span class="chip" onclick="openThreat('${oid}','${k}')">${ico(k)}${TN[S.lang][k][1]}</span>`).join("")}
 function renderThreatGrid(){const g=$("#thg");if(!g)return;g.innerHTML=TKEYS.map(k=>{const n=G.O.filter(o=>thOf(o.id).includes(k)).length;const fo=G.O.find(o=>thOf(o.id).includes(k));return`<div class="it ${n?"on":""} ${isDr(k)?"dr":""}" ${fo?`onclick="go('s-map');openThreat('${fo.id}','${k}')" style="cursor:pointer"`:""}>${ico(k)}<b>${TN[S.lang][k][0]}</b><span>${n?t("thOn")(n):t("thNone")}</span></div>`}).join("")}
