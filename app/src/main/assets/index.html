@@ -309,6 +309,8 @@ input,select{font:inherit;color:inherit}
 .mlang{display:flex;background:var(--surface2);border-radius:20px;padding:3px}
 .mlang button{padding:7px 14px;border-radius:17px;font-size:13px;font-weight:700;color:var(--muted)}
 .mlang button.on{background:var(--text);color:var(--bg)}
+.msrc{margin:14px 0 4px;padding:12px;border-radius:16px;background:var(--surface2)}.msrc h4{margin:0 0 4px;font-size:13px;font-weight:800}.msrc p{margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.35}
+.msrc .opt{display:flex;gap:8px}.msrc .opt button{flex:1;padding:11px 8px;border-radius:13px;border:1.5px solid var(--line);font-weight:700;font-size:13px;color:var(--text);text-align:center}.msrc .opt button small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);margin-top:2px}.msrc .opt button.on{border-color:var(--text);background:var(--surface)}
 .mx{width:40px;height:40px;border-radius:50%;background:var(--surface2);font-size:15px}
 .mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mtiles button{background:var(--surface2);border-radius:18px;padding:14px 12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;font-size:14px;font-weight:700}
@@ -539,6 +541,7 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .u.al{fill-opacity:.62}
       <button id="mHome"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span id="mtHome"></span></button>
       <button id="mNot"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span id="mtNot"></span></button>
     </div>
+    <div class="msrc"><h4 id="msT"></h4><p id="msP"></p><div class="opt"><button data-src="neptun">NEPTUN<small id="msN"></small></button><button data-src="mapa">MAPA.UA<small id="msM"></small></button></div></div>
     <div class="mrows">
       <button class="mrow" data-x="src"><span id="mrSrc"></span><i>›</i></button><div class="mtxt" id="mxSrc"></div>
       <button class="mrow" data-x="abt"><span id="mrAbt"></span><i>›</i></button><div class="mtxt" id="mxAbt"></div>
@@ -1014,7 +1017,7 @@ function applyThreatsArr(arr){
     if(!x||x.advisory||x.areaOnly||x.destination===true||(x.status&&x.status!=="active"))return;
     const lat=+(x.lat??x.latitude??x.position?.lat??x.location?.lat),lon=+(x.lon??x.lng??x.longitude??x.position?.lon??x.position?.lng??x.location?.lon);
     if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
-    const k=thType(x);if(!k)return;
+    const k=x._k||thType(x);if(!k)return;
     const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
     const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
     const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true,hd:Number.isFinite(+x.heading)&&x.heading!==null&&x.heading!==""?((+x.heading%360)+360)%360:null,sp:Number.isFinite(+x.speed)?+x.speed:null}}
@@ -1032,10 +1035,18 @@ function histUpdate(boot){const now=Date.now(),ids=trackedIds(),tr=new Set(ids);
     else if(open)open.e=boot?open.l:now});
   S.hist.forEach(h=>{if(h.e==null&&!tr.has(h.u))h.e=h.l});
   if(S.hist.length>600)S.hist=S.hist.slice(-600);save()}
+let _nfId=0;const _nfCb={};window.__nf=(id,body,code)=>{const c=_nfCb[id];delete _nfCb[id];if(c)c(body,code)};
+function getJson(url){return new Promise((res,rej)=>{if(window.AndroidBridge&&AndroidBridge.httpGet){const id=++_nfId;_nfCb[id]=(b,c)=>{if(b==null||c<200||c>=300)rej(new Error("HTTP "+c));else try{res(JSON.parse(b))}catch(e){rej(e)}};setTimeout(()=>{if(_nfCb[id]){delete _nfCb[id];rej(new Error("timeout"))}},20000);AndroidBridge.httpGet(id,url)}else fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res,rej)})}
+const MAPA_K={drone_piston:"shahed",drone_jet:"jetshahed",drone_fpv:"recon",missile_cruise:"cruise",missile_ballistic:"ballistic",bomb:"kab"};
+function mapaItems(j){const out=[],seen=new Set();(function w(v,d){if(!v||typeof v!=="object"||d>6||seen.has(v))return;seen.add(v);if(Array.isArray(v)){v.forEach(x=>w(x,d+1));return}
+  if("lat" in v&&"lon" in v&&v.kind){out.push(v);return}Object.keys(v).forEach(k=>{if(k!=="trail"&&k!=="trails")w(v[k],d+1)})})(j,0);
+  return out.map(x=>{let k=MAPA_K[x.kind];const sk=String(x.subkind||"")+" "+String(x.title||"");if(/kinzhal|кинджал|hyper|циркон|zircon/i.test(sk))k="hyper";else if(/orlan|орлан|zala|supercam|recon|розвід/i.test(sk))k="recon";else if(/mig|миг/i.test(sk)&&x.kind!=="drone_piston")k="mig";
+    const ts=+(x.updated_at||x.last_ts||x.ts||x.created_at||x.first_seen||0);return{_k:k,lat:x.lat,lon:x.lon,heading:x.heading,speed:x.speed_kmh,status:x.status&&x.status!=="active"?x.status:undefined,confirmedAt:ts?new Date(ts<1e12?ts*1000:ts).toISOString():undefined}}).filter(x=>x._k)}
 async function syncThreats(){
   try{
-    const r=await fetch("https://neptun.in.ua/api/v1/threats",{method:"GET",cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-    const j=await r.json();const arr=Array.isArray(j)?j:(j.threats||j.items||j.data||[]);if(!Array.isArray(arr))throw new Error("bad threats");
+    let arr;
+    if(S.src==="mapa"){arr=mapaItems(await getJson("https://mapa.ua/api/v1/current"))}
+    else{const j=await getJson("https://neptun.in.ua/api/v1/threats");arr=Array.isArray(j)?j:(j.threats||j.items||j.data||[]);if(!Array.isArray(arr))throw new Error("bad threats")}
     applyThreatsArr(arr);cacheSave("threats",arr);lastThreatsAt=Date.now()
   }catch(e){console.warn("threats feed",e)}
 }
@@ -1071,14 +1082,18 @@ const _aS=apply;apply=function(a){_aS(a);hscale()};
 function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
-  $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator). Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор). Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
+  $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
   $("#mxAbt").textContent=en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  $("#msT").textContent=en?"Threat map source":"Джерело карти загроз";$("#msP").textContent=en?"Alerts by district always come from NEPTUN. This switches where moving threats (drones, missiles) come from. The app restarts.":"Тривоги по районах завжди з NEPTUN. Тут обирається, звідки беруться цілі, що летять (дрони, ракети). Застосунок перезапуститься.";
+  $("#msN").textContent=en?"default":"основне";$("#msM").textContent=en?"drones, missiles, tracks":"дрони, ракети, треки";
+  $$(".msrc .opt button").forEach(b=>b.classList.toggle("on",b.dataset.src===(S.src||"neptun")));
   $("#more").classList.add("on");$("#moreBd").classList.add("on")}
 function closeMore(){$("#more").classList.remove("on");$("#moreBd").classList.remove("on")}
 $("#moreBtn").onclick=openMore;$("#moreBd").onclick=closeMore;$("#mClose").onclick=closeMore;
 $("#mSet").onclick=$("#mNot").onclick=()=>{closeMore();go("s-set")};
 $("#mHome").onclick=()=>{closeMore();openPlaces()};
+$$(".msrc .opt button").forEach(b=>b.onclick=()=>{if((S.src||"neptun")===b.dataset.src)return;S.src=b.dataset.src;save();toast(S.lang==="en"?"Restarting with "+(S.src==="mapa"?"MAPA.UA":"NEPTUN")+"…":"Перезапуск з "+(S.src==="mapa"?"MAPA.UA":"NEPTUN")+"…");closeMore();setTimeout(()=>location.reload(),900)});
 $$(".mlang button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();const sel=document.querySelector('[data-k="lang"]');if(sel)sel.value=S.lang;applyPrefs();openMore()});
 $$(".mrow").forEach(b=>b.onclick=()=>{const x=$(b.dataset.x==="src"?"#mxSrc":"#mxAbt");const on=!x.classList.contains("on");$$(".mtxt").forEach(e=>e.classList.remove("on"));$$(".mrow").forEach(e=>e.classList.remove("open"));if(on){x.classList.add("on");b.classList.add("open")}});
 

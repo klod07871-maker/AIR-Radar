@@ -40,6 +40,29 @@ public class MainActivity extends Activity {
                 }
             });
         }
+        @JavascriptInterface public void httpGet(final int id, final String url) {
+            new Thread(() -> {
+                String body = null; int code = 0;
+                try {
+                    java.net.URL u = new java.net.URL(url);
+                    String h = u.getHost();
+                    if (!"https".equals(u.getProtocol()) || !(h.equals("mapa.ua") || h.endsWith(".mapa.ua") || h.equals("neptun.in.ua"))) throw new Exception("host");
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(15000);
+                    c.setRequestProperty("Accept", "application/json");
+                    c.setRequestProperty("User-Agent", "OralUA/0.6 (Android)");
+                    code = c.getResponseCode();
+                    java.io.InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192]; int n; int tot = 0;
+                    while (in != null && (n = in.read(buf)) > 0 && tot < 3000000) { bo.write(buf, 0, n); tot += n; }
+                    body = bo.toString("UTF-8");
+                } catch (Exception e) { body = null; }
+                final String b = body == null ? "null" : org.json.JSONObject.quote(body);
+                final int cd = code;
+                runOnUiThread(() -> web.evaluateJavascript("window.__nf&&window.__nf(" + id + "," + b + "," + cd + ")", null));
+            }).start();
+        }
         @JavascriptInterface public void updateWidget(String data) {
             AirRadarWidgetProvider.updateAll(MainActivity.this, data);
         }
