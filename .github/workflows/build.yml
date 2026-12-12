@@ -15,6 +15,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Validate embedded JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach(source => new Function(source));
+          console.log('Validated ' + scripts.length + ' inline script(s)');
+          NODE
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
       - name: Rename
