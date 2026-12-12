@@ -213,7 +213,7 @@ input,select{font:inherit;color:inherit}
 .top5 .bw i{display:block;height:100%;background:var(--alert);border-radius:3px}
 .top5 .v{width:56px;text-align:right;font-size:12px;color:var(--muted)}
 
-.tabs{display:flex;border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.placesStrip{display:flex;gap:7px;overflow-x:auto;padding:0 16px 9px;scrollbar-width:none;flex:none}.placesStrip::-webkit-scrollbar{display:none}.placeChip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:750;white-space:nowrap}.placeChip.active{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}.placeChip.alert{border-color:var(--alert);color:var(--alert)}.dataBar{margin:0 16px 9px;width:calc(100% - 32px);display:flex;align-items:center;gap:12px;text-align:left;padding:9px 12px;border-radius:13px;background:var(--surface);border:1px solid var(--line);flex:none}.dataCount,.dataTime{display:flex;flex-direction:column;min-width:0}.dataCount b{font-size:18px;color:var(--alert);line-height:1.1}.dataCount small,.dataTime small{font-size:10px;color:var(--muted);font-weight:650}.dataTime{flex:1}.dataTime b{font-size:12px;font-weight:800;white-space:nowrap}.dataAction{font-size:22px;font-weight:800;color:var(--accent)}.historyList{margin-top:10px}.historyItem{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.historyItem:first-child{border-top:0}.historyDot{width:8px;height:8px;border-radius:50%;background:var(--alert);flex:none}.historyDot.clear{background:var(--ok)}.historyText{flex:1;min-width:0;font-size:12px;font-weight:700}.historyText small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px}.historyTime{font-size:10px;color:var(--muted);white-space:nowrap}.historyEmpty{font-size:12px;color:var(--muted);padding:8px 0}.tabs{display:flex;border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom);z-index:10}
 .tabs button{flex:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);min-width:0}
 .tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:var(--text)}
@@ -247,13 +247,19 @@ input,select{font:inherit;color:inherit}
     <div class="clock mono" id="clock">--:--</div>
   </header>
   <div id="neptunCredit" style="padding:7px 14px;background:var(--surface);color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)">Дані: <a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">NEPTUN ↗</a> · Неофіційний інформаційний агрегатор. Дотримуйся офіційних сигналів тривоги.</div>
-  <div id="feedNotice" style="display:block;padding:9px 14px;background:var(--surface2);color:var(--muted);font-size:12px;line-height:1.45;border-bottom:1px solid var(--line)">Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.</div>
+  <div id="feedNotice" style="display:none;padding:9px 14px;background:var(--warn-soft);color:var(--text);font-size:12px;line-height:1.45;border-bottom:1px solid var(--line);align-items:center;gap:10px"><span id="feedNoticeText" style="flex:1">Дані давно не оновлювалися.</span><button id="feedRefreshBtn" style="padding:7px 10px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;white-space:nowrap">Оновити</button></div>
 
   <div class="screens">
     <section class="screen on" id="s-map">
       <button class="mycard" id="mycard">
         <div class="dot"></div>
         <div class="mid"><div class="t2" id="myName">—</div></div>
+      </button>
+      <div class="placesStrip" id="placesStrip" aria-label="Мої місця"></div>
+      <button class="dataBar" id="dataBar" type="button">
+        <span class="dataCount"><b class="mono" id="activePlacesCount">0</b><small>активних областей</small></span>
+        <span class="dataTime"><b id="lastUpdateAgo">Немає даних</b><small id="lastUpdateClock">Останнє оновлення</small></span>
+        <span class="dataAction">↻</span>
       </button>
       <div class="mapwrap" id="mapwrap">
         <svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="vp"><g id="gU"></g><g id="gK"></g><g id="gO"></g><path id="mineHl" class="hl"/><path id="selHl" class="hl"/><g id="gLO"></g><g id="gLR"></g><g id="gLK"></g><g id="gT"></g></g></svg>
@@ -291,6 +297,7 @@ input,select{font:inherit;color:inherit}
           <div class="tile"><span data-i="stMine">У моєму районі</span><b class="mono" id="stMine">0</b><small data-i="stToday2">сьогодні</small></div>
           <div class="tile"><span data-i="stMineDur">Під тривогою</span><b class="mono" id="stMineDur">0</b><small data-i="stToday2">сьогодні</small></div>
         </div>
+        <div class="card"><h4 data-i="historyTitle">Історія змін</h4><div class="cs" data-i="historySub">Останні зміни регіональних статусів на цьому пристрої</div><div id="historyList" class="historyList"><div class="historyEmpty">Історія з’явиться після отримання нових даних.</div></div></div>
         <div class="card"><h4 data-i="cTh">Типи загроз</h4><div class="cs" data-i="cThs">Що зараз у повітрі та на землі</div><div class="thg" id="thg"></div></div>
         <div class="card"><h4 data-i="c24">Тривоги по годинах</h4><div class="cs" data-i="c24s">Остання доба, вся країна</div><div class="bars" id="bars24"></div><div class="axis" id="ax24"></div></div>
         <div class="card"><h4 data-i="c7">Мій район за тиждень</h4><div class="cs" id="c7s">—</div><div class="wk" id="wk"></div></div>
@@ -425,6 +432,41 @@ const M=60000;
 let dataReady=false,feedError=false,lastDataAt=0;
 const ST={};
 G.U.forEach(u=>ST[u.id]={al:false,since:Date.now(),today:0,week:0});
+let cachedSnapshot=null,historyItems=[];
+try{
+  cachedSnapshot=JSON.parse(localStorage.getItem("oralua_alert_cache")||"null");
+  if(cachedSnapshot&&cachedSnapshot.statuses){
+    G.U.forEach(u=>{const v=cachedSnapshot.statuses[u.id];if(v)ST[u.id]={...ST[u.id],al:!!v.al,since:Number(v.since)||Date.now()}});
+    lastDataAt=Number(cachedSnapshot.at)||0;dataReady=!!lastDataAt;feedError=dataReady;
+  }
+  historyItems=JSON.parse(localStorage.getItem("oralua_alert_history")||"[]");
+  if(!Array.isArray(historyItems))historyItems=[];
+}catch(e){cachedSnapshot=null;historyItems=[]}
+const saveSnapshot=()=>{
+  const snapshot={at:lastDataAt,statuses:{}};
+  G.U.forEach(u=>snapshot.statuses[u.id]={al:!!ST[u.id].al,since:ST[u.id].since});
+  try{localStorage.setItem("oralua_alert_cache",JSON.stringify(snapshot))}catch(e){}
+};
+function addHistory(id,active){
+  historyItems.unshift({id:id,active:active,at:Date.now()});historyItems=historyItems.slice(0,40);
+  try{localStorage.setItem("oralua_alert_history",JSON.stringify(historyItems))}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  const box=$("#historyList");if(!box)return;
+  if(!historyItems.length){box.innerHTML='<div class="historyEmpty">Історія з’явиться після отримання нових даних.</div>';return}
+  box.innerHTML=historyItems.slice(0,25).map(h=>{
+    const u=U[h.id];if(!u)return "";
+    const d=new Date(h.at);
+    return '<div class="historyItem"><i class="historyDot '+(h.active?"":"clear")+'"></i><div class="historyText">'+(h.active?"Повітряна тривога":"Відбій")+' · '+nm(u)+'<small>'+d.toLocaleDateString("uk-UA")+' '+d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+'</small></div><span class="historyTime">'+(h.active?"ТРИВОГА":"ВІДБІЙ")+'</span></div>'
+  }).join("");
+}
+function renderPlaces(){
+  const box=$("#placesStrip");if(!box)return;
+  const ids=[...new Set([S.mine,...(S.fav||[])])].filter(id=>U[id]);
+  box.innerHTML=ids.map(id=>'<button class="placeChip '+(id===S.mine?"active":"")+' '+(ST[id]&&ST[id].al?"alert":"")+'" data-place="'+id+'">'+nm(U[id])+(ST[id]&&ST[id].al?" · ТРИВОГА":"")+'</button>').join("");
+  box.querySelectorAll("[data-place]").forEach(b=>b.onclick=()=>{S.mine=b.dataset.place;save();paint();focusD(U[S.mine].d)});
+}
 const PERM=[];
 function unitStatus(id){return ST[id].al}
 function oStat(o){const n=O[o].units.length,a=O[o].units.filter(u=>ST[u.id].al).length;return{a,n,s:a===0?"ok":a===n?"al":"pt"}}
@@ -539,6 +581,9 @@ function paint(){
   const oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id].al).length;$("#cntO").textContent=oa;$("#cntR").textContent=ra;
   const u=U[S.mine],s=ST[u.id],c=$("#mycard");c.className="mycard"+(s.al?" alert":"");
   $("#myName").textContent=nm(u);
+  $("#activePlacesCount").textContent=G.O.filter(o=>oStat(o.id).a>0).length;
+  renderPlaces();updateFeedUI();
+  if(window.AndroidBridge&&window.AndroidBridge.updateWidget){try{AndroidBridge.updateWidget(JSON.stringify({active:G.O.filter(o=>oStat(o.id).a>0).length,regions:[...new Set([S.mine,...(S.fav||[])])].filter(id=>U[id]).slice(0,4).map(id=>({name:nm(U[id]),alert:!!ST[id].al})),updatedAt:lastDataAt,stale:!dataReady||feedError}))}catch(e){}}
   hl();fillSheet();if($("#s-reg").classList.contains("on"))renderList();if($("#s-stat").classList.contains("on"))renderStats();
 }
 
@@ -618,15 +663,25 @@ function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
   if(!start&&S.nClear){toast(t("clearIn")(nm(U[id])))}}
 
 function updateFeedUI(){
-  const pill=$("#modePill"),notice=$("#feedNotice");
-  pill.querySelector("span").textContent=!dataReady?(S.lang==="en"?"Connecting":"Підключення"):feedError?(S.lang==="en"?"NEPTUN · offline":"NEPTUN · немає зв'язку"):"NEPTUN";
-  pill.querySelector("i").style.background=dataReady&&!feedError?"var(--ok)":"var(--warn)";
+  const pill=$("#modePill"),notice=$("#feedNotice"),noticeText=$("#feedNoticeText");
+  const online=navigator.onLine&&!feedError;
+  if(pill){pill.querySelector("span").textContent=!dataReady?"Немає даних":!online?"ДАНІ ЗАСТАРІЛІ":"NEPTUN · LIVE";pill.querySelector("i").style.background=online?"var(--ok)":"var(--warn)"}
   if(notice){
-    notice.style.display=dataReady&&!feedError?"none":"block";
-    notice.textContent=!dataReady
-      ?(S.lang==="en"?"Connecting to NEPTUN. A grey map is not confirmation that there is no alert. Follow official alerts.":"Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.")
-      :(S.lang==="en"?"NEPTUN data could not be refreshed. The map may be outdated; follow official alerts.":"Не вдалося оновити дані NEPTUN. Карта може бути застарілою; орієнтуйся на офіційні сигнали.");
+    const stale=!online;notice.style.display=stale?"flex":"none";
+    if(noticeText)noticeText.textContent=!navigator.onLine
+      ?"Немає інтернету. Показано останні збережені дані. Після появи мережі натисни «Оновити»."
+      :feedError?"Не вдалося оновити дані NEPTUN. Показано останній збережений стан. Натисни «Оновити» ще раз."
+      :"Підключення до NEPTUN…";
   }
+  const n=$("#lastUpdateClock");if(n)n.textContent=lastDataAt?"Останнє оновлення · "+new Date(lastDataAt).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"Останнє оновлення ще не виконувалося";
+  updateAgeTicker();
+}
+function updateAgeTicker(){
+  const el=$("#lastUpdateAgo");if(!el)return;
+  if(!lastDataAt){el.textContent="Немає даних";return}
+  let sec=Math.max(0,Math.floor((Date.now()-lastDataAt)/1000));
+  const h=Math.floor(sec/3600);sec%=3600;const m=Math.floor(sec/60);sec%=60;
+  el.textContent="Оновлено "+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0")+" тому";
 }
 const normRegion=v=>String(v||"").toLocaleLowerCase("uk").replace(/(область|обл\.?|район|district|oblast)/g,"").replace(/[^\p{L}\p{N}]/gu,"");
 function isOblastMatch(value,o){
@@ -659,11 +714,11 @@ async function syncNeptunAlerts(){
       ST[u.id].al=active;
       if(active){const ts=Date.parse(next[u.id].since||"");ST[u.id].since=Number.isFinite(ts)?ts:(was?ST[u.id].since:Date.now())}
       else ST[u.id].since=Date.now();
-      if(hadData&&active!==was)onAlert(u.id,active);
+      if(hadData&&active!==was){addHistory(u.id,active);onAlert(u.id,active)}
     });
-    dataReady=true;feedError=false;lastDataAt=Date.now();updateFeedUI();paint();
+    dataReady=true;feedError=false;lastDataAt=Date.now();saveSnapshot();updateFeedUI();paint();
   }catch(error){
-    feedError=true;updateFeedUI();
+    feedError=true;updateFeedUI();paint();
     if(!dataReady)console.warn("NEPTUN feed unavailable",error);
   }
 }
@@ -726,7 +781,7 @@ $("#tGeo").onclick=()=>{if(!navigator.geolocation){toast(t("geoFail"));return}na
 {let ty=null;$("#tsheet").addEventListener("touchstart",e=>ty=e.touches[0].clientY,{passive:true});$("#tsheet").addEventListener("touchend",e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>70)closeThreat();ty=null})}
 
 /* ---------- tabs ---------- */
-function go(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id));$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));if(id!=="s-map")closeSheet();if(id==="s-reg")renderList();if(id==="s-stat")renderStats();if(id==="s-map")requestAnimationFrame(()=>apply())}
+function go(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id));$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));if(id!=="s-map")closeSheet();if(id==="s-reg")renderList();if(id==="s-stat")renderStats();if(id==="s-map")requestAnimationFrame(()=>apply());if(id==="s-stat")renderHistory()}
 $$(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.s));
 
 /* ---------- settings ---------- */
@@ -751,7 +806,11 @@ function applyPrefs(){const th=S.theme==="system"?(matchMedia("(prefers-color-sc
   $("#favSub").textContent=t("favCount")(S.fav.length);lblShort=null;sirenUI();refreshAll();apply()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>S.theme==="system"&&applyPrefs())}catch(e){}
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}
-applyPrefs();tick();setInterval(tick,10000);setInterval(paint,30000);syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);
+applyPrefs();tick();setInterval(tick,10000);setInterval(paint,30000);setInterval(updateAgeTicker,1000);
+$("#dataBar").onclick=syncNeptunAlerts;$("#feedRefreshBtn").onclick=syncNeptunAlerts;
+window.addEventListener("online",()=>{feedError=false;updateFeedUI();syncNeptunAlerts()});
+window.addEventListener("offline",()=>{feedError=true;updateFeedUI()});
+renderHistory();renderPlaces();updateFeedUI();syncNeptunAlerts();setInterval(syncNeptunAlerts,30000);
 window.addEventListener("resize",()=>apply());
 </script>
 </body>
