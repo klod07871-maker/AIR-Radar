@@ -14,3 +14,14 @@ Android-приложение с картой официальных регион
 APK автоматически собирается через GitHub Actions: **Actions → Build APK → Artifacts → OralUA-apk**.
 
 Приложение: `app/src/main/assets/index.html` + Android WebView wrapper.
+
+
+## Added features
+
+- Offline snapshot of the last successfully received regional alert statuses.
+- A stale-data warning when the connection is unavailable, with manual refresh when online.
+- Last successful update time and a live elapsed-time counter.
+- Saved places from the Regions screen and a local history of alert starts / all-clear changes.
+- Android home-screen widget showing regional alert status and the last successful update time.
+
+The widget and cached map are informational only. A cached status may be outdated; always follow official alerts and local authorities.
