@@ -6,6 +6,12 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <application android:label="OralUA" android:icon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme" android:hardwareAccelerated="true" android:allowBackup="true">
+        <receiver android:name=".AirRadarWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/air_radar_widget_info"/>
+        </receiver>
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:screenOrientation="portrait">
             <intent-filter>
