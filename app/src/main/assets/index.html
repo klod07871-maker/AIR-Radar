@@ -343,7 +343,7 @@ input,select{font:inherit;color:inherit}
 .thempty{padding:14px;font-size:13px;color:var(--muted)}
 #s-map .mycard{display:none!important}
 .thbtn{top:calc(env(safe-area-inset-top) + 62px)}
-.thpanel{top:calc(env(safe-area-inset-top) + 110px)}
+.thpanel{top:calc(env(safe-area-inset-top) + 154px)}
 #s-map .mapctl{top:calc(env(safe-area-inset-top) + 62px)}
 *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root{--glass:rgba(16,19,24,.93)}
@@ -353,6 +353,19 @@ input,select{font:inherit;color:inherit}
 .mkc,.mkc.dr{fill:transparent!important;stroke:none!important}
 .mki,.mki.dr{color:#fff!important;pointer-events:none}
 .mkh{color:#0B0D10;stroke:#0B0D10;stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
+.updbtn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 108px);z-index:5;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:13px;background:var(--glass);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);max-width:calc(100% - 96px)}
+.updbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.updbtn.old{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.updbtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#feedNotice .fn{display:flex;gap:12px;align-items:center}
+#feedNotice .fn>div{flex:1;line-height:1.4}
+#feedRefresh{flex:none;padding:9px 14px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:700;font-size:12.5px}
+#feedNotice{top:calc(env(safe-area-inset-top) + 60px)}
+.feedbad #s-map .thbtn{top:calc(env(safe-area-inset-top) + 148px)}
+.feedbad .updbtn{top:calc(env(safe-area-inset-top) + 194px)}
+.feedbad .thpanel{top:calc(env(safe-area-inset-top) + 240px)}
+.feedbad #s-map .mapctl{top:calc(env(safe-area-inset-top) + 148px)}
 </style>
 </head>
 <body>
@@ -405,6 +418,7 @@ input,select{font:inherit;color:inherit}
         <div class="zl mono" id="zl">×1</div>
         <div class="attr" id="attr">NEPTUN · Карта © Esri, © OpenStreetMap</div>
         <button class="thbtn" id="thBtn"><svg viewBox="0 0 24 24"><use href="#i-shahed"/></svg><span id="thBtnT"></span><i>▾</i></button>
+        <button class="updbtn" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg><span id="updT"></span></button>
         <div class="thpanel" id="thPanel" hidden><div class="thh" id="thHead"></div><div id="thRows"></div></div>
         <div class="zoomhint" id="hint" data-i="hint">Наблизьте, щоб побачити райони</div>
       </div>
@@ -645,7 +659,7 @@ function bboxOf(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);let x0=1e9,y0=1
 function focusD(d){const b=bboxOf(d);const k=Math.min(KMAX,Math.max(1,.75*Math.min(VB.w/(b[2]-b[0]),VB.h/(b[3]-b[1]))));focus([(b[0]+b[2])/2,(b[1]+b[3])/2],k)}
 
 const P=new Map();let g0=null,moved=0,downT=0,lastTap=0;
-wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel,.updbtn"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
 wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const pts=[...P.values()];
   if(pts.length===1&&g0){moved=Math.max(moved,Math.hypot(e.clientX-g0.cx,e.clientY-g0.cy));if(moved<6)return;beginLive();const a=toSvg(pts[0].x,pts[0].y);T.x=g0.T.x+(a.x-g0.p.x);T.y=g0.T.y+(a.y-g0.p.y);clamp();liveReq()}
   else if(pts.length>=2&&g0){moved=99;beginLive();const a=toSvg(pts[0].x,pts[0].y),b=toSvg(pts[1].x,pts[1].y);const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
@@ -788,28 +802,29 @@ function onAlert(id,start){if(id!==S.mine&&!(S.nFav&&S.fav.includes(id)))return;
   if(!start&&S.nClear){const title=t("clearIn")(nm(region));toast(title);if(window.AndroidBridge)AndroidBridge.notifyAlert(title,S.lang==="en"?"Check official sources for updates.":"Перевір офіційні джерела для оновлень.")}}
 
 function updateFeedUI(){
-  const pill=$("#modePill"),notice=$("#feedNotice");
-  pill.querySelector("span").textContent=!dataReady?(S.lang==="en"?"Connecting":"Підключення"):feedError?(S.lang==="en"?"NEPTUN · offline":"NEPTUN · немає зв'язку"):"NEPTUN";
-  pill.querySelector("i").style.background=dataReady&&!feedError?"var(--ok)":"var(--warn)";
+  const pill=$("#modePill"),notice=$("#feedNotice"),en=S.lang==="en";
+  const stale=dataReady&&(feedError||(lastDataAt&&Date.now()-lastDataAt>90000));
+  pill.querySelector("span").textContent=!dataReady?(en?"Connecting":"Підключення"):stale?(en?"NEPTUN · offline":"NEPTUN · немає зв'язку"):"NEPTUN";
+  pill.querySelector("i").style.background=dataReady&&!stale?"var(--ok)":"var(--warn)";
   if(notice){
-    notice.style.display=dataReady&&!feedError?"none":"block";
-    notice.textContent=!dataReady
-      ?(S.lang==="en"?"Connecting to NEPTUN. A grey map is not confirmation that there is no alert. Follow official alerts.":"Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.")
-      :(S.lang==="en"?"NEPTUN data could not be refreshed. The map may be outdated; follow official alerts.":"Не вдалося оновити дані NEPTUN. Карта може бути застарілою; орієнтуйся на офіційні сигнали.");
+    notice.style.display=dataReady&&!stale?"none":"block";document.documentElement.classList.toggle("feedbad",!(dataReady&&!stale));
+    notice.innerHTML=!dataReady
+      ?(en?"Connecting to NEPTUN. A grey map is not confirmation that there is no alert. Follow official alerts.":"Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.")
+      :`<div class="fn"><div><b>${en?"Targets have not been updated for a long time":"Цілі давно не оновлювались"}</b><br>${en?"Last update: ":"Остання перевірка: "}<span id="feedAge"></span>${en?" ago. The map may be outdated, follow official alerts.":" тому. Карта може бути застарілою, орієнтуйся на офіційні сигнали."}</div><button id="feedRefresh">${en?"Refresh":"Оновити"}</button></div>`;
+    const bt=$("#feedRefresh");if(bt)bt.onclick=refreshNow;tickUpd()
   }
 }
+setInterval(()=>{if(dataReady)updateFeedUI()},5000);
 const normRegion=v=>String(v||"").toLocaleLowerCase("uk").replace(/(область|обл\.?|район|district|oblast)/g,"").replace(/[^\p{L}\p{N}]/gu,"");
 function isOblastMatch(value,o){
   const n=normRegion(value);
   return [o.n,o.n+" область",o.e,o.e+" oblast",o.id==="UA80"?"Київ":"",o.id==="UA80"?"Kyiv":""].some(v=>v&&normRegion(v)===n);
 }
-async function syncNeptunAlerts(){
-  try{
-    const response=await fetch("https://neptun.in.ua/api/v1/alerts",{method:"GET",cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const payload=await response.json();
-    if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
-    const next={};G.U.forEach(u=>next[u.id]=null);G.K.forEach(k=>next[k.id]=null);
+let silentNext=false;
+const CK="oralua_cache";
+function cacheSave(k,v,ts){try{const c=JSON.parse(localStorage.getItem(CK)||"{}");c[k]=v;if(ts)c.t=ts;localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
+function applyAlertsPayload(payload,silent){
+  const next={};G.U.forEach(u=>next[u.id]=null);G.K.forEach(k=>next[k.id]=null);
     payload.oblasts.forEach(item=>{
       const o=G.O.find(x=>isOblastMatch(item.name||item.oblast,x)||isOblastMatch(item.oblast,x));
       if(!o)return;
@@ -822,7 +837,7 @@ async function syncNeptunAlerts(){
       G.K.filter(k=>normRegion(k.n)===normRegion(item.name))
         .forEach(k=>{next[k.id]={since:item.since||null,level:item.level}});
     });
-    const hadData=dataReady;
+    const hadData=dataReady&&!silent;
     [...G.U,...G.K].forEach(u=>{
       const active=!!next[u.id],was=ST[u.id].al;
       ST[u.id].al=active;ST[u.id].lvl=active?next[u.id].level:null;
@@ -831,6 +846,14 @@ async function syncNeptunAlerts(){
       if(hadData&&active!==was)onAlert(u.id,active);
     });
     dataReady=true;feedError=false;lastDataAt=Date.now();updateFeedUI();paint();
+}
+async function syncNeptunAlerts(){
+  try{
+    const response=await fetch("https://neptun.in.ua/api/v1/alerts",{method:"GET",cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const payload=await response.json();
+    if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
+    applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());
   }catch(error){
     feedError=true;updateFeedUI();
     if(!dataReady)console.warn("NEPTUN feed unavailable",error);
@@ -935,23 +958,28 @@ const TYPE_RX=[["jetshahed",/реактив|jet|герань-?3|geran-?3|шах�
 const thType=x=>{const txt=[x.type,x.kind,x.category,x.threatType,x.name,x.title,x.label,x.icon,x.text].filter(Boolean).join(" ");for(const[k,rx]of TYPE_RX)if(rx.test(txt))return k;return null};
 const llToSvg=(lat,lon)=>LL2P(lat,lon);
 function unitAt(p){try{const pt=new DOMPoint(p[0],p[1]);const hit=G.U.find(u=>u.el.isPointInFill(pt));if(hit)return hit}catch(e){}let bd=1e9,b=null;G.U.forEach(u=>{const d=Math.hypot(u.c[0]-p[0],u.c[1]-p[1]);if(d<bd){bd=d;b=u}});return bd<45?b:null}
+function applyThreatsArr(arr){
+  const next={};
+  arr.forEach(x=>{
+    if(!x||x.advisory||x.areaOnly||x.destination===true||(x.status&&x.status!=="active"))return;
+    const lat=+(x.lat??x.latitude??x.position?.lat??x.location?.lat),lon=+(x.lon??x.lng??x.longitude??x.position?.lon??x.position?.lng??x.location?.lon);
+    if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+    const k=thType(x);if(!k)return;
+    const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
+    const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
+    const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true,hd:Number.isFinite(+x.heading)&&x.heading!==null&&x.heading!==""?((+x.heading%360)+360)%360:null,sp:Number.isFinite(+x.speed)?+x.speed:null}}
+  });
+  const sig=JSON.stringify(next)+JSON.stringify(Object.keys(TI).filter(k=>TI[k].live).map(k=>[k,TI[k].t]));
+  if(sig!==window._thSig){window._thSig=sig;TH_LIVE=next;paint()}else TH_LIVE=next;
+}
 async function syncThreats(){
   try{
     const r=await fetch("https://neptun.in.ua/api/v1/threats",{method:"GET",cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
     const j=await r.json();const arr=Array.isArray(j)?j:(j.threats||j.items||j.data||[]);if(!Array.isArray(arr))throw new Error("bad threats");
-    const next={};
-    arr.forEach(x=>{
-      if(!x||x.advisory||x.areaOnly||x.destination===true||(x.status&&x.status!=="active"))return;
-      const lat=+(x.lat??x.latitude??x.position?.lat??x.location?.lat),lon=+(x.lon??x.lng??x.longitude??x.position?.lon??x.position?.lng??x.location?.lon);
-      if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
-      const k=thType(x);if(!k)return;
-      const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
-      const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
-      const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true,hd:Number.isFinite(+x.heading)&&x.heading!==null&&x.heading!==""?((+x.heading%360)+360)%360:null}}
-    });
-    {const sig=JSON.stringify(next)+JSON.stringify(Object.keys(TI).filter(k=>TI[k].live).map(k=>[k,TI[k].t]));if(sig!==window._thSig){window._thSig=sig;TH_LIVE=next;paint()}else TH_LIVE=next}
+    applyThreatsArr(arr);cacheSave("threats",arr);lastThreatsAt=Date.now()
   }catch(e){console.warn("threats feed",e)}
 }
+let lastThreatsAt=0;
 syncThreats();setInterval(syncThreats,15000);
 
 /* ---------- shell v10: home beacon, nearest threat, menu ---------- */
@@ -988,6 +1016,25 @@ $("#mHome").onclick=()=>{closeMore();go("s-map");$("#geoBtn").click()};
 $$(".mlang button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();const sel=document.querySelector('[data-k="lang"]');if(sel)sel.value=S.lang;applyPrefs();openMore()});
 $$(".mrow").forEach(b=>b.onclick=()=>{const x=$(b.dataset.x==="src"?"#mxSrc":"#mxAbt");const on=!x.classList.contains("on");$$(".mtxt").forEach(e=>e.classList.remove("on"));$$(".mrow").forEach(e=>e.classList.remove("open"));if(on){x.classList.add("on");b.classList.add("open")}});
 
+/* ---------- offline cache, update counter, refresh ---------- */
+function loadCache(){try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(!c||!c.alerts||dataReady)return;
+  applyAlertsPayload(c.alerts,true);if(c.threats)applyThreatsArr(c.threats);
+  lastDataAt=c.t||0;feedError=true;silentNext=(Date.now()-lastDataAt)>180000;updateFeedUI();paint()}catch(e){}}
+let refreshing=false;
+async function refreshNow(){if(refreshing)return;refreshing=true;$("#updBtn").classList.add("spin");
+  try{await Promise.all([syncNeptunAlerts(),syncThreats()])}finally{refreshing=false;setTimeout(()=>$("#updBtn").classList.remove("spin"),400);tickUpd()}}
+function fmtHMS(ms){const en=S.lang==="en";let sec=Math.max(0,Math.floor(ms/1000));const h=Math.floor(sec/3600);sec-=h*3600;const m=Math.floor(sec/60);sec-=m*60;
+  return (h?h+(en?"h ":" год "):"")+((h||m)?m+(en?"m ":" хв "):"")+sec+(en?"s":" с")}
+function tickUpd(){const en=S.lang==="en",el=$("#updT");if(!el)return;
+  const age=lastDataAt?Date.now()-lastDataAt:null;
+  el.textContent=age==null?(en?"No data · tap to refresh":"Немає даних · натисни"):(en?"Updated ":"Оновлено ")+fmtHMS(age)+(en?" ago":" тому");
+  $("#updBtn").classList.toggle("old",age==null||age>90000||feedError);
+  const nt=$("#feedAge");if(nt)nt.textContent=age==null?"":fmtHMS(age)}
+setInterval(tickUpd,1000);
+$("#updBtn").onclick=refreshNow;
+addEventListener("online",()=>refreshNow());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNow()});
+
 /* ---------- tabs ---------- */
 function go(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id));$$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));if(id!=="s-map")closeSheet();if(id==="s-reg")renderList();if(id==="s-stat")renderStats();if(id==="s-map")requestAnimationFrame(()=>apply())}
 $$(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.s));
@@ -1014,7 +1061,7 @@ function applyPrefs(){const th=S.theme==="system"?(matchMedia("(prefers-color-sc
   $("#favSub").textContent=t("favCount")(S.fav.length);lblShort=null;sirenUI();refreshAll();apply()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>S.theme==="system"&&applyPrefs())}catch(e){}
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}
-applyPrefs();tick();setInterval(tick,10000);setInterval(paint,30000);syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);
+applyPrefs();tick();setInterval(tick,10000);setInterval(paint,30000);loadCache();syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);tickUpd();
 window.addEventListener("resize",()=>apply());
 </script>
 </body>
