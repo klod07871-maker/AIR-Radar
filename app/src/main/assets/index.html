@@ -448,8 +448,9 @@ en:{demo:"Demo",live:"Live",cntO:"oblasts",cntR:"districts",lAlert:"Alert",lCalm
  favCount:n=>n?`Following: ${n}`:"None selected",noRes:"Nothing found",calm:"clear",saved:"Saved",geoOk:"Detected",geoFail:"Couldn't detect",resetDone:"Settings reset",alertIn:n=>`Air raid alert: ${n}`,clearIn:n=>`All clear: ${n}`,
  mIcons:"Threat icons on map",lMissile:"Missiles / other",lDrone:"Drones",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
 };
-const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:false,anim:false,theme:"dark",lang:"uk",vol:70};
+const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",vol:70};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}"))}catch(e){S={...DEF}}
+if(!S._i2){S.icons=true;S._i2=1}
 if(!["uk","en"].includes(S.lang))S.lang="uk";
 if(S.v!==3){S.anim=false;S.v=3}
 const save=()=>{try{localStorage.setItem("oralua2",JSON.stringify(S))}catch(e){}};
