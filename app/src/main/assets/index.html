@@ -689,18 +689,18 @@ async function syncNeptunAlerts(){
       const o=G.O.find(x=>isOblastMatch(item.name||item.oblast,x)||isOblastMatch(item.oblast,x));
       if(!o)return;
       const regionUnits=[...G.U.filter(u=>u.o===o.id),...(o.id==="UA80"?G.K:[])];
-      regionUnits.forEach(u=>{next[u.id]={since:item.since||null}});
+      regionUnits.forEach(u=>{next[u.id]={since:item.since||null,level:item.level}});
     });
     payload.raions.forEach(item=>{
       G.U.filter(u=>normRegion(u.n)===normRegion(item.name)&&(!item.oblast||isOblastMatch(item.oblast,O[u.o])))
-        .forEach(u=>{next[u.id]={since:item.since||null}});
+        .forEach(u=>{next[u.id]={since:item.since||null,level:item.level}});
       G.K.filter(k=>normRegion(k.n)===normRegion(item.name))
-        .forEach(k=>{next[k.id]={since:item.since||null}});
+        .forEach(k=>{next[k.id]={since:item.since||null,level:item.level}});
     });
     const hadData=dataReady;
     [...G.U,...G.K].forEach(u=>{
       const active=!!next[u.id],was=ST[u.id].al;
-      ST[u.id].al=active;
+      ST[u.id].al=active;ST[u.id].lvl=active?next[u.id].level:null;
       if(active){const ts=Date.parse(next[u.id].since||"");ST[u.id].since=Number.isFinite(ts)?ts:(was?ST[u.id].since:Date.now())}
       else ST[u.id].since=Date.now();
       if(hadData&&active!==was)onAlert(u.id,active);
@@ -745,7 +745,7 @@ function scaleMarkers(){const r=ratio()*T.k,s=(T.k<1.6?.8:1)/r;[...document.quer
 function thList(oid){return thOf(oid).map(k=>`<span class="chip" onclick="openThreat('${oid}','${k}')">${ico(k)}${TN[S.lang][k][1]}</span>`).join("")}
 function renderThreatGrid(){const g=$("#thg");if(!g)return;g.innerHTML=TKEYS.map(k=>{const n=G.O.filter(o=>thOf(o.id).includes(k)).length;const fo=G.O.find(o=>thOf(o.id).includes(k));return`<div class="it ${n?"on":""} ${isDr(k)?"dr":""}" ${fo?`onclick="go('s-map');openThreat('${fo.id}','${k}')" style="cursor:pointer"`:""}>${ico(k)}<b>${TN[S.lang][k][0]}</b><span>${n?t("thOn")(n):t("thNone")}</span></div>`}).join("")}
 const _apply=apply;apply=function(a){_apply(a);scaleMarkers();cullSoon()};
-const _paint=paint;paint=function(){_paint();G.U.forEach(u=>u.el.classList.toggle("dr",ST[u.id].al&&droneOnly(u.o)));G.K.forEach(k=>k.el.classList.toggle("dr",ST.UA80.al&&droneOnly("UA80")));drawMarkers();if($("#s-stat").classList.contains("on"))renderThreatGrid()};
+const _paint=paint;paint=function(){_paint();G.U.forEach(u=>u.el.classList.toggle("dr",!!ST[u.id].al&&ST[u.id].lvl==="yellow"));G.K.forEach(k=>k.el.classList.toggle("dr",!!ST[k.id].al&&ST[k.id].lvl==="yellow"));drawMarkers();if($("#s-stat").classList.contains("on"))renderThreatGrid()};
 const _fill=fillSheet;fillSheet=function(){_fill();if(!cur)return;const oid=cur.startsWith("O:")?cur.slice(2):cur.startsWith("K:")?"UA80":U[cur].o;$("#shTh").innerHTML=thList(oid)};
 const _rs=renderStats;renderStats=function(){_rs();renderThreatGrid()};
 const _dt=demoTick;demoTick=function(){};
