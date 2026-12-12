@@ -351,7 +351,7 @@ input,select{font:inherit;color:inherit}
 :root{--glass:rgba(16,19,24,.93)}
 :root:not([data-theme="dark"]){--glass:rgba(255,255,255,.95)}
 .mkc{filter:none!important}
-html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .u.al{fill-opacity:.62}
+html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:.9;stroke-opacity:.55}html.sat .u,html.sat .kd{stroke:rgba(255,255,255,.3);stroke-width:.6}html.sat .u.al,html.sat .kd.al{stroke:rgba(255,255,255,.8);stroke-width:1}#gOut{display:none;pointer-events:none}html.sat #gOut{display:inline}#gOut path{fill:none;stroke:#fff;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .u,.kd,.ob{shape-rendering:optimizeSpeed;transition:none!important}
 .mapwrap svg text{text-rendering:optimizeSpeed}
 .moving #gL,.moving #gLO,.moving #gLR,.moving #gLK,.moving #gH{visibility:hidden}
@@ -981,6 +981,10 @@ $("#tGeo").onclick=()=>{if(!navigator.geolocation){toast(t("geoFail"));return}na
 
 /* ---------- base map tiles (OpenStreetMap data, CARTO style) ---------- */
 const gB=mk("g",{id:"gB"},null);gB.style.pointerEvents="none";vp.insertBefore(gB,vp.firstChild);
+let gOut=null;function ensureOut(){if(gOut)return;let defs=svg.querySelector("defs");if(!defs){defs=document.createElementNS(ns,"defs");svg.insertBefore(defs,svg.firstChild)}
+  const m=document.createElementNS(ns,"mask");m.setAttribute("id","outM");m.setAttribute("maskUnits","userSpaceOnUse");[["x",VB.x-200],["y",VB.y-200],["width",VB.w+400],["height",VB.h+400]].forEach(a=>m.setAttribute(a[0],a[1]));
+  mk("rect",{x:VB.x-200,y:VB.y-200,width:VB.w+400,height:VB.h+400,fill:"#fff"},m);G.O.forEach(o=>mk("path",{d:o.d,fill:"#000",stroke:"#000","stroke-width":.6},m));defs.appendChild(m);
+  gOut=mk("g",{id:"gOut",mask:"url(#outM)"},null);G.O.forEach(o=>mk("path",{d:o.d},gOut));vp.insertBefore(gOut,gB.nextSibling)}
 const TL={tok:"",timer:0};
 function tileUpdate(){
   if(live)return;const m=svg.getScreenCTM();if(!m)return;
@@ -1189,7 +1193,7 @@ $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t(
     setHomePt([x,y]);if(hit){S.mine=hit.id;save();refreshAll();$("#geoSub").textContent=t("geoOk")+": "+nm(hit)}else $("#geoSub").textContent=t("geoFail")},()=>$("#geoSub").textContent=t("geoFail"),{timeout:8000})};
 
 function refreshAll(){fillSelects();paint()}
-function applyPrefs(){document.documentElement.classList.toggle("sat",!!S.sat);const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
+function applyPrefs(){document.documentElement.classList.toggle("sat",!!S.sat);if(S.sat)ensureOut();const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
   $("#app").classList.toggle("animate",S.anim);document.documentElement.lang=S.lang;
   $$("[data-i]").forEach(e=>{const v=L[S.lang][e.dataset.i];if(typeof v==="string")e.textContent=v});$$("[data-ip]").forEach(e=>e.placeholder=L[S.lang][e.dataset.ip]);
   updateFeedUI();
