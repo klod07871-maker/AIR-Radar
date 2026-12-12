@@ -303,6 +303,7 @@ input,select{font:inherit;color:inherit}
 .mbd.on{opacity:1;pointer-events:auto}
 .msheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:26px 26px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;max-height:82%;overflow-y:auto}
 .msheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#more{max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mgrip{width:44px;height:5px;border-radius:3px;background:var(--bar);margin:0 auto 12px}
 .mhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .mhead h3{flex:1;font-size:26px;letter-spacing:-.02em}
@@ -351,7 +352,10 @@ input,select{font:inherit;color:inherit}
 :root{--glass:rgba(16,19,24,.93)}
 :root:not([data-theme="dark"]){--glass:rgba(255,255,255,.95)}
 .mkc{filter:none!important}
-html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:.9;stroke-opacity:.55}html.sat .u,html.sat .kd{stroke:rgba(255,255,255,.3);stroke-width:.6}html.sat .u.al,html.sat .kd.al{stroke:rgba(255,255,255,.8);stroke-width:1}#gOut{display:none;pointer-events:none}html.sat #gOut{display:inline}#gOut path{fill:none;stroke:#fff;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:.9;stroke-opacity:.55}html.sat .u,html.sat .kd{stroke:rgba(255,255,255,.3);stroke-width:.6}html.sat .u.al,html.sat .kd.al{stroke:rgba(255,255,255,.8);stroke-width:1}html.mvl .u:not(.al){fill:rgba(255,255,255,.06)}html.mvl .ob{stroke:#1a1f26;stroke-width:1.1;stroke-opacity:.7}html.mvl .u,html.mvl .kd{stroke:rgba(0,0,0,.28);stroke-width:.6}html.mvl .u.al{stroke:rgba(0,0,0,.6)}
+.mviews{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mviews button{padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--text)}.mviews button.on{border-color:var(--text);background:var(--surface)}
+.mtxt a.tel{display:inline-block;margin:4px 8px 4px 0;padding:8px 12px;border-radius:11px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:700}
+#gOut{display:none;pointer-events:none}html.sat #gOut{display:inline}#gOut path{fill:none;stroke:#fff;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .u,.kd,.ob{shape-rendering:optimizeSpeed;transition:none!important}
 .mapwrap svg text{text-rendering:optimizeSpeed}
 .moving #gL,.moving #gLO,.moving #gLR,.moving #gLK,.moving #gH{visibility:hidden}
@@ -508,7 +512,6 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
         <div class="group">
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></div><div class="nm" data-i="mLabels">Назви на карті</div><div class="r"><label class="sw"><input type="checkbox" data-k="labels"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24" style="stroke:none;fill:var(--text)"><use href="#i-shahed"/></svg></div><div class="nm" data-i="mIcons">Іконки загроз на карті</div><div class="r"><label class="sw"><input type="checkbox" data-k="icons"><i></i></label></div></div>
-          <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="nm" data-i="mSat">Супутникова карта</div><div class="r"><label class="sw"><input type="checkbox" data-k="sat"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="nm" data-i="mAnim">Пульсація тривог</div><div class="r"><label class="sw"><input type="checkbox" data-k="anim"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><div class="nm" data-i="theme">Тема</div><div class="r"><select class="selbox" data-k="theme"><option value="system" data-i="tSys">Системна</option><option value="dark" data-i="tDark">Темна</option><option value="light" data-i="tLight">Світла</option></select></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="nm" data-i="lang">Мова</div><div class="r"><select class="selbox" data-k="lang"><option value="uk">Українська</option><option value="en">English</option></select></div></div>
@@ -542,6 +545,14 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
       <button id="mNot"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span id="mtNot"></span></button>
     </div>
     <div class="msrc"><h4 id="msT"></h4><p id="msP"></p><div class="opt"><button data-src="neptun">NEPTUN<small id="msN"></small></button><button data-src="mapa">MAPA.UA<small id="msM"></small></button></div></div>
+    <div class="msrc"><h4 id="mvT"></h4><div class="mviews" id="mviews"></div></div>
+    <div class="mrows">
+      <button class="mrow" id="aShare"><span id="atShare"></span><i>›</i></button>
+      <button class="mrow" id="aTest"><span id="atTest"></span><i>›</i></button>
+      <button class="mrow" id="aEco"><span id="atEco"></span><i id="eIco"></i></button>
+      <button class="mrow" data-x="sos"><span id="atSos"></span><i>›</i></button><div class="mtxt" id="mxSos"></div>
+      <button class="mrow" data-x="em"><span id="atEm"></span><i>›</i></button><div class="mtxt" id="mxEm"></div>
+    </div>
     <div class="mrows">
       <button class="mrow" data-x="src"><span id="mrSrc"></span><i>›</i></button><div class="mtxt" id="mxSrc"></div>
       <button class="mrow" data-x="abt"><span id="mrAbt"></span><i>›</i></button><div class="mtxt" id="mxAbt"></div>
@@ -628,6 +639,7 @@ let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}
 if(!S._i2){S.icons=true;S._i2=1}
 if(!S.places){S.places=S.home?[{n:"Дім",p:S.home}]:[];S.pi=0}
 if(!Array.isArray(S.hist))S.hist=[];
+if(S.sat&&!S.mapv)S.mapv="sat";delete S.sat;
 if(!S._mp){if(S.home){const ll=OLD2LL(S.home);S.home=LL2P(ll[1],ll[0])}S._mp=1;try{localStorage.setItem("oralua2",JSON.stringify(S))}catch(e){}}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const syncHome=()=>{S.home=S.places[S.pi]?S.places[S.pi].p:null};
@@ -981,18 +993,21 @@ $("#tGeo").onclick=()=>{if(!navigator.geolocation){toast(t("geoFail"));return}na
 
 /* ---------- base map tiles (OpenStreetMap data, CARTO style) ---------- */
 const gB=mk("g",{id:"gB"},null);gB.style.pointerEvents="none";vp.insertBefore(gB,vp.firstChild);
+const MV={dark:"Canvas/World_Dark_Gray_Base",light:"Canvas/World_Light_Gray_Base",sat:"World_Imagery",topo:"World_Topo_Map",street:"World_Street_Map"};
+const MVN={uk:{auto:"Авто",dark:"Темна",light:"Світла",sat:"Супутник",topo:"Рельєф",street:"Вулиці",none:"Без карти"},en:{auto:"Auto",dark:"Dark",light:"Light",sat:"Satellite",topo:"Terrain",street:"Streets",none:"No map"}};
+function mvKey(){let v=S.eco?"none":(S.mapv||"auto");if(v==="auto")v=document.documentElement.dataset.theme==="light"?"light":"dark";return v}
 let gOut=null;function ensureOut(){if(gOut)return;let defs=svg.querySelector("defs");if(!defs){defs=document.createElementNS(ns,"defs");svg.insertBefore(defs,svg.firstChild)}
   const m=document.createElementNS(ns,"mask");m.setAttribute("id","outM");m.setAttribute("maskUnits","userSpaceOnUse");[["x",VB.x-200],["y",VB.y-200],["width",VB.w+400],["height",VB.h+400]].forEach(a=>m.setAttribute(a[0],a[1]));
   mk("rect",{x:VB.x-200,y:VB.y-200,width:VB.w+400,height:VB.h+400,fill:"#fff"},m);G.O.forEach(o=>mk("path",{d:o.d,fill:"#000",stroke:"#000","stroke-width":.6},m));defs.appendChild(m);
   gOut=mk("g",{id:"gOut",mask:"url(#outM)"},null);G.O.forEach(o=>mk("path",{d:o.d},gOut));vp.insertBefore(gOut,gB.nextSibling)}
 const TL={tok:"",timer:0};
 function tileUpdate(){
-  if(live)return;const m=svg.getScreenCTM();if(!m)return;
+  if(live)return;if(mvKey()==="none"){gB.textContent="";return}const m=svg.getScreenCTM();if(!m)return;
   const sc=G.B.s*KX,lon0=G.B.minx/KX,r=wrap.getBoundingClientRect(),inv=m.inverse();
   const loc=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(inv);return[(q.x-T.x)/T.k,(q.y-T.y)/T.k]};
   const a=loc(r.left,r.top),b=loc(r.right,r.bottom);
   const z=Math.max(4,Math.min(14,Math.round(Math.log2(sc*360*ratio()*T.k/256))));
-  const n=2**z,tw=sc*360/n,style=S.sat?"sat":document.documentElement.dataset.theme==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base",tok=style+z;
+  const n=2**z,tw=sc*360/n,style=mvKey(),tok=style+z;
   const tx0=Math.max(0,Math.floor((a[0]/sc+lon0+180)/360*n)-0),tx1=Math.min(n-1,Math.floor((b[0]/sc+lon0+180)/360*n));
   const ty0=Math.max(0,Math.floor((180-(MY0-a[1]/sc))/360*n)),ty1=Math.min(n-1,Math.floor((180-(MY0-b[1]/sc))/360*n));
   if((tx1-tx0+1)*(ty1-ty0+1)>40)return;
@@ -1001,7 +1016,7 @@ function tileUpdate(){
     const key=tok+"/"+tx+"/"+ty;need.add(key);
     if(gB.querySelector('[data-key="'+key+'"]'))continue;
     const im=mk("image",{x:sc*(tx*360/n-180-lon0),y:sc*(MY0-(180-ty*360/n)),width:tw+.4,height:tw+.4,preserveAspectRatio:"none","data-key":key,"data-tok":tok,"data-st":style},gB);
-    im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/"+(S.sat?"World_Imagery":"Canvas/"+style)+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
+    im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/"+MV[style]+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
     im.addEventListener("error",()=>im.remove());
   }
   [...gB.children].forEach(e=>{if(e.dataset.st!==style)e.remove();else if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
@@ -1039,6 +1054,9 @@ function histUpdate(boot){const now=Date.now(),ids=trackedIds(),tr=new Set(ids);
     else if(open)open.e=boot?open.l:now});
   S.hist.forEach(h=>{if(h.e==null&&!tr.has(h.u))h.e=h.l});
   if(S.hist.length>600)S.hist=S.hist.slice(-600);save()}
+(function(){if(!window.AndroidBridge||!AndroidBridge.getLocation)return;const cb={};let n=0;
+  window.__geo=(id,lat,lon,acc)=>{const c=cb[id];if(!c)return;delete cb[id];if(lat==null)c.err&&c.err({code:acc||2,message:"geo"});else c.ok({coords:{latitude:lat,longitude:lon,accuracy:acc||50},timestamp:Date.now()})};
+  Object.defineProperty(navigator,"geolocation",{configurable:true,value:{getCurrentPosition(ok,err){const id=++n;cb[id]={ok,err};AndroidBridge.getLocation(id)},watchPosition(){return 0},clearWatch(){}}})})();
 let _nfId=0;const _nfCb={};window.__nf=(id,body,code)=>{const c=_nfCb[id];delete _nfCb[id];if(c)c(body,code)};
 function getJson(url){return new Promise((res,rej)=>{if(window.AndroidBridge&&AndroidBridge.httpGet){const id=++_nfId;_nfCb[id]=(b,c)=>{if(b==null||c<200||c>=300)rej(new Error("HTTP "+c));else try{res(JSON.parse(b))}catch(e){rej(e)}};setTimeout(()=>{if(_nfCb[id]){delete _nfCb[id];rej(new Error("timeout"))}},20000);AndroidBridge.httpGet(id,url)}else fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res,rej)})}
 const MAPA_K={drone_piston:"shahed",drone_jet:"jetshahed",drone_fpv:"recon",missile_cruise:"cruise",missile_ballistic:"ballistic",bomb:"kab"};
@@ -1087,8 +1105,16 @@ function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
   $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
-  $("#mxAbt").textContent=en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.";
+  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v0.7.0";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  $("#mvT").textContent=en?"Map view":"Вигляд карти";
+  $("#mviews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
+  $$("#mviews button").forEach(b=>b.onclick=()=>{S.mapv=b.dataset.mv;S.eco=false;save();applyPrefs();openMore()});
+  $("#atShare").textContent=en?"Share current status":"Поділитися станом";$("#atTest").textContent=en?"Test notification":"Перевірити сповіщення";
+  $("#atEco").textContent=en?"Battery saver (no map tiles)":"Економний режим (без підкладки)";$("#eIco").textContent=S.eco?"●":"○";
+  $("#atSos").textContent=en?"What to do during an alert":"Що робити під час тривоги";$("#atEm").textContent=en?"Emergency numbers":"Екстрені номери";
+  $("#mxSos").innerHTML=en?"1. Go to the nearest shelter or a room with no windows (two walls rule).<br>2. Stay away from windows and glass.<br>3. Take documents, water, a charged phone, medicines.<br>4. Do not film or post missile/air-defense work.<br>5. Stay until the all-clear from official sources.":"1. Йди до найближчого укриття або в приміщення без вікон (правило двох стін).<br>2. Тримайся подалі від вікон і скла.<br>3. Візьми документи, воду, заряджений телефон, ліки.<br>4. Не знімай і не публікуй роботу ППО та влучання.<br>5. Залишайся до відбою з офіційних джерел.";
+  $("#mxEm").innerHTML='<a class="tel" href="tel:101">101 · '+(en?"Rescue":"ДСНС")+'</a><a class="tel" href="tel:102">102 · '+(en?"Police":"Поліція")+'</a><a class="tel" href="tel:103">103 · '+(en?"Ambulance":"Швидка")+'</a><a class="tel" href="tel:112">112 · '+(en?"Unified":"Єдиний")+'</a>';
   $("#msT").textContent=en?"Threat map source":"Джерело карти загроз";$("#msP").textContent=en?"Alerts by district always come from NEPTUN. This switches where moving threats (drones, missiles) come from. The app restarts.":"Тривоги по районах завжди з NEPTUN. Тут обирається, звідки беруться цілі, що летять (дрони, ракети). Застосунок перезапуститься.";
   $("#msN").textContent=en?"default":"основне";$("#msM").textContent=en?"drones, missiles, tracks":"дрони, ракети, треки";
   $$(".msrc .opt button").forEach(b=>b.classList.toggle("on",b.dataset.src===(S.src||"neptun")));
@@ -1097,9 +1123,16 @@ function closeMore(){$("#more").classList.remove("on");$("#moreBd").classList.re
 $("#moreBtn").onclick=openMore;$("#moreBd").onclick=closeMore;$("#mClose").onclick=closeMore;
 $("#mSet").onclick=$("#mNot").onclick=()=>{closeMore();go("s-set")};
 $("#mHome").onclick=()=>{closeMore();openPlaces()};
+$("#aEco").onclick=()=>{S.eco=!S.eco;save();applyPrefs();openMore();toast(S.eco?(S.lang==="en"?"Battery saver on":"Економний режим увімкнено"):(S.lang==="en"?"Battery saver off":"Економний режим вимкнено"))};
+$("#aTest").onclick=()=>{const en=S.lang==="en";if(window.AndroidBridge&&AndroidBridge.notifyAlert){AndroidBridge.requestNotificationPermission();setTimeout(()=>AndroidBridge.notifyAlert("OralUA · "+(en?"Test":"Тест"),en?"Notifications work.":"Сповіщення працюють."),700);toast(en?"Test sent. If nothing appears, allow notifications in phone settings.":"Тест надіслано. Якщо нічого немає — дозволь сповіщення в налаштуваннях телефону.")}else toast(en?"Available in the app only":"Лише в застосунку")};
+$("#aShare").onclick=()=>{const en=S.lang==="en",oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;
+  let tx="OralUA · "+new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})+"\n"+(en?"Under alert: ":"Під тривогою: ")+oa+(en?" oblasts, ":" областей, ")+ra+(en?" districts":" районів");
+  const n=Object.keys(TH_LIVE).reduce((a,o)=>a+TH_LIVE[o].length,0);tx+="\n"+(en?"Threats on map: ":"Загроз на карті: ")+n;
+  (S.places||[]).slice(0,3).forEach(pl=>{tx+="\n"+pl.n+": "+placeStatus(pl).t});
+  if(window.AndroidBridge&&AndroidBridge.share)AndroidBridge.share(tx);else if(navigator.share)navigator.share({text:tx}).catch(()=>{});else toast(tx)};
 $$(".msrc .opt button").forEach(b=>b.onclick=()=>{if((S.src||"neptun")===b.dataset.src)return;S.src=b.dataset.src;save();toast(S.lang==="en"?"Restarting with "+(S.src==="mapa"?"MAPA.UA":"NEPTUN")+"…":"Перезапуск з "+(S.src==="mapa"?"MAPA.UA":"NEPTUN")+"…");closeMore();setTimeout(()=>location.reload(),900)});
 $$(".mlang button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();const sel=document.querySelector('[data-k="lang"]');if(sel)sel.value=S.lang;applyPrefs();openMore()});
-$$(".mrow").forEach(b=>b.onclick=()=>{const x=$(b.dataset.x==="src"?"#mxSrc":"#mxAbt");const on=!x.classList.contains("on");$$(".mtxt").forEach(e=>e.classList.remove("on"));$$(".mrow").forEach(e=>e.classList.remove("open"));if(on){x.classList.add("on");b.classList.add("open")}});
+$$(".mrow[data-x]").forEach(b=>b.onclick=()=>{const x=$({src:"#mxSrc",abt:"#mxAbt",sos:"#mxSos",em:"#mxEm"}[b.dataset.x]);const on=!x.classList.contains("on");$$(".mtxt").forEach(e=>e.classList.remove("on"));$$(".mrow").forEach(e=>e.classList.remove("open"));if(on){x.classList.add("on");b.classList.add("open")}});
 
 /* ---------- offline cache, update counter, refresh ---------- */
 function loadCache(){try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(!c||!c.alerts||dataReady)return;
@@ -1193,14 +1226,14 @@ $("#geoBtn").onclick=()=>{if(!navigator.geolocation){$("#geoSub").textContent=t(
     setHomePt([x,y]);if(hit){S.mine=hit.id;save();refreshAll();$("#geoSub").textContent=t("geoOk")+": "+nm(hit)}else $("#geoSub").textContent=t("geoFail")},()=>$("#geoSub").textContent=t("geoFail"),{timeout:8000})};
 
 function refreshAll(){fillSelects();paint()}
-function applyPrefs(){document.documentElement.classList.toggle("sat",!!S.sat);if(S.sat)ensureOut();const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;
+function applyPrefs(){const th=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):S.theme;document.documentElement.dataset.theme=th;const mv=mvKey();document.documentElement.classList.toggle("sat",mv==="sat");document.documentElement.classList.toggle("mvl",mv==="topo"||mv==="street");if(mv==="sat")ensureOut();setTimeout(()=>{try{tileUpdate()}catch(e){}},0);
   $("#app").classList.toggle("animate",S.anim);document.documentElement.lang=S.lang;
   $$("[data-i]").forEach(e=>{const v=L[S.lang][e.dataset.i];if(typeof v==="string")e.textContent=v});$$("[data-ip]").forEach(e=>e.placeholder=L[S.lang][e.dataset.ip]);
   updateFeedUI();
   $("#favSub").textContent=t("favCount")(S.fav.length);lblShort=null;sirenUI();refreshAll();apply()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>S.theme==="system"&&applyPrefs())}catch(e){}
 function tick(){$("#clock").textContent=new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}
-applyPrefs();tick();setInterval(tick,10000);setInterval(paint,30000);loadCache();syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);tickUpd();
+applyPrefs();if(S.nAlert&&window.AndroidBridge&&AndroidBridge.requestNotificationPermission)setTimeout(()=>AndroidBridge.requestNotificationPermission(),1500);tick();setInterval(tick,10000);setInterval(paint,30000);loadCache();syncNeptunAlerts();setInterval(syncNeptunAlerts,15000);tickUpd();
 window.addEventListener("resize",()=>apply());
 </script>
 </body>

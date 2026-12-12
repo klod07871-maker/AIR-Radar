@@ -17,11 +17,72 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebResourceRequest;
+import android.net.Uri;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
 
 public class MainActivity extends Activity {
     private WebView web;
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
+    private final ArrayList<Integer> pendingGeo = new ArrayList<>();
+
+    private void geoResult(int id, Double lat, Double lon, double accOrCode) {
+        String js = lat == null ? "window.__geo&&window.__geo(" + id + ",null,null," + (int) accOrCode + ")"
+            : "window.__geo&&window.__geo(" + id + "," + lat + "," + lon + "," + accOrCode + ")";
+        web.evaluateJavascript(js, null);
+    }
+
+    private void doLocate(final int id) {
+        final LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        Location best = null;
+        try {
+            for (String pv : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+                if (!lm.isProviderEnabled(pv)) continue;
+                Location l = lm.getLastKnownLocation(pv);
+                if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+            }
+        } catch (SecurityException e) { geoResult(id, null, null, 1); return; }
+        if (best != null && System.currentTimeMillis() - best.getTime() < 120000) {
+            geoResult(id, best.getLatitude(), best.getLongitude(), best.getAccuracy()); return;
+        }
+        final Location fallback = best;
+        final boolean[] done = {false};
+        final ArrayList<LocationListener> ls = new ArrayList<>();
+        final Handler hd = new Handler(Looper.getMainLooper());
+        final Runnable finish = () -> {
+            if (done[0]) return; done[0] = true;
+            for (LocationListener l : ls) { try { lm.removeUpdates(l); } catch (Exception ignored) { } }
+            if (fallback != null) geoResult(id, fallback.getLatitude(), fallback.getLongitude(), fallback.getAccuracy());
+            else geoResult(id, null, null, 3);
+        };
+        boolean any = false;
+        try {
+            for (String pv : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+                if (!lm.isProviderEnabled(pv)) continue;
+                any = true;
+                LocationListener l = new LocationListener() {
+                    @Override public void onLocationChanged(Location loc) {
+                        if (done[0]) return; done[0] = true; hd.removeCallbacksAndMessages(null);
+                        for (LocationListener x : ls) { try { lm.removeUpdates(x); } catch (Exception ignored) { } }
+                        geoResult(id, loc.getLatitude(), loc.getLongitude(), loc.getAccuracy());
+                    }
+                    @Override public void onStatusChanged(String p, int st, Bundle e) { }
+                    @Override public void onProviderEnabled(String p) { }
+                    @Override public void onProviderDisabled(String p) { }
+                };
+                ls.add(l);
+                lm.requestLocationUpdates(pv, 0, 0, l, Looper.getMainLooper());
+            }
+        } catch (SecurityException e) { geoResult(id, null, null, 1); return; }
+        if (!any) { geoResult(id, null, null, 2); return; }
+        hd.postDelayed(finish, 15000);
+    }
 
     private void createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -38,6 +99,22 @@ public class MainActivity extends Activity {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
                 }
+            });
+        }
+        @JavascriptInterface public void getLocation(final int id) {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                    && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                    pendingGeo.add(id);
+                    requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 3);
+                } else doLocate(id);
+            });
+        }
+        @JavascriptInterface public void share(final String text) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain"); i.putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(i, "OralUA"));
             });
         }
         @JavascriptInterface public void httpGet(final int id, final String url) {
@@ -92,9 +169,22 @@ public class MainActivity extends Activity {
         s.setGeolocationEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(true);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                String u = r.getUrl().toString();
+                if (u.startsWith("file:")) return false;
+                try {
+                    Intent i = new Intent(u.startsWith("tel:") ? Intent.ACTION_DIAL : Intent.ACTION_VIEW, Uri.parse(u));
+                    startActivity(i);
+                } catch (Exception ignored) { }
+                return true;
+            }
+        });
         web.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         createNotificationChannel();
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
+        }
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
@@ -110,7 +200,13 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] r) {
-        if (geoCb != null) { geoCb.invoke(geoOrigin, r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED, false); geoCb = null; }
+        boolean ok = false;
+        for (int g : r) if (g == PackageManager.PERMISSION_GRANTED) ok = true;
+        if (code == 1 && geoCb != null) { geoCb.invoke(geoOrigin, ok, false); geoCb = null; }
+        if (code == 3) {
+            ArrayList<Integer> ids = new ArrayList<>(pendingGeo); pendingGeo.clear();
+            for (int id : ids) { if (ok) doLocate(id); else geoResult(id, null, null, 1); }
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
