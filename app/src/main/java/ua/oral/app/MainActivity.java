@@ -10,9 +10,17 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 
 public class MainActivity extends Activity {
     private WebView web;
+
+    private class WidgetBridge {
+        @JavascriptInterface
+        public void updateWidget(String data) {
+            AirRadarWidgetProvider.updateAll(MainActivity.this, data);
+        }
+    }
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
 
@@ -28,6 +36,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(true);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new WidgetBridge(), "AndroidBridge");
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
