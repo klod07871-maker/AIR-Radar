@@ -790,12 +790,12 @@ async function syncThreats(){
     const j=await r.json();const arr=Array.isArray(j)?j:(j.threats||j.items||j.data||[]);if(!Array.isArray(arr))throw new Error("bad threats");
     const next={};
     arr.forEach(x=>{
-      if(!x||x.advisory||x.areaOnly)return;
+      if(!x||x.advisory||x.areaOnly||x.destination===true||(x.status&&x.status!=="active"))return;
       const lat=+(x.lat??x.latitude??x.position?.lat??x.location?.lat),lon=+(x.lon??x.lng??x.longitude??x.position?.lon??x.position?.lng??x.location?.lon);
       if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
       const k=thType(x);if(!k)return;
       const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
-      const ts=Date.parse(x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
+      const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
       const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true}}
     });
     TH_LIVE=next;paint();
