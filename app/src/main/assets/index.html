@@ -298,7 +298,7 @@ input,select{font:inherit;color:inherit}
 .hr{fill:none;stroke:rgba(130,200,255,.32);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 6}
 .hh{fill:rgba(47,191,127,.22);stroke:rgba(47,191,127,.5);stroke-width:1}
 .hd{fill:#2FBF7F;stroke:#fff;stroke-width:2.2}
-.hl{fill:var(--text);font-size:12px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--sea);stroke-width:3px}
+.homelbl{fill:var(--text);font-size:12px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#0D1014;stroke-width:3px;vector-effect:none}
 .mbd{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:29}
 .mbd.on{opacity:1;pointer-events:auto}
 .msheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:26px 26px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;max-height:82%;overflow-y:auto}
@@ -345,6 +345,11 @@ input,select{font:inherit;color:inherit}
 .thbtn{top:calc(env(safe-area-inset-top) + 62px)}
 .thpanel{top:calc(env(safe-area-inset-top) + 110px)}
 #s-map .mapctl{top:calc(env(safe-area-inset-top) + 62px)}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--glass:rgba(16,19,24,.93)}
+:root:not([data-theme="dark"]){--glass:rgba(255,255,255,.95)}
+.mkc{filter:none!important}
+.mapctl,.legend,.thbtn,.thpanel,.tabs,.morebtn{box-shadow:0 2px 8px rgba(0,0,0,.28)!important}
 </style>
 </head>
 <body>
@@ -903,11 +908,11 @@ function tileUpdate(){
   const sc=G.B.s*KX,lon0=G.B.minx/KX,r=wrap.getBoundingClientRect(),inv=m.inverse();
   const loc=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(inv);return[(q.x-T.x)/T.k,(q.y-T.y)/T.k]};
   const a=loc(r.left,r.top),b=loc(r.right,r.bottom);
-  const z=Math.max(4,Math.min(14,Math.round(Math.log2(sc*360*ratio()*T.k/170))));
+  const z=Math.max(4,Math.min(14,Math.round(Math.log2(sc*360*ratio()*T.k/256))));
   const n=2**z,tw=sc*360/n,style=document.documentElement.dataset.theme==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base",tok=style+z;
   const tx0=Math.max(0,Math.floor((a[0]/sc+lon0+180)/360*n)-0),tx1=Math.min(n-1,Math.floor((b[0]/sc+lon0+180)/360*n));
   const ty0=Math.max(0,Math.floor((180-(MY0-a[1]/sc))/360*n)),ty1=Math.min(n-1,Math.floor((180-(MY0-b[1]/sc))/360*n));
-  if((tx1-tx0+1)*(ty1-ty0+1)>90)return;
+  if((tx1-tx0+1)*(ty1-ty0+1)>40)return;
   const need=new Set();
   for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
     const key=tok+"/"+tx+"/"+ty;need.add(key);
@@ -919,7 +924,7 @@ function tileUpdate(){
   [...gB.children].forEach(e=>{if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
   TL.tok=tok;clearTimeout(TL.old);TL.old=setTimeout(()=>[...gB.children].forEach(e=>{if(e.dataset.tok!==TL.tok)e.remove()}),800);
 }
-const _apT=apply;apply=function(an){_apT(an);clearTimeout(TL.timer);TL.timer=setTimeout(tileUpdate,150)};
+const _apT=apply;apply=function(an){_apT(an);clearTimeout(TL.timer);TL.timer=setTimeout(tileUpdate,260)};
 setTimeout(tileUpdate,60);addEventListener("resize",()=>setTimeout(tileUpdate,200));
 
 /* ---------- live threats (NEPTUN /api/v1/threats) ---------- */
@@ -941,7 +946,7 @@ async function syncThreats(){
       const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
       const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true}}
     });
-    TH_LIVE=next;paint();
+    {const sig=JSON.stringify(next)+JSON.stringify(Object.keys(TI).filter(k=>TI[k].live).map(k=>[k,TI[k].t]));if(sig!==window._thSig){window._thSig=sig;TH_LIVE=next;paint()}else TH_LIVE=next}
   }catch(e){console.warn("threats feed",e)}
 }
 syncThreats();setInterval(syncThreats,15000);
@@ -953,7 +958,7 @@ function hscale(){const g=gH.querySelector(".hm");if(g)g.setAttribute("transform
 function drawHome(){gH.innerHTML="";const h=homePt();if(!h)return;
   const ll=P2LL(h),upk=G.B.s*KX/(111.32*Math.cos(ll[1]*RAD));
   [25,50,100].forEach(km=>mk("circle",{cx:h[0],cy:h[1],r:km*upk,class:"hr"},gH));
-  const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"hl"},g).textContent=S.lang==="en"?"Home":"Дім";hscale()}
+  const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"homelbl"},g).textContent=S.lang==="en"?"Home":"Дім";hscale()}
 function nearUpdate(){const h=homePt(),en=S.lang==="en";let list=[];
   Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;list.push({o,k,i,d:h?hav(P2LL(h),P2LL(i.pt)):null})}));
   list.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
