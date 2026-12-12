@@ -740,8 +740,7 @@ let TH_LIVE={};
 const thOf=o=>TH_LIVE[o]||[];
 function randThreats(){const p=["shahed","shahed","recon","cruise","ballistic","kab","aviation","hyper"];const a=p[Math.floor(Math.random()*p.length)];const b=Math.random()<.35?p[Math.floor(Math.random()*p.length)]:a;return a===b?[a]:[a,b]}
 function drawMarkers(){const gT=$("#gT");gT.innerHTML="";if(!S.icons)return;
-  G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;const g=mk("g",{class:"mk"},gT);g._c=[o.c[0],o.c[1]+(o.id==="UA32"?32:0)];
-    th.forEach((k,i)=>{const x=(i-(th.length-1)/2)*25,a=o.id+"|"+k;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:10.5,class:"mkc"+dc,"data-th":a},g);mk("use",{href:"#i-"+k,x:x-7.5,y:-29.5,width:15,height:15,class:"mki"+dc,"data-th":a},g)})});scaleMarkers()}
+  G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;th.forEach((k,i)=>{const a=o.id+"|"+k,li=TI[a]&&TI[a].live?TI[a]:null;const g=mk("g",{class:"mk"},gT);g._c=li?[li.pt[0],li.pt[1]]:[o.c[0]+(i-(th.length-1)/2)*0,o.c[1]+(o.id==="UA32"?32:0)];const x=li?0:(i-(th.length-1)/2)*25;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:10.5,class:"mkc"+dc,"data-th":a},g);mk("use",{href:"#i-"+k,x:x-7.5,y:-29.5,width:15,height:15,class:"mki"+dc,"data-th":a},g)})});scaleMarkers()}
 function scaleMarkers(){const r=ratio()*T.k,s=(T.k<1.6?.8:1)/r;[...document.querySelectorAll("#gT .mk")].forEach(g=>g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${s})`))}
 function thList(oid){return thOf(oid).map(k=>`<span class="chip" onclick="openThreat('${oid}','${k}')">${ico(k)}${TN[S.lang][k][1]}</span>`).join("")}
 function renderThreatGrid(){const g=$("#thg");if(!g)return;g.innerHTML=TKEYS.map(k=>{const n=G.O.filter(o=>thOf(o.id).includes(k)).length;const fo=G.O.find(o=>thOf(o.id).includes(k));return`<div class="it ${n?"on":""} ${isDr(k)?"dr":""}" ${fo?`onclick="go('s-map');openThreat('${fo.id}','${k}')" style="cursor:pointer"`:""}>${ico(k)}<b>${TN[S.lang][k][0]}</b><span>${n?t("thOn")(n):t("thNone")}</span></div>`}).join("")}
@@ -796,7 +795,7 @@ async function syncThreats(){
       const k=thType(x);if(!k)return;
       const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
       const ts=Date.parse(x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
-      const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id}}
+      const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true}}
     });
     TH_LIVE=next;paint();
   }catch(e){console.warn("threats feed",e)}
