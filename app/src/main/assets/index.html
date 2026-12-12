@@ -320,6 +320,27 @@ input,select{font:inherit;color:inherit}
 .mtxt{display:none;padding:2px 16px 16px;font-size:13px;line-height:1.5;color:var(--muted);border-bottom:1px solid var(--line)}
 .mtxt.on{display:block}
 .mtxt a{color:var(--accent);text-decoration:underline}
+
+.near{display:none!important}
+#s-map .live-summary{display:none!important}
+.thbtn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 124px);z-index:5;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:13px;font-weight:700}
+.thbtn svg{width:18px;height:18px;fill:currentColor;color:var(--drone)}
+.thbtn.hot svg{color:var(--alert)}
+.thbtn i{font-style:normal;color:var(--muted);font-size:12px;transition:transform .2s}
+.thbtn.open i{transform:rotate(180deg)}
+.thpanel{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 172px);z-index:5;width:min(330px,calc(100% - 84px));max-height:46%;overflow-y:auto;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.thpanel[hidden]{display:none}
+.thh{padding:11px 14px 8px;font-size:11.5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.thr{width:100%;display:flex;align-items:center;gap:11px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.thr:last-child{border-bottom:0}
+.thr .b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--alert);color:#fff;flex:none}
+.thr .b.dr{background:var(--drone);color:#1A1406}
+.thr .b svg{width:19px;height:19px}
+.thr .n{flex:1;min-width:0;font-size:14px;font-weight:700}
+.thr .n small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.thr .d{font-size:14px;font-weight:800;white-space:nowrap}
+.thr .d.hot{color:var(--alert)}
+.thempty{padding:14px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -345,7 +366,7 @@ input,select{font:inherit;color:inherit}
     <div class="pill" id="modePill"><i></i><span>Демо</span></div>
     <div class="clock mono" id="clock">--:--</div>
   </header>
-  <div id="neptunCredit" style="padding:7px 14px;background:var(--surface);color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)">Дані: <a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">NEPTUN ↗</a> · Неофіційний інформаційний агрегатор. Дотримуйся офіційних сигналів тривоги. Карта © OpenStreetMap, © CARTO.</div>
+  <div id="neptunCredit" style="padding:7px 14px;background:var(--surface);color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)">Дані: <a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">NEPTUN ↗</a> · Неофіційний інформаційний агрегатор. Дотримуйся офіційних сигналів тривоги. Карта © Esri, © OpenStreetMap.</div>
   <div id="feedNotice" style="display:block;padding:9px 14px;background:var(--surface2);color:var(--muted);font-size:12px;line-height:1.45;border-bottom:1px solid var(--line)">Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.</div>
 
   <div class="screens">
@@ -370,8 +391,9 @@ input,select{font:inherit;color:inherit}
           <span><i style="background:var(--land);border:1px solid var(--line)"></i><b data-i="lCalm">Спокійно</b></span>
         </div>
         <div class="zl mono" id="zl">×1</div>
-        <div class="attr" id="attr">NEPTUN · © OpenStreetMap · © CARTO</div>
-        <button class="near" id="near" hidden></button>
+        <div class="attr" id="attr">NEPTUN · Карта © Esri, © OpenStreetMap</div>
+        <button class="thbtn" id="thBtn"><svg viewBox="0 0 24 24"><use href="#i-shahed"/></svg><span id="thBtnT"></span><i>▾</i></button>
+        <div class="thpanel" id="thPanel" hidden><div class="thh" id="thHead"></div><div id="thRows"></div></div>
         <div class="zoomhint" id="hint" data-i="hint">Наблизьте, щоб побачити райони</div>
       </div>
     </section>
@@ -611,7 +633,7 @@ function bboxOf(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);let x0=1e9,y0=1
 function focusD(d){const b=bboxOf(d);const k=Math.min(KMAX,Math.max(1,.75*Math.min(VB.w/(b[2]-b[0]),VB.h/(b[3]-b[1]))));focus([(b[0]+b[2])/2,(b[1]+b[3])/2],k)}
 
 const P=new Map();let g0=null,moved=0,downT=0,lastTap=0;
-wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapctl,.counter,.legend,.thbtn,.thpanel"))return;wrap.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start();if(P.size===1){moved=0;downT=Date.now()}hideHint()});
 wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const pts=[...P.values()];
   if(pts.length===1&&g0){moved=Math.max(moved,Math.hypot(e.clientX-g0.cx,e.clientY-g0.cy));if(moved<6)return;beginLive();const a=toSvg(pts[0].x,pts[0].y);T.x=g0.T.x+(a.x-g0.p.x);T.y=g0.T.y+(a.y-g0.p.y);clamp();liveReq()}
   else if(pts.length>=2&&g0){moved=99;beginLive();const a=toSvg(pts[0].x,pts[0].y),b=toSvg(pts[1].x,pts[1].y);const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
@@ -877,17 +899,17 @@ function tileUpdate(){
   const sc=G.B.s*KX,lon0=G.B.minx/KX,r=wrap.getBoundingClientRect(),inv=m.inverse();
   const loc=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(inv);return[(q.x-T.x)/T.k,(q.y-T.y)/T.k]};
   const a=loc(r.left,r.top),b=loc(r.right,r.bottom);
-  const z=Math.max(4,Math.min(13,Math.round(Math.log2(sc*360*ratio()*T.k/256))));
-  const n=2**z,tw=sc*360/n,style=document.documentElement.dataset.theme==="light"?"light_all":"dark_all",tok=style+z;
+  const z=Math.max(4,Math.min(14,Math.round(Math.log2(sc*360*ratio()*T.k/170))));
+  const n=2**z,tw=sc*360/n,style=document.documentElement.dataset.theme==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base",tok=style+z;
   const tx0=Math.max(0,Math.floor((a[0]/sc+lon0+180)/360*n)-0),tx1=Math.min(n-1,Math.floor((b[0]/sc+lon0+180)/360*n));
   const ty0=Math.max(0,Math.floor((180-(MY0-a[1]/sc))/360*n)),ty1=Math.min(n-1,Math.floor((180-(MY0-b[1]/sc))/360*n));
-  if((tx1-tx0+1)*(ty1-ty0+1)>70)return;
+  if((tx1-tx0+1)*(ty1-ty0+1)>90)return;
   const need=new Set();
   for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
     const key=tok+"/"+tx+"/"+ty;need.add(key);
     if(gB.querySelector('[data-key="'+key+'"]'))continue;
     const im=mk("image",{x:sc*(tx*360/n-180-lon0),y:sc*(MY0-(180-ty*360/n)),width:tw+.4,height:tw+.4,preserveAspectRatio:"none","data-key":key,"data-tok":tok},gB);
-    im.setAttribute("href","https://"+"abcd"[(tx+ty)%4]+".basemaps.cartocdn.com/"+style+"/"+z+"/"+tx+"/"+ty+"@2x.png");
+    im.setAttribute("href","https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/"+style+"/MapServer/tile/"+z+"/"+ty+"/"+tx);
     im.addEventListener("error",()=>im.remove());
   }
   [...gB.children].forEach(e=>{if(e.dataset.tok===tok&&!need.has(e.dataset.key))e.remove()});
@@ -928,18 +950,22 @@ function drawHome(){gH.innerHTML="";const h=homePt();if(!h)return;
   const ll=P2LL(h),upk=G.B.s*KX/(111.32*Math.cos(ll[1]*RAD));
   [25,50,100].forEach(km=>mk("circle",{cx:h[0],cy:h[1],r:km*upk,class:"hr"},gH));
   const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"hl"},g).textContent=S.lang==="en"?"Home":"Дім";hscale()}
-function nearUpdate(){const el=$("#near"),h=homePt();let best=null;
-  if(h)Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;const d=hav(P2LL(h),P2LL(i.pt));if(!best||d<best.d)best={d,o,k,i}}));
-  if(!best){el.hidden=true;return}
-  const en=S.lang==="en";el.hidden=false;el.classList.toggle("hot",best.d<25);
-  el.innerHTML=`<span class="b ${isDr(best.k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${best.k}"/></svg></span><div><b>${TN[S.lang][best.k][0]} · ${fmtDist(best.d)}</b><span class="s">${en?"Nearest threat to home":"Найближча загроза до дому"} · ${fmtAgo(best.i.t)}</span></div>`;
-  el.onclick=()=>openThreat(best.o,best.k)}
+function nearUpdate(){const h=homePt(),en=S.lang==="en";let list=[];
+  Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;list.push({o,k,i,d:h?hav(P2LL(h),P2LL(i.pt)):null})}));
+  list.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
+  const btn=$("#thBtn");$("#thBtnT").textContent=list.length?(en?"Threats":"Загрози")+" · "+list.length:(en?"No threats":"Загроз немає");
+  btn.classList.toggle("hot",list.some(x=>!isDr(x.k)||(x.d!=null&&x.d<25)));
+  const oa=G.O.filter(o=>oStat(o.id).a>0).length;
+  $("#thHead").textContent=(en?"Under alert: ":"Під тривогою: ")+oa+(en?" oblasts":" областей")+(h?"":(en?" · set home to see distance":" · познач дім, щоб бачити відстань"));
+  $("#thRows").innerHTML=list.length?list.map((x,n)=>`<button class="thr" data-n="${n}"><span class="b ${isDr(x.k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${x.k}"/></svg></span><span class="n">${TN[S.lang][x.k][0]}<small>${oName(O[x.o])} · ${fmtAgo(x.i.t)}</small></span><span class="d ${x.d!=null&&x.d<25?"hot":""}">${x.d!=null?fmtDist(x.d):"—"}</span></button>`).join(""):`<div class="thempty">${en?"No active threats on the map right now":"Зараз на карті немає активних загроз"}</div>`;
+  $$("#thRows .thr").forEach(el=>el.onclick=()=>{const x=list[+el.dataset.n];$("#thPanel").hidden=true;btn.classList.remove("open");openThreat(x.o,x.k)})}
+$("#thBtn").onclick=()=>{const p=$("#thPanel");p.hidden=!p.hidden;$("#thBtn").classList.toggle("open",!p.hidden)};
 const _pS=paint;paint=function(){_pS();drawHome();nearUpdate()};
 const _aS=apply;apply=function(a){_aS(a);hscale()};
 function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My location":"Мій дім";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
-  $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator). Map: © OpenStreetMap contributors, © CARTO.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор). Карта: © OpenStreetMap contributors, © CARTO.';
+  $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator). Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор). Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
   $("#mxAbt").textContent=en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
   $("#more").classList.add("on");$("#moreBd").classList.add("on")}
