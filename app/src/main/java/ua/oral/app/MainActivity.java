@@ -29,6 +29,34 @@ import java.util.ArrayList;
 public class MainActivity extends Activity {
     private WebView web;
     private GeolocationPermissions.Callback geoCb;
+    private android.speech.tts.TextToSpeech tts;
+    private boolean ttsReady = false;
+    private String ttsPending = null;
+
+    private void speakNow(String text, String lang) {
+        if (tts == null) {
+            ttsPending = text;
+            tts = new android.speech.tts.TextToSpeech(this, status -> {
+                if (status != android.speech.tts.TextToSpeech.SUCCESS) return;
+                int r = tts.setLanguage(new java.util.Locale("uk", "UA"));
+                if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                    tts.setLanguage(java.util.Locale.getDefault());
+                }
+                ttsReady = true;
+                if (ttsPending != null) { tts.speak(ttsPending, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "oral"); ttsPending = null; }
+            });
+            return;
+        }
+        if (ttsReady) {
+            tts.setLanguage("en".equals(lang) ? java.util.Locale.ENGLISH : new java.util.Locale("uk", "UA"));
+            tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "oral");
+        } else ttsPending = text;
+    }
+
+    @Override protected void onDestroy() {
+        if (tts != null) { tts.stop(); tts.shutdown(); }
+        super.onDestroy();
+    }
     private String geoOrigin;
     private final ArrayList<Integer> pendingGeo = new ArrayList<>();
 
@@ -109,6 +137,9 @@ public class MainActivity extends Activity {
                     requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 3);
                 } else doLocate(id);
             });
+        }
+        @JavascriptInterface public void speak(final String text, final String lang) {
+            runOnUiThread(() -> speakNow(text, lang));
         }
         @JavascriptInterface public void share(final String text) {
             runOnUiThread(() -> {
