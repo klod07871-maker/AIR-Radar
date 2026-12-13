@@ -53,6 +53,9 @@ public class MainActivity extends Activity {
         } else ttsPending = text;
     }
 
+    @Override protected void onResume() { super.onResume(); AlertWatchService.appVisible = true; }
+    @Override protected void onPause() { AlertWatchService.appVisible = false; super.onPause(); }
+
     @Override protected void onDestroy() {
         if (tts != null) { tts.stop(); tts.shutdown(); }
         super.onDestroy();
@@ -136,6 +139,27 @@ public class MainActivity extends Activity {
                     pendingGeo.add(id);
                     requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 3);
                 } else doLocate(id);
+            });
+        }
+        @JavascriptInterface public void setWatch(final String json) {
+            runOnUiThread(() -> {
+                try {
+                    getSharedPreferences(AlertWatchService.PREFS, MODE_PRIVATE).edit().putString("cfg", json).apply();
+                    boolean on = new org.json.JSONObject(json).optBoolean("on");
+                    Intent svc = new Intent(MainActivity.this, AlertWatchService.class);
+                    if (on) { if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc); else startService(svc); }
+                    else stopService(svc);
+                } catch (Exception ignored) { }
+            });
+        }
+        @JavascriptInterface public void openBatterySettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent i = new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                    startActivity(i);
+                } catch (Exception e) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { }
+                }
             });
         }
         @JavascriptInterface public void speak(final String text, final String lang) {

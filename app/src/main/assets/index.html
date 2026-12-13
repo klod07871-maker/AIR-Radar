@@ -422,7 +422,7 @@ html.sat .u:not(.al){fill:rgba(0,0,0,.12)}html.sat .ob{stroke:#fff;stroke-width:
 .abar{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 66px);z-index:7;display:none;align-items:center;gap:12px;padding:10px 15px;border-radius:20px;background:linear-gradient(135deg,#D32F36,#8A1A20);color:#fff;box-shadow:0 10px 28px rgba(210,40,50,.5)}
 html.hasab .abar{display:flex}
 .abar i{width:12px;height:12px;border-radius:50%;background:#fff;flex:none;animation:ab 1.2s ease-in-out infinite}
-.abar>div{min-width:0}.abar b{display:block;font-size:14px;letter-spacing:.02em}.abar small{display:block;opacity:.92;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abar button{margin-left:auto;flex:none;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:12px}.abar>div{min-width:0}.abar b{display:block;font-size:14px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abar small{display:block;opacity:.92;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes ab{50%{opacity:.3;transform:scale(.7)}}
 html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html.hasab .lypop{transform:translateY(74px)}
 .lypop{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 62px + 236px);z-index:9;width:236px;padding:13px;border-radius:20px;background:var(--glass);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -443,7 +443,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 </style>
 </head>
 <body>
-<div id="splash"><div class="spl"><div class="splm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><i></i><i></i></div><b>OralUA</b><small>2.7 · ULTRA</small></div></div>
+<div id="splash"><div class="spl"><div class="splm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><i></i><i></i></div><b>OralUA</b><small>4.0 · ULTRA</small></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-shahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2l1.3 3.6 7.9 10.6-.5 1.7-6.6-1.1L12 19.6 9.9 17l-6.6 1.1-.5-1.7 7.9-10.6z"/><path d="M9.3 21.3h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-jetshahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6l1.5 6.2 7.6 7.4-.5 1.6-7-1.9-.5 3.1-1.1.7-1.1-.7-.5-3.1-7 1.9-.5-1.6 7.6-7.4z"/><path d="M10.4 20.6v2M13.6 20.6v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
@@ -461,7 +461,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 </defs></svg>
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA<em class="ver">2.7</em></div>
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA<em class="ver">4.0</em></div>
     <div class="sp"></div>
     <div class="pill" id="modePill"><i></i><span>Демо</span></div>
     <div class="clock mono" id="clock">--:--</div>
@@ -486,7 +486,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
           <button id="zreset" aria-label="reset"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button id="zmine" aria-label="mine"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
         </div>
-        <div class="lypop" id="lyPop" hidden><h5 id="lyT"></h5><div class="mviews" id="lyViews"></div><div class="lyrow"><button id="lyLab"></button><button id="lyIco"></button></div></div>
+        <div class="lypop" id="lyPop" hidden><h5 id="lyT"></h5><div class="mviews" id="lyViews"></div><div class="lyrow"><button id="lyLab"></button><button id="lyIco"></button><button id="lyTr"></button></div></div>
         <div class="legend">
           <span><i style="background:var(--alert-fill)"></i><b data-i="lMissile">Ракети</b></span>
           <span><i style="background:var(--drone-fill)"></i><b data-i="lDrone">БпЛА</b></span>
@@ -495,7 +495,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
         <div class="zl mono" id="zl">×1</div>
         <div class="attr" id="attr">NEPTUN · Карта © Esri, © OpenStreetMap</div>
         <button class="thbtn" id="thBtn"><svg viewBox="0 0 24 24"><use href="#i-shahed"/></svg><span id="thBtnT"></span><i>▾</i></button>
-        <div class="abar" id="abar"><i></i><div><b id="abT"></b><small id="abS"></small></div></div>
+        <div class="abar" id="abar"><i></i><div><b id="abT"></b><small id="abS"></small></div><button id="abSafe"></button></div>
         <button class="updbtn" id="updBtn"><svg class="rg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="rb"/><circle cx="12" cy="12" r="9" class="rp" id="updRing"/></svg><span id="updT"></span></button>
         <div class="thpanel" id="thPanel" hidden><div class="thh" id="thHead"></div><div id="thRows"></div></div>
         <div class="zoomhint" id="hint" data-i="hint">Наблизьте, щоб побачити райони</div>
@@ -551,6 +551,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><div class="nm" data-i="nClear">Відбій тривоги</div><div class="r"><label class="sw"><input type="checkbox" data-k="nClear"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div><div class="nm" data-i="nSound">Звук сирени</div><div class="r"><label class="sw"><input type="checkbox" data-k="nSound"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div><div class="nm" data-i="nVoice">Голосове оповіщення</div><div class="r"><label class="sw"><input type="checkbox" data-k="nVoice"><i></i></label></div></div>
+          <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div><div class="nm" data-i="bg">Сповіщення у фоні</div><div class="r"><label class="sw"><input type="checkbox" data-k="bg"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg></div><div class="nm" data-i="nVibro">Вібрація</div><div class="r"><label class="sw"><input type="checkbox" data-k="nVibro"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div><div><div class="nm" data-i="nNight">Нічний режим</div><div class="sub" data-i="nNightSub">Тихо 23:00–07:00, крім мого району</div></div><div class="r"><label class="sw"><input type="checkbox" data-k="nNight"><i></i></label></div></div>
           <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><div><div class="nm" data-i="nFav">Обрані регіони</div><div class="sub" id="favSub">—</div></div><div class="r"><label class="sw"><input type="checkbox" data-k="nFav"><i></i></label></div></div>
@@ -597,6 +598,8 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
     <div class="mrows">
       <button class="mrow" id="aShare"><span id="atShare"></span><i>›</i></button>
       <button class="mrow" id="aTest"><span id="atTest"></span><i>›</i></button>
+      <button class="mrow" id="aSafe"><span id="atSafe"></span><i>›</i></button>
+      <button class="mrow" id="aBat"><span id="atBat"></span><i>›</i></button>
       <button class="mrow" id="aTestC"><span id="atTestC"></span><i>›</i></button>
       <button class="mrow" id="aEco"><span id="atEco"></span><i id="eIco"></i></button>
       <button class="mrow" data-x="sos"><span id="atSos"></span><i>›</i></button><div class="mtxt" id="mxSos"></div>
@@ -671,19 +674,19 @@ const L={
 uk:{demo:"Демо",live:"Онлайн",cntO:"областей",cntR:"районів",lAlert:"Тривога",lCalm:"Спокійно",hint:"Наблизьте, щоб побачити райони",regions:"Регіони",search:"Пошук області або району",fAll:"Усі",fAlert:"Тривога",fFav:"Обрані",stats:"Статистика",settings:"Налаштування",tMap:"Карта",
  stNow:"Тривог зараз",stToday:"Тривог за добу",stAcross:"по всій країні",stMine:"У моєму районі",stMineDur:"Під тривогою",stToday2:"сьогодні",c24:"Тривоги по годинах",c24s:"Остання доба, вся країна",c7:"Мій район за тиждень",cTop:"Найдовше під тривогою",cTops:"Області, години за 7 днів",statNote:"Поточний API NEPTUN не надає історичну статистику в цьому застосунку.",
  cRegion:"Мій регіон",oblast:"Область",raion:"Район",geo:"Визначити за геолокацією",geoSub:"Потрібен дозвіл",cSiren:"Сирена",sirenPlay:"Прослухати сирену",sirenStop:"Зупинити сирену",vol:"Гучність",test:"Тестова тривога",testSub:"Імітує тривогу у вашому районі",
- cNotif:"Сповіщення",nAlert:"Початок тривоги",nClear:"Відбій тривоги",nSound:"Звук сирени",nVoice:"Голосове оповіщення",nVibro:"Вібрація",nNight:"Нічний режим",nNightSub:"Тихо 23:00–07:00, крім мого району",nFav:"Обрані регіони",cMap:"Карта",mLabels:"Назви на карті",mAnim:"Пульсація тривог",theme:"Тема",tSys:"Системна",tDark:"Темна",tLight:"Світла",lang:"Мова",cData:"Джерело даних",keyPh:"API-ключ тривог",keyNote:"Працює без API-ключа. Дані тривог — NEPTUN; це інформаційний агрегатор, не офіційна система оповіщення.",ver:"Версія",reset:"Скинути налаштування",
+ cNotif:"Сповіщення",nAlert:"Початок тривоги",nClear:"Відбій тривоги",nSound:"Звук сирени",nVoice:"Голосове оповіщення",bg:"Сповіщення у фоні",nVibro:"Вібрація",nNight:"Нічний режим",nNightSub:"Тихо 23:00–07:00, крім мого району",nFav:"Обрані регіони",cMap:"Карта",mLabels:"Назви на карті",mAnim:"Пульсація тривог",theme:"Тема",tSys:"Системна",tDark:"Темна",tLight:"Світла",lang:"Мова",cData:"Джерело даних",keyPh:"API-ключ тривог",keyNote:"Працює без API-ключа. Дані тривог — NEPTUN; це інформаційний агрегатор, не офіційна система оповіщення.",ver:"Версія",reset:"Скинути налаштування",
  kToday:"За добу",kWeek:"За тиждень",kDur:"Триває",kCalm:"Без тривоги",sAl:"Повітряна тривога",sPt:"Тривога в частині районів",sOk:"Тривоги немає",isMine:"✓ Мій район",setMine:"Мій район",fav:"В обрані",unfav:"Прибрати",obl:"обл.",raions:"Райони області",kyivD:"Райони Києва",
  favCount:n=>n?`Стежите за: ${n}`:"Не обрано",noRes:"Нічого не знайдено",calm:"спокійно",saved:"Збережено",geoOk:"Визначено",geoFail:"Не вдалося визначити",resetDone:"Налаштування скинуто",alertIn:n=>`Повітряна тривога: ${n}`,clearIn:n=>`Відбій тривоги: ${n}`,
  mIcons:"Іконки загроз на карті",mSat:"Супутникова карта",lMissile:"Ракети / інше",lDrone:"БпЛА",tActive:"Активна загроза",tFixed:"Зафіксовано",tDist:"Від дому",tArea:"Район",tSrc:"Джерело",tShow:"Показати на карті",tGeoBtn:"Моя геолокація",tAgo:n=>`${n} тому`,tUnknown:"Немає даних",tNoteExact:"Відстань рахується від вашої геолокації. Дані про загрозу — демо.",tNoteApprox:"Приблизно: від центру вашого району. Увімкніть геолокацію для точної відстані.",tSrcDemo:"Демо",km:"км",mm:"м",tAgoNow:"щойно",cTh:"Типи загроз",cThs:"Що зараз у повітрі та на землі",thNone:"немає",thOn:n=>`зараз: ${n} обл.`,h:"год",m:"хв",d:"дн",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],nowL:"зараз",partOf:(a,b)=>`${a} з ${b} районів`,raionsAl:n=>`${n} під тривогою`,whole:"Уся область",mineTag:"МІЙ"},
 en:{demo:"Demo",live:"Live",cntO:"oblasts",cntR:"districts",lAlert:"Alert",lCalm:"Clear",hint:"Zoom in to see districts",regions:"Regions",search:"Search oblast or district",fAll:"All",fAlert:"Alert",fFav:"Saved",stats:"Stats",settings:"Settings",tMap:"Map",
  stNow:"Active alerts",stToday:"Alerts, 24h",stAcross:"nationwide",stMine:"In my district",stMineDur:"Time under alert",stToday2:"today",c24:"Alerts by hour",c24s:"Last 24 hours, nationwide",c7:"My district this week",cTop:"Longest under alert",cTops:"Oblasts, hours in 7 days",statNote:"The current NEPTUN feed does not provide historical statistics in this app.",
  cRegion:"My region",oblast:"Oblast",raion:"District",geo:"Detect by location",geoSub:"Permission required",cSiren:"Siren",sirenPlay:"Play siren",sirenStop:"Stop siren",vol:"Volume",test:"Test alert",testSub:"Simulates an alert in your district",
- cNotif:"Notifications",nAlert:"Alert started",nClear:"All clear",nSound:"Siren sound",nVoice:"Voice announcement",nVibro:"Vibration",nNight:"Night mode",nNightSub:"Quiet 23:00–07:00, except my district",nFav:"Saved regions",cMap:"Map",mLabels:"Labels on map",mAnim:"Pulse alerts",theme:"Theme",tSys:"System",tDark:"Dark",tLight:"Light",lang:"Language",cData:"Data source",keyPh:"Alerts API key",keyNote:"No API key is required. Alert data comes from NEPTUN, an information aggregator, not an official alert system.",ver:"Version",reset:"Reset settings",
+ cNotif:"Notifications",nAlert:"Alert started",nClear:"All clear",nSound:"Siren sound",nVoice:"Voice announcement",bg:"Background alerts",nVibro:"Vibration",nNight:"Night mode",nNightSub:"Quiet 23:00–07:00, except my district",nFav:"Saved regions",cMap:"Map",mLabels:"Labels on map",mAnim:"Pulse alerts",theme:"Theme",tSys:"System",tDark:"Dark",tLight:"Light",lang:"Language",cData:"Data source",keyPh:"Alerts API key",keyNote:"No API key is required. Alert data comes from NEPTUN, an information aggregator, not an official alert system.",ver:"Version",reset:"Reset settings",
  kToday:"24h",kWeek:"7 days",kDur:"Ongoing",kCalm:"Clear for",sAl:"Air raid alert",sPt:"Alert in some districts",sOk:"No alert",isMine:"✓ My district",setMine:"My district",fav:"Save",unfav:"Unsave",obl:"Oblast",raions:"Districts of the oblast",kyivD:"Kyiv districts",
  favCount:n=>n?`Following: ${n}`:"None selected",noRes:"Nothing found",calm:"clear",saved:"Saved",geoOk:"Detected",geoFail:"Couldn't detect",resetDone:"Settings reset",alertIn:n=>`Air raid alert: ${n}`,clearIn:n=>`All clear: ${n}`,
  mIcons:"Threat icons on map",mSat:"Satellite map",lMissile:"Missiles / other",lDrone:"Drones",tActive:"Active threat",tFixed:"Detected",tDist:"From home",tArea:"District",tSrc:"Source",tShow:"Show on map",tGeoBtn:"My location",tAgo:n=>`${n} ago`,tUnknown:"No data",tNoteExact:"Distance is measured from your location. Threat data is demo.",tNoteApprox:"Approximate: from the centre of your district. Enable location for an exact distance.",tSrcDemo:"Demo",km:"km",mm:"m",tAgoNow:"just now",cTh:"Threat types",cThs:"What is in the air and on the ground now",thNone:"none",thOn:n=>`now: ${n} obl.`,h:"h",m:"min",d:"d",days:["Mo","Tu","We","Th","Fr","Sa","Su"],nowL:"now",partOf:(a,b)=>`${a} of ${b} districts`,raionsAl:n=>`${n} under alert`,whole:"Whole oblast",mineTag:"MINE"}
 };
-const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVoice:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",vol:70};
+const DEF={mine:"UA80",fav:["UA80","UA46"],nAlert:true,nClear:true,nSound:true,nVoice:true,bg:true,trails:true,nVibro:true,nNight:false,nFav:true,labels:true,icons:true,anim:false,theme:"dark",lang:"uk",vol:70};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("oralua2")||"{}"))}catch(e){S={...DEF}}
 if(!S._i2){S.icons=true;S._i2=1}
 if(!S.places){S.places=S.home?[{n:"Дім",p:S.home}]:[];S.pi=0}
@@ -1006,7 +1009,7 @@ const droneOnly=o=>{const th=thOf(o);return th.length>0&&th.every(isDr)};
 let TH_LIVE={};
 const thOf=o=>TH_LIVE[o]||[];
 function randThreats(){const p=["shahed","shahed","recon","cruise","ballistic","kab","aviation","hyper"];const a=p[Math.floor(Math.random()*p.length)];const b=Math.random()<.35?p[Math.floor(Math.random()*p.length)]:a;return a===b?[a]:[a,b]}
-function drawMarkers(){const gT=$("#gT");gT.innerHTML="";if(!S.icons)return;
+function drawMarkers(){const gT=$("#gT");gT.innerHTML="";try{drawTrails()}catch(e){}if(!S.icons)return;
   G.O.forEach(o=>{const th=thOf(o.id);if(!th.length)return;th.forEach((k,i)=>{const a=o.id+"|"+k,li=TI[a]&&TI[a].live?TI[a]:null;const g=mk("g",{class:"mk"},gT);g._live=!!li;g._c=li?[li.pt[0],li.pt[1]]:[o.c[0]+(i-(th.length-1)/2)*0,o.c[1]+(o.id==="UA32"?32:0)];const x=li?0:(i-(th.length-1)/2)*25;const dc=isDr(k)?" dr":"";mk("circle",{cx:x,cy:-22,r:15,class:"mkc"+dc,"data-th":a},g);const _rt=(li&&li.hd!=null&&!["art","street","chem","nuke"].includes(k))?`rotate(${li.hd.toFixed(0)} ${x} -22)`:null;mk("use",{href:"#i-"+k,x:x-12,y:-34,width:24,height:24,class:"mkh","data-th":a,transform:_rt},g);mk("use",{href:"#i-"+k,x:x-12,y:-34,width:24,height:24,class:"mki","data-th":a,transform:(li&&li.hd!=null&&!["art","street","chem","nuke"].includes(k))?`rotate(${li.hd.toFixed(0)} ${x} -22)`:null},g)})});scaleMarkers()}
 function scaleMarkers(){const r=ratio()*T.k,s=(T.k<1.6?.8:1)/r;[...document.querySelectorAll("#gT .mk")].forEach(g=>g.setAttribute("transform",`translate(${g._c[0]} ${g._c[1]}) scale(${s})${g._live?" translate(0 22)":""}`))}
 function thList(oid){return thOf(oid).map(k=>`<span class="chip" onclick="openThreat('${oid}','${k}')">${ico(k)}${TN[S.lang][k][1]}</span>`).join("")}
@@ -1085,6 +1088,17 @@ const TYPE_RX=[["jetshahed",/реактив|jet|герань-?3|geran-?3|шах�
 const thType=x=>{const txt=[x.type,x.kind,x.category,x.threatType,x.name,x.title,x.label,x.icon,x.text].filter(Boolean).join(" ");for(const[k,rx]of TYPE_RX)if(rx.test(txt))return k;return null};
 const llToSvg=(lat,lon)=>LL2P(lat,lon);
 function unitAt(p){try{const pt=new DOMPoint(p[0],p[1]);const hit=G.U.find(u=>u.el.isPointInFill(pt));if(hit)return hit}catch(e){}let bd=1e9,b=null;G.U.forEach(u=>{const d=Math.hypot(u.c[0]-p[0],u.c[1]-p[1]);if(d<bd){bd=d;b=u}});return bd<45?b:null}
+const TSPD={shahed:180,jetshahed:450,recon:100,cruise:800,ballistic:2500,hyper:3000,kab:600,aviation:700,mig:800,art:0,street:0,chem:0,nuke:0};
+const TRL={};
+function trackTrail(key,k,lat,lon,hd){const now=Date.now();let t=TRL[key];if(!t)t=TRL[key]={p:[],k,hd:null,seen:now};t.seen=now;t.k=k;const hn=+hd;t.hd=Number.isFinite(hn)&&hd!==null&&hd!==""?((hn%360)+360)%360:null;
+  const l=t.p[t.p.length-1];if(!l||hav([l[1],l[0]],[lon,lat])>.6){t.p.push([lat,lon,now]);if(t.p.length>45)t.p.shift()}
+  Object.keys(TRL).forEach(q=>{if(now-TRL[q].seen>20*60000)delete TRL[q]})}
+let gTr=null;
+function drawTrails(){const gT=$("#gT");if(!gTr){gTr=mk("g",{id:"gTr"},null);gTr.style.pointerEvents="none";gT.parentNode.insertBefore(gTr,gT)}gTr.textContent="";if(S.trails===false||!S.icons)return;const now=Date.now();
+  Object.keys(TRL).forEach(q=>{const t=TRL[q];if(now-t.seen>90000)return;const col=isDr(t.k)?"#FFD23F":"#FF5A5F";const pts=t.p.map(a=>LL2P(a[0],a[1]));
+    if(pts.length>1)mk("path",{d:"M"+pts.map(a=>a[0].toFixed(1)+" "+a[1].toFixed(1)).join("L"),fill:"none",stroke:col,"stroke-width":2.4,"stroke-linecap":"round","stroke-linejoin":"round","stroke-opacity":.7,"vector-effect":"non-scaling-stroke"},gTr);
+    const last=t.p[t.p.length-1];if(t.hd!=null&&last&&(TSPD[t.k]||0)>0){const d=t.k==="ballistic"||t.k==="hyper"?150:70,rd=t.hd*Math.PI/180,la=last[0]+d*Math.cos(rd)/111.2,lo=last[1]+d*Math.sin(rd)/(111.2*Math.cos(last[0]*Math.PI/180));
+      const a=LL2P(last[0],last[1]),b=LL2P(la,lo);mk("path",{d:"M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+"L"+b[0].toFixed(1)+" "+b[1].toFixed(1),fill:"none",stroke:col,"stroke-width":1.8,"stroke-dasharray":"5 6","stroke-opacity":.55,"vector-effect":"non-scaling-stroke"},gTr)}})}
 function applyThreatsArr(arr){
   const next={};
   arr.forEach(x=>{
@@ -1092,9 +1106,10 @@ function applyThreatsArr(arr){
     const lat=+(x.lat??x.latitude??x.position?.lat??x.location?.lat),lon=+(x.lon??x.lng??x.longitude??x.position?.lon??x.position?.lng??x.location?.lon);
     if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
     const k=x._k||thType(x);if(!k)return;
+    trackTrail(x.id!=null?"i"+x.id:k+"@"+lat.toFixed(1)+"_"+lon.toFixed(1),k,lat,lon,x.heading);
     const pt=llToSvg(lat,lon),u=unitAt(pt);if(!u)return;
     const ts=Date.parse(x.confirmedAt||x.firstSeenAt||x.detectedAt||x.createdAt||x.time||x.timestamp||x.updatedAt||"");
-    const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,u:u.id,live:true,hd:Number.isFinite(+x.heading)&&x.heading!==null&&x.heading!==""?((+x.heading%360)+360)%360:null,sp:Number.isFinite(+x.speed)?+x.speed:null}}
+    const list=next[u.o]=next[u.o]||[];if(!list.includes(k)){list.push(k);TI[u.o+"|"+k]={t:Number.isFinite(ts)?ts:Date.now(),pt,id:x.id,u:u.id,live:true,hd:Number.isFinite(+x.heading)&&x.heading!==null&&x.heading!==""?((+x.heading%360)+360)%360:null,sp:Number.isFinite(+x.speed)?+x.speed:null}}
   });
   const sig=JSON.stringify(next)+JSON.stringify(Object.keys(TI).filter(k=>TI[k].live).map(k=>[k,TI[k].t]));
   if(sig!==window._thSig){window._thSig=sig;TH_LIVE=next;paint()}else TH_LIVE=next;
@@ -1140,6 +1155,8 @@ function drawHome(){gH.innerHTML="";
   const ll=P2LL(h),upk=G.B.s*KX/(111.32*Math.cos(ll[1]*RAD));
   [25,50,100].forEach(km=>mk("circle",{cx:h[0],cy:h[1],r:km*upk,class:"hr"},gH));
   const g=mk("g",{class:"hm"},gH);g._c=h;mk("circle",{r:17,class:"hh"},g);mk("circle",{r:6.5,class:"hd"},g);mk("text",{y:27,class:"homelbl"},g).textContent=(S.places[S.pi]&&S.places[S.pi].n)||(S.lang==="en"?"Home":"Дім");hscale()}
+function etaMin(k,i,d){if(d==null)return null;const sp=i&&i.sp>40?i.sp:(TSPD[k]||0);if(!sp)return null;return d/sp*60}
+function fmtEta(m){if(m==null||m>240)return "";return m<1?(S.lang==="en"?"<1 min":"<1 хв"):"≈ "+Math.round(m)+(S.lang==="en"?" min":" хв")}
 function nearUpdate(){const h=homePt(),en=S.lang==="en";let list=[];
   Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;list.push({o,k,i,d:h?hav(P2LL(h),P2LL(i.pt)):null})}));
   list.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
@@ -1151,7 +1168,7 @@ function nearUpdate(){const h=homePt(),en=S.lang==="en";let list=[];
   if(pu){l1=pn+": "+(ST[pu.id]&&ST[pu.id].al?(en?"alert for ":"тривога вже ")+fmtHMS(Date.now()-ST[pu.id].since):(en?"calm":"спокійно"))+"  ·  "+l1}
   else if(!h)l1+=en?" · set a place to see distance":" · познач місце, щоб бачити відстань";
   $("#thHead").textContent=l1;
-  $("#thRows").innerHTML=list.length?list.map((x,n)=>`<button class="thr" data-n="${n}"><span class="b ${isDr(x.k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${x.k}"/></svg></span><span class="n">${TN[S.lang][x.k][0]}<small>${oName(O[x.o])} · ${fmtAgo(x.i.t)}</small></span><span class="d ${x.d!=null&&x.d<25?"hot":""}">${x.d!=null?fmtDist(x.d):"—"}</span></button>`).join(""):`<div class="thempty">${en?"No active threats on the map right now":"Зараз на карті немає активних загроз"}</div>`;
+  $("#thRows").innerHTML=list.length?list.map((x,n)=>`<button class="thr" data-n="${n}"><span class="b ${isDr(x.k)?"dr":""}"><svg viewBox="0 0 24 24"><use href="#i-${x.k}"/></svg></span><span class="n">${TN[S.lang][x.k][0]}<small>${oName(O[x.o])} · ${fmtAgo(x.i.t)}${fmtEta(etaMin(x.k,x.i,x.d))?" · "+fmtEta(etaMin(x.k,x.i,x.d)):""}</small></span><span class="d ${x.d!=null&&x.d<25?"hot":""}">${x.d!=null?fmtDist(x.d):"—"}</span></button>`).join(""):`<div class="thempty">${en?"No active threats on the map right now":"Зараз на карті немає активних загроз"}</div>`;
   $$("#thRows .thr").forEach(el=>el.onclick=()=>{const x=list[+el.dataset.n];$("#thPanel").hidden=true;btn.classList.remove("open");openThreat(x.o,x.k)})}
 $("#thBtn").onclick=()=>{const p=$("#thPanel");p.hidden=!p.hidden;$("#thBtn").classList.toggle("open",!p.hidden)};
 const _pS=paint;paint=function(){_pS();drawHome();nearUpdate()};
@@ -1160,12 +1177,12 @@ function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
   $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
-  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v2.7.1 ULTRA";
+  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v4.0.1";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
   $("#mvT").textContent=en?"Map view":"Вигляд карти";
   $("#mviews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
   $$("#mviews button").forEach(b=>b.onclick=()=>{S.mapv=b.dataset.mv;S.eco=false;save();applyPrefs();openMore()});
-  $("#atShare").textContent=en?"Share current status":"Поділитися станом";$("#atTestC").textContent=en?"Test all-clear sound":"Перевірити звук відбою";$("#atTest").textContent=en?"Test notification":"Перевірити сповіщення";
+  $("#atShare").textContent=en?"Share current status":"Поділитися станом";$("#atSafe").textContent=en?"I'm safe — send status":"Я в безпеці — надіслати";$("#atBat").textContent=en?"Allow background work (battery)":"Дозволити роботу у фоні (батарея)";$("#atTestC").textContent=en?"Test all-clear sound":"Перевірити звук відбою";$("#atTest").textContent=en?"Test notification":"Перевірити сповіщення";
   $("#atEco").textContent=en?"Battery saver (no map tiles)":"Економний режим (без підкладки)";$("#eIco").textContent=S.eco?"●":"○";
   $("#atSos").textContent=en?"What to do during an alert":"Що робити під час тривоги";$("#atEm").textContent=en?"Emergency numbers":"Екстрені номери";
   $("#mxSos").innerHTML=en?"1. Go to the nearest shelter or a room with no windows (two walls rule).<br>2. Stay away from windows and glass.<br>3. Take documents, water, a charged phone, medicines.<br>4. Do not film or post missile/air-defense work.<br>5. Stay until the all-clear from official sources.":"1. Йди до найближчого укриття або в приміщення без вікон (правило двох стін).<br>2. Тримайся подалі від вікон і скла.<br>3. Візьми документи, воду, заряджений телефон, ліки.<br>4. Не знімай і не публікуй роботу ППО та влучання.<br>5. Залишайся до відбою з офіційних джерел.";
@@ -1179,6 +1196,7 @@ $("#moreBtn").onclick=openMore;$("#moreBd").onclick=closeMore;$("#mClose").oncli
 $("#mSet").onclick=$("#mNot").onclick=()=>{closeMore();go("s-set")};
 $("#mHome").onclick=()=>{closeMore();openPlaces()};
 $("#aEco").onclick=()=>{S.eco=!S.eco;save();applyPrefs();openMore();toast(S.eco?(S.lang==="en"?"Battery saver on":"Економний режим увімкнено"):(S.lang==="en"?"Battery saver off":"Економний режим вимкнено"))};
+$("#aSafe").onclick=safeShare;$("#aBat").onclick=()=>{if(window.AndroidBridge&&AndroidBridge.openBatterySettings)AndroidBridge.openBatterySettings();else toast(S.lang==="en"?"Android app only":"Лише в застосунку")};
 $("#aTestC").onclick=()=>alertSound(false);
 $("#aTest").onclick=()=>{alertSound(true);const en=S.lang==="en";if(window.AndroidBridge&&AndroidBridge.notifyAlert){AndroidBridge.requestNotificationPermission();setTimeout(()=>AndroidBridge.notifyAlert("OralUA · "+(en?"Test":"Тест"),en?"Notifications work.":"Сповіщення працюють."),700);toast(en?"Test sent. If nothing appears, allow notifications in phone settings.":"Тест надіслано. Якщо нічого немає — дозволь сповіщення в налаштуваннях телефону.")}else toast(en?"Available in the app only":"Лише в застосунку")};
 $("#aShare").onclick=()=>{const en=S.lang==="en",oa=G.O.filter(o=>oStat(o.id).a>0).length,ra=G.U.filter(u=>ST[u.id]?.al).length+G.K.filter(k=>ST[k.id]?.al).length;
@@ -1295,23 +1313,38 @@ window.addEventListener("resize",()=>apply());
 /* ===== v2.7 ULTRA ===== */
 function alertBarUpdate(){try{const h=homePt(),en=S.lang==="en";let on=false;
   if(h){const u=unitAtAll(h);if(u&&ST[u.id]&&ST[u.id].al){on=true;let best=null;
-    Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;const d=hav(P2LL(h),P2LL(i.pt));if(best==null||d<best.d)best={d,k}}));
+    Object.keys(TH_LIVE).forEach(o=>TH_LIVE[o].forEach(k=>{const i=TI[o+"|"+k];if(!i||!i.live)return;const d=hav(P2LL(h),P2LL(i.pt));if(best==null||d<best.d)best={d,k,i}}));
     const pn=(S.places[S.pi]&&S.places[S.pi].n)||(en?"Home":"Дім");
-    $("#abT").textContent=(en?"AIR RAID ALERT · ":"ПОВІТРЯНА ТРИВОГА · ")+pn;
-    $("#abS").textContent=uName(u.id)+" · "+fmtHMS(Date.now()-ST[u.id].since)+(best?" · "+TN[S.lang][best.k][0]+" "+fmtDist(best.d):"")}}
-  document.documentElement.classList.toggle("hasab",on)}catch(e){}}
+    $("#abT").textContent=(en?"ALERT · ":"ТРИВОГА · ")+pn;
+    $("#abS").textContent=uName(u.id)+" · "+fmtHMS(Date.now()-ST[u.id].since)+(best?" · "+TN[S.lang][best.k][0]+" "+fmtDist(best.d)+(fmtEta(etaMin(best.k,best.i,best.d))?" · "+fmtEta(etaMin(best.k,best.i,best.d)):""):"")}}
+  $("#abSafe").textContent="✅ "+(en?"I'm safe":"Я в безпеці");document.documentElement.classList.toggle("hasab",on)}catch(e){}}
 function ringUpdate(){const r=$("#updRing");if(!r)return;const age=lastDataAt?Date.now()-lastDataAt:15000;r.style.strokeDashoffset=String(56.5*(1-Math.min(1,age/15000)))}
 setInterval(()=>{alertBarUpdate();ringUpdate()},1000);alertBarUpdate();
 function lyRender(){const en=S.lang==="en";$("#lyT").textContent=en?"Map layers":"Шари карти";
   $("#lyViews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
   $$("#lyViews button").forEach(b=>b.onclick=()=>{S.mapv=b.dataset.mv;S.eco=false;save();applyPrefs();lyRender()});
   $("#lyLab").textContent=en?"Labels":"Назви";$("#lyIco").textContent=en?"Threat icons":"Іконки загроз";
-  $("#lyLab").classList.toggle("on",!!S.labels);$("#lyIco").classList.toggle("on",!!S.icons)}
+  $("#lyLab").classList.toggle("on",!!S.labels);$("#lyTr").textContent=en?"Trails":"Сліди";$("#lyTr").classList.toggle("on",S.trails!==false);$("#lyIco").classList.toggle("on",!!S.icons)}
 $("#zlay").onclick=()=>{const p=$("#lyPop");p.hidden=!p.hidden;if(!p.hidden)lyRender()};
 $("#lyLab").onclick=()=>{S.labels=!S.labels;save();applyPrefs();lyRender()};
 $("#lyIco").onclick=()=>{S.icons=!S.icons;save();applyPrefs();lyRender()};
 wrap.addEventListener("pointerdown",e=>{if(!e.target.closest(".lypop,#zlay"))$("#lyPop").hidden=true},true);
 setTimeout(()=>{const s=$("#splash");if(s){s.classList.add("gone");setTimeout(()=>s.remove(),700)}},1400);
+
+function safeShare(){const en=S.lang==="en",h=homePt(),pn=(S.places[S.pi]&&S.places[S.pi].n)||(en?"Home":"Дім");
+  let tx="✅ "+(en?"I'm safe":"Я в безпеці")+" · "+pn+" · "+new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
+  if(h){const ll=P2LL(h);tx+="\nhttps://maps.google.com/?q="+ll[1].toFixed(4)+","+ll[0].toFixed(4)}
+  if(window.AndroidBridge&&AndroidBridge.share)AndroidBridge.share(tx);else if(navigator.share)navigator.share({text:tx}).catch(()=>{});else toast(tx)}
+$("#abSafe").onclick=safeShare;
+function pushWatch(){try{if(!window.AndroidBridge||!AndroidBridge.setWatch)return;const en=S.lang==="en",items=[],seen={};
+  const add=(label,u)=>{if(!u||seen[u.id])return;seen[u.id]=1;const o=O[u.o||"UA80"]||G.O.find(x=>x.id===(u.o||"UA80"));const on=o?[o.n,o.n+" область",o.e,o.e+" oblast",o.id==="UA80"?"Київ":"",o.id==="UA80"?"Kyiv":""].filter(Boolean).map(normRegion):[];items.push({id:u.id,label,u:nm(u),n:normRegion(u.n),on})};
+  if(S.mine)add(en?"My district":"Мій район",U[S.mine]||G.K.find(k=>k.id===S.mine));
+  (S.places||[]).forEach(pl=>add(pl.n,unitAtAll(pl.p)));
+  const cfg={on:S.bg!==false&&(!!S.nAlert||!!S.nClear)&&items.length>0,alert:!!S.nAlert,clear:!!S.nClear,voice:!!S.nVoice,lang:S.lang,
+    tA:en?"Air raid alert":"Повітряна тривога",tC:en?"All clear":"Відбій тривоги",vA:en?"Attention! Air raid alert! Proceed to the shelter!":"Увага! Повітряна тривога! Прямуйте в укриття!",vC:en?"Air raid alert is over.":"Відбій повітряної тривоги.",items};
+  const s=JSON.stringify(cfg);if(s===window._wcfg)return;window._wcfg=s;AndroidBridge.setWatch(s)}catch(e){}}
+setInterval(pushWatch,5000);setTimeout(pushWatch,2500);
+$("#lyTr").onclick=()=>{S.trails=S.trails===false;save();drawMarkers();lyRender()};
 </script>
 </body>
 </html>
