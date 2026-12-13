@@ -440,10 +440,60 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 .splm i+i{animation-delay:.8s}
 @keyframes splr{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 .spl b{display:block;font-size:30px;letter-spacing:.02em}.spl small{display:block;margin-top:6px;font-size:11px;letter-spacing:.34em;color:#8C97A6}
+
+#pro{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 80% at 50% 0%,#2a1a12 0%,#0A0D12 60%);overflow-y:auto;color:#EEF1F5;padding:calc(env(safe-area-inset-top) + 20px) 22px 40px}
+#pro[hidden],#v3d[hidden]{display:none}
+.proc{max-width:460px;margin:0 auto;text-align:center;position:relative}
+.proX{position:absolute;right:0;top:0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:16px}
+.prog{width:84px;height:84px;margin:26px auto 12px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#FFD23F,#FF5A5F);color:#1a0f08;box-shadow:0 14px 40px rgba(255,120,70,.4)}
+.prog svg{width:44px;height:44px}
+.proc h2{margin:0;font-size:30px;letter-spacing:.01em}.proc h2 span{background:linear-gradient(135deg,#FFD23F,#FF5A5F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.protag{display:inline-block;margin:10px 0 18px;padding:5px 11px;border-radius:10px;background:rgba(255,210,63,.15);color:#FFD23F;font-size:11px;font-weight:800;letter-spacing:.08em}
+#proList{list-style:none;margin:0 0 20px;padding:0;text-align:left}
+#proList li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;border-radius:16px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.35}
+#proList li b{display:block;font-size:15px;margin-bottom:2px}#proList li i{font-style:normal;font-size:20px;line-height:1}
+.proprice{font-size:13px;color:#9AA6B5;margin-bottom:12px}.proprice b{color:#fff;font-size:22px}
+.probtn{width:100%;padding:16px;border-radius:18px;background:linear-gradient(135deg,#FFD23F,#FF8A3D);color:#1a0f08;font-weight:900;font-size:16px;box-shadow:0 10px 30px rgba(255,140,60,.35)}
+.proalt{width:100%;margin-top:10px;padding:13px;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-weight:700}
+.prosmall{margin:14px 4px 0;font-size:11.5px;color:#7F8B99;line-height:1.4}
+#v3d{position:fixed;inset:0;z-index:250;background:linear-gradient(#05080C,#101821);touch-action:none}
+#v3c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v3top{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:20px;background:rgba(10,13,18,.82);border:1px solid rgba(255,255,255,.1);color:#fff}
+.v3top button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:15px;flex:none}
+.v3t{min-width:0;flex:1}.v3t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v3t small{display:block;color:#9AA6B5;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.v3pro{flex:none;font-size:10px;font-weight:900;letter-spacing:.08em;padding:5px 8px;border-radius:9px;background:linear-gradient(135deg,#FFD23F,#FF5A5F);color:#1a0f08}
+.v3chips{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 76px);display:flex;gap:7px;flex-wrap:wrap}
+.v3chips span{padding:7px 11px;border-radius:13px;background:rgba(10,13,18,.78);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:700}
+.v3chips span.bad{background:rgba(210,40,50,.85);border-color:transparent}
+.v3bot{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px;align-items:center}
+.v3bot span{flex:1;font-size:11.5px;color:#9AA6B5;line-height:1.3}
+.v3bot button{padding:11px 14px;border-radius:14px;background:rgba(10,13,18,.82);border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:12.5px}
+.v3bot button.on{background:#fff;color:#0A0D12}
+.protag.on{background:rgba(70,200,120,.18);color:#58D68D}
+.mrow .pb{margin-left:8px;font-size:9.5px;font-weight:900;letter-spacing:.06em;padding:3px 6px;border-radius:7px;background:linear-gradient(135deg,#FFD23F,#FF5A5F);color:#1a0f08}
 </style>
 </head>
 <body>
-<div id="splash"><div class="spl"><div class="splm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><i></i><i></i></div><b>OralUA</b><small>4.0 · ULTRA</small></div></div>
+<div id="pro" hidden>
+  <div class="proc">
+    <button class="proX" id="proX" aria-label="close">✕</button>
+    <div class="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></div>
+    <h2>OralUA <span>PRO</span></h2>
+    <div class="protag" id="proTag"></div>
+    <ul id="proList"></ul>
+    <div class="proprice" id="proPrice"></div>
+    <button class="probtn" id="proGo"></button>
+    <button class="proalt" id="proOff" hidden></button>
+    <p class="prosmall" id="proNote"></p>
+  </div>
+</div>
+<div id="v3d" hidden>
+  <canvas id="v3c"></canvas>
+  <div class="v3top"><button id="v3x" aria-label="close">✕</button><div class="v3t"><b id="v3T"></b><small id="v3S"></small></div><span class="v3pro">PRO · 3D</span></div>
+  <div class="v3chips" id="v3Chips"></div>
+  <div class="v3bot"><span id="v3Hint"></span><button id="v3Auto"></button><button id="v3Reset"></button></div>
+</div>
+<div id="splash"><div class="spl"><div class="splm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><i></i><i></i></div><b>OralUA</b><small>4.1 · ULTRA</small></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-shahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2l1.3 3.6 7.9 10.6-.5 1.7-6.6-1.1L12 19.6 9.9 17l-6.6 1.1-.5-1.7 7.9-10.6z"/><path d="M9.3 21.3h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-jetshahed" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6l1.5 6.2 7.6 7.4-.5 1.6-7-1.9-.5 3.1-1.1.7-1.1-.7-.5-3.1-7 1.9-.5-1.6 7.6-7.4z"/><path d="M10.4 20.6v2M13.6 20.6v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
@@ -461,7 +511,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 </defs></svg>
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA<em class="ver">4.0</em></div>
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>OralUA<em class="ver">4.1</em></div>
     <div class="sp"></div>
     <div class="pill" id="modePill"><i></i><span>Демо</span></div>
     <div class="clock mono" id="clock">--:--</div>
@@ -596,6 +646,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
     <div class="msrc"><h4 id="msT"></h4><p id="msP"></p><div class="opt"><button data-src="neptun">NEPTUN<small id="msN"></small></button><button data-src="mapa">MAPA.UA<small id="msM"></small></button></div></div>
     <div class="msrc"><h4 id="mvT"></h4><div class="mviews" id="mviews"></div></div>
     <div class="mrows">
+      <button class="mrow" id="aPro"><span id="atPro"></span><i>›</i></button>
       <button class="mrow" id="aShare"><span id="atShare"></span><i>›</i></button>
       <button class="mrow" id="aTest"><span id="atTest"></span><i>›</i></button>
       <button class="mrow" id="aSafe"><span id="atSafe"></span><i>›</i></button>
@@ -649,7 +700,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
         <div class="ln"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg><span class="k" data-i="tSrc">Джерело</span><span class="v" id="tSrc">—</span></div>
       </div>
       <div class="tnote" id="tNote"></div>
-      <div class="btns"><button class="btn" id="tShow" data-i="tShow">Показати на карті</button><button class="btn ghost" id="tGeo" data-i="tGeoBtn">Моя геолокація</button></div>
+      <div class="btns"><button class="btn" id="tShow" data-i="tShow">Показати на карті</button><button class="btn ghost" id="tGeo" data-i="tGeoBtn">Моя геолокація</button><button class="btn" id="t3d" style="background:linear-gradient(135deg,#FFD23F,#FF8A3D);color:#1a0f08">3D · PRO</button></div>
     </div>
   </div>
   <div class="toast" id="toast"></div>
@@ -1133,7 +1184,7 @@ const MAPA_K={drone_piston:"shahed",drone_jet:"jetshahed",drone_fpv:"recon",miss
 function mapaItems(j){const out=[],seen=new Set();(function w(v,d){if(!v||typeof v!=="object"||d>6||seen.has(v))return;seen.add(v);if(Array.isArray(v)){v.forEach(x=>w(x,d+1));return}
   if("lat" in v&&"lon" in v&&v.kind){out.push(v);return}Object.keys(v).forEach(k=>{if(k!=="trail"&&k!=="trails")w(v[k],d+1)})})(j,0);
   return out.map(x=>{let k=MAPA_K[x.kind];const sk=String(x.subkind||"")+" "+String(x.title||"");if(/kinzhal|кинджал|hyper|циркон|zircon/i.test(sk))k="hyper";else if(/orlan|орлан|zala|supercam|recon|розвід/i.test(sk))k="recon";else if(/mig|миг/i.test(sk)&&x.kind!=="drone_piston")k="mig";
-    const ts=+(x.updated_at||x.last_ts||x.ts||x.created_at||x.first_seen||0);return{_k:k,lat:x.lat,lon:x.lon,heading:x.heading,speed:x.speed_kmh,status:x.status&&x.status!=="active"?x.status:undefined,confirmedAt:ts?new Date(ts<1e12?ts*1000:ts).toISOString():undefined}}).filter(x=>x._k)}
+    const ts=+(x.updated_at||x.last_ts||x.ts||x.created_at||x.first_seen||0);return{_k:k,id:x.id,lat:x.lat,lon:x.lon,heading:x.heading,speed:x.speed_kmh,status:x.status&&x.status!=="active"?x.status:undefined,confirmedAt:ts?new Date(ts<1e12?ts*1000:ts).toISOString():undefined}}).filter(x=>x._k)}
 async function syncThreats(){
   try{
     let arr;
@@ -1177,12 +1228,12 @@ function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
   $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
-  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v4.0.1";
+  $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v4.1.0";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
   $("#mvT").textContent=en?"Map view":"Вигляд карти";
   $("#mviews").innerHTML=["auto","dark","light","sat","topo","street","none"].map(k=>`<button data-mv="${k}" class="${(S.mapv||"auto")===k&&!S.eco?"on":""}">${MVN[S.lang][k]}</button>`).join("");
   $$("#mviews button").forEach(b=>b.onclick=()=>{S.mapv=b.dataset.mv;S.eco=false;save();applyPrefs();openMore()});
-  $("#atShare").textContent=en?"Share current status":"Поділитися станом";$("#atSafe").textContent=en?"I'm safe — send status":"Я в безпеці — надіслати";$("#atBat").textContent=en?"Allow background work (battery)":"Дозволити роботу у фоні (батарея)";$("#atTestC").textContent=en?"Test all-clear sound":"Перевірити звук відбою";$("#atTest").textContent=en?"Test notification":"Перевірити сповіщення";
+  $("#atPro").innerHTML="OralUA PRO"+(proActive()?'<em class="pb">ON</em>':'<em class="pb">TEST</em>');$("#atShare").textContent=en?"Share current status":"Поділитися станом";$("#atSafe").textContent=en?"I'm safe — send status":"Я в безпеці — надіслати";$("#atBat").textContent=en?"Allow background work (battery)":"Дозволити роботу у фоні (батарея)";$("#atTestC").textContent=en?"Test all-clear sound":"Перевірити звук відбою";$("#atTest").textContent=en?"Test notification":"Перевірити сповіщення";
   $("#atEco").textContent=en?"Battery saver (no map tiles)":"Економний режим (без підкладки)";$("#eIco").textContent=S.eco?"●":"○";
   $("#atSos").textContent=en?"What to do during an alert":"Що робити під час тривоги";$("#atEm").textContent=en?"Emergency numbers":"Екстрені номери";
   $("#mxSos").innerHTML=en?"1. Go to the nearest shelter or a room with no windows (two walls rule).<br>2. Stay away from windows and glass.<br>3. Take documents, water, a charged phone, medicines.<br>4. Do not film or post missile/air-defense work.<br>5. Stay until the all-clear from official sources.":"1. Йди до найближчого укриття або в приміщення без вікон (правило двох стін).<br>2. Тримайся подалі від вікон і скла.<br>3. Візьми документи, воду, заряджений телефон, ліки.<br>4. Не знімай і не публікуй роботу ППО та влучання.<br>5. Залишайся до відбою з офіційних джерел.";
@@ -1345,6 +1396,109 @@ function pushWatch(){try{if(!window.AndroidBridge||!AndroidBridge.setWatch)retur
   const s=JSON.stringify(cfg);if(s===window._wcfg)return;window._wcfg=s;AndroidBridge.setWatch(s)}catch(e){}}
 setInterval(pushWatch,5000);setTimeout(pushWatch,2500);
 $("#lyTr").onclick=()=>{S.trails=S.trails===false;save();drawMarkers();lyRender()};
+
+/* ===== v4.0 PRO (test subscription) + 3D target view ===== */
+function proActive(){return !!(S.pro&&S.pro.until>Date.now())}
+let _proAfter=null;
+function openPro(after){_proAfter=after||null;const en=S.lang==="en",on=proActive();
+  $("#proTag").className="protag"+(on?" on":"");$("#proTag").textContent=on?(en?"ACTIVE":"АКТИВНА"):(en?"TEST MODE":"ТЕСТОВИЙ РЕЖИМ");
+  $("#proList").innerHTML=[["🧊",en?"3D target view":"3D-карта цілей",en?"Double-tap a threat: its flight path, altitude and forecast in 3D.":"Двічі торкнись цілі: траєкторія польоту, висота й прогноз у 3D."],["🎯",en?"Course forecast":"Прогноз курсу",en?"Closest approach to your place and the time to it.":"Найближче зближення з твоїм місцем і час до нього."],["✨",en?"Future Pro features":"Майбутні Pro-функції",en?"Everything new in Pro is included.":"Усе нове в Pro буде включено."]].map(x=>`<li><i>${x[0]}</i><div><b>${x[1]}</b>${x[2]}</div></li>`).join("");
+  $("#proPrice").innerHTML=on?(en?"Active until ":"Активна до ")+"<b>"+new Date(S.pro.until).toLocaleDateString("uk-UA")+"</b>":(en?"<b>Free</b> · 7-day test":"<b>Безкоштовно</b> · 7 днів тесту");
+  $("#proGo").textContent=on?(en?"Done":"Готово"):(en?"Start free test":"Активувати тест на 7 днів");
+  $("#proOff").hidden=!on;$("#proOff").textContent=en?"Turn off test":"Вимкнути тест";
+  $("#proNote").textContent=en?"This is a test subscription: no payment is connected and nothing is charged.":"Це тестова підписка: оплата не підключена, гроші не списуються.";
+  $("#pro").hidden=false}
+function closePro(){$("#pro").hidden=true}
+$("#proX").onclick=closePro;
+$("#proGo").onclick=()=>{if(!proActive()){S.pro={until:Date.now()+7*864e5,test:true};save();toast(S.lang==="en"?"Pro test activated":"Pro-тест активовано")}closePro();const a=_proAfter;_proAfter=null;if(a&&proActive())a()};
+$("#proOff").onclick=()=>{S.pro=null;save();closePro()};
+$("#aPro").onclick=()=>{closeMore();openPro()};
+$("#t3d").onclick=()=>{if(curT){const o=curT[0],k=curT[1];closeThreat();open3D(o,k)}};
+{const _ot=openThreat;let _lt=null;openThreat=function(o,k){const now=Date.now(),key=o+"|"+k;if(_lt&&_lt.k===key&&now-_lt.t<520){_lt=null;closeThreat();open3D(o,k);return}_lt={k:key,t:now};_ot(o,k)}}
+{const _ata=applyThreatsArr;applyThreatsArr=function(a){_ata(a);if(V3)v3Refresh()}}
+
+let V3=null;
+function v3Rings(o){if(o._ll)return o._ll;const out=[];String(o.d).split("M").slice(1).forEach(seg=>{const n=seg.replace(/[A-Za-z]/g," ").trim().split(/[\s,]+/).map(Number),pr=[];for(let i=0;i+1<n.length;i+=2)pr.push([n[i],n[i+1]]);
+  const st=pr.length>360?5:pr.length>150?3:pr.length>60?2:1,ring=[];for(let i=0;i<pr.length;i+=st){const q=P2LL(pr[i]);ring.push([q[1],q[0]])}if(ring.length>2)out.push(ring)});return o._ll=out}
+function v3Trail(li,k,lat,lon){let t=li.id!=null?TRL["i"+li.id]:null;if(!t){let best=1e9;Object.keys(TRL).forEach(q=>{const a=TRL[q];if(a.k!==k)return;const l=a.p[a.p.length-1],d=hav([l[1],l[0]],[lon,lat]);if(d<best&&d<8){best=d;t=a}})}return t?t.p:[]}
+function v3Alt(k,s){if(k==="ballistic"||k==="hyper"){const ap=k==="hyper"?45:90;return ap*Math.sin(Math.PI*(.25+.75*Math.max(-.33,Math.min(1,s))))}
+  if(k==="kab")return 6*(1-Math.max(0,s))+.1;return({shahed:22,jetshahed:30,recon:34,cruise:14,aviation:26,mig:30}[k]||6)}
+function v3Build(first){const li=TI[V3.oid+"|"+V3.k];if(!li||!li.live)return false;const en=S.lang==="en",k=V3.k;
+  const ll=P2LL(li.pt),lat0=ll[1],lon0=ll[0],kx=111.2*Math.cos(lat0*Math.PI/180),km=(la,lo)=>[(lo-lon0)*kx,(la-lat0)*111.2];V3.km=km;
+  const h=homePt();let home=null;if(h){const q=P2LL(h);home=km(q[1],q[0])}V3.home=home;
+  V3.past=v3Trail(li,k,lat0,lon0).map(a=>km(a[0],a[1]));
+  let hd=li.hd;if(hd==null&&home)hd=((Math.atan2(home[0],home[1])*180/Math.PI)+360)%360;V3.hd=hd;
+  const sp=li.sp>40?li.sp:(TSPD[k]||150);V3.sp=sp;let fut=[],dmin=null,sApp=0;
+  if(hd!=null){const rd=hd*Math.PI/180,dH=home?Math.hypot(home[0],home[1]):0,L=Math.max(70,Math.min(380,(k==="ballistic"||k==="hyper")?Math.max(dH*1.15,150):Math.max(dH*1.25,90))),N=56;
+    for(let i=0;i<=N;i++){const s=i/N,d=L*s;fut.push([Math.sin(rd)*d,Math.cos(rd)*d,v3Alt(k,s)])}
+    if(home){fut.forEach((p,i)=>{const d=Math.hypot(p[0]-home[0],p[1]-home[1]);if(dmin==null||d<dmin){dmin=d;sApp=i/N}});V3.L=L}}
+  V3.fut=fut;V3.dmin=dmin;V3.toward=!!(home&&dmin!=null&&dmin<18);V3.eta=V3.toward||dmin!=null?(sApp*(V3.L||0))/sp*60:null;
+  const dHome=home?Math.hypot(home[0],home[1]):null,pn=(S.places[S.pi]&&S.places[S.pi].n)||(en?"Home":"Дім");
+  $("#v3T").textContent=TN[S.lang][k][0]+" · "+oName(O[V3.oid]);
+  $("#v3S").textContent=(en?"Solid: path so far · dashed: course forecast (approx.)":"Суцільна: пройдений шлях · пунктир: прогноз курсу (орієнтовно)");
+  const ch=[];if(dHome!=null)ch.push(fmtDist(dHome)+(en?" to ":" до ")+pn);
+  if(V3.toward){ch.push("<span class=\"bad\">⚠ "+(en?"Course toward you":"Курс на тебе")+(V3.eta!=null?" · "+fmtEta(V3.eta):"")+"</span>")}
+  else if(dmin!=null)ch.push((en?"Passes ":"Пройде за ")+fmtDist(dmin)+(en?" away":" від тебе"));
+  if(hd!=null)ch.push((en?"Course ":"Курс ")+Math.round(hd)+"°");ch.push("~"+Math.round(sp)+(en?" km/h":" км/год"));
+  $("#v3Chips").innerHTML=ch.map(x=>x.startsWith("<span")?x:"<span>"+x+"</span>").join("");
+  if(first){V3.yaw=(hd!=null?hd*Math.PI/180:0)+.45;V3.el=.62;V3.D=hd!=null?Math.max(460,(V3.L||150)*2.6):420;
+    V3.tx=0;V3.ty=hd!=null?(V3.L||0)*.25*Math.cos((hd||0)*Math.PI/180):0;V3.tx=hd!=null?(V3.L||0)*.25*Math.sin(hd*Math.PI/180):0;
+    V3.ground=[];V3.obl=[];const R=520;[...G.U,...G.K].forEach(u=>{const c=P2LL(u.c),m=km(c[1],c[0]);if(Math.abs(m[0])>R||Math.abs(m[1])>R)return;V3.ground.push({id:u.id,r:v3Rings(u).map(rg=>rg.map(a=>km(a[0],a[1])))})});
+    G.O.forEach(o=>{const c=P2LL(o.c),m=km(c[1],c[0]);if(Math.abs(m[0])>R+200||Math.abs(m[1])>R+200)return;V3.obl.push(v3Rings(o).map(rg=>rg.map(a=>km(a[0],a[1]))))})}
+  else{/* rebuild ground coords since origin moved */V3.ground=V3.ground.map(g=>g);}
+  return true}
+function open3D(oid,k){if(!proActive()){openPro(()=>open3D(oid,k));return}
+  const li=TI[oid+"|"+k];if(!li||!li.live){toast(S.lang==="en"?"Target is no longer active":"Ціль уже неактивна");return}
+  V3={oid,k,auto:true,last:0,pt:new Map(),drag:false};if(!v3Build(true)){V3=null;return}
+  $("#v3d").hidden=false;v3Size();$("#v3Hint").textContent=S.lang==="en"?"Drag to rotate · pinch to zoom":"Тягни — обертати · щіпок — масштаб";
+  v3Btns();V3.raf=requestAnimationFrame(v3Frame)}
+function v3Btns(){const en=S.lang==="en";$("#v3Auto").textContent=en?"Auto-rotate":"Обертання";$("#v3Auto").classList.toggle("on",V3.auto);$("#v3Reset").textContent=en?"Reset":"Скинути"}
+function close3D(){if(V3){cancelAnimationFrame(V3.raf)}V3=null;$("#v3d").hidden=true}
+function v3Refresh(){if(!V3)return;const cam={yaw:V3.yaw,el:V3.el,D:V3.D,auto:V3.auto};const ground=V3.ground,obl=V3.obl,old={km:V3.km};
+  // origin moves with the target: rebuild everything for correctness
+  const keep=V3;if(!v3Build(true)){toast(S.lang==="en"?"Target disappeared":"Ціль зникла");close3D();return}Object.assign(V3,cam);V3.raf=keep.raf;V3.pt=keep.pt;V3.last=keep.last;V3.drag=keep.drag}
+function v3Size(){const c=$("#v3c"),d=Math.min(devicePixelRatio||1,2);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);V3.dpr=d}
+window.addEventListener("resize",()=>{if(V3)v3Size()});
+function v3Frame(ts){if(!V3)return;V3.raf=requestAnimationFrame(v3Frame);if(ts-V3.last<30)return;const dt=Math.min(64,ts-(V3.last||ts));V3.last=ts;
+  if(V3.auto&&!V3.drag)V3.yaw+=dt*.00018;
+  const c=$("#v3c"),x=c.getContext("2d"),W=c.width,H=c.height,d=V3.dpr;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.scale(d,d);const w=W/d,hh=H/d;
+  const cyw=Math.cos(V3.yaw),syw=Math.sin(V3.yaw),ce=Math.cos(V3.el),se=Math.sin(V3.el),f=hh*1.05,cx=w/2,cy=hh*.56;
+  const P=(px,py,pz)=>{const X=px-V3.tx,Y=py-V3.ty,x1=X*cyw-Y*syw,y1=X*syw+Y*cyw,dep=V3.D+y1*ce-pz*se;if(dep<60)return null;const sc=f/dep;return[cx+x1*sc,cy-(y1*se+pz*ce)*sc,sc]};
+  const poly=(rg,close)=>{x.beginPath();let ok=true;for(let i=0;i<rg.length;i++){const q=P(rg[i][0],rg[i][1],0);if(!q){ok=false;break}i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}if(ok&&close)x.closePath();return ok};
+  x.lineJoin="round";x.lineCap="round";
+  V3.ground.forEach(g=>{const st=ST[g.id],al=st&&st.al;x.fillStyle=al?(st.lvl==="yellow"?"rgba(201,151,30,.6)":"rgba(210,59,66,.62)"):"rgba(36,46,58,.95)";x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=.6;g.r.forEach(rg=>{if(poly(rg,true)){x.fill();x.stroke()}})});
+  x.strokeStyle="rgba(190,210,230,.38)";x.lineWidth=1.2;V3.obl.forEach(rs=>rs.forEach(rg=>{if(poly(rg,true))x.stroke()}));
+  const col=isDr(V3.k)?"#FFD23F":"#FF5A5F",tm=performance.now();
+  const txt=(s,px,py,sz,cl)=>{x.font="800 "+sz+"px system-ui,sans-serif";x.textAlign="center";x.lineWidth=4;x.strokeStyle="rgba(5,8,12,.92)";x.strokeText(s,px,py);x.fillStyle=cl||"#fff";x.fillText(s,px,py)};
+  const hm=V3.home;
+  if(hm){x.setLineDash([6,7]);x.strokeStyle="rgba(79,168,255,.4)";x.lineWidth=1.2;[25,50,100].forEach(r=>{x.beginPath();let on=false;for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,q=P(hm[0]+Math.cos(t)*r,hm[1]+Math.sin(t)*r,0);if(!q)continue;if(!on){x.moveTo(q[0],q[1]);on=true}else x.lineTo(q[0],q[1])}x.stroke()});x.setLineDash([])}
+  const fut=V3.fut;
+  if(fut.length){x.setLineDash([3,6]);x.strokeStyle="rgba(255,255,255,.22)";x.lineWidth=1.4;x.beginPath();fut.forEach((p,i)=>{const q=P(p[0],p[1],0);if(!q)return;i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.setLineDash([]);
+    x.strokeStyle="rgba(255,255,255,.2)";x.lineWidth=1;fut.forEach((p,i)=>{if(i%6)return;const a=P(p[0],p[1],0),b=P(p[0],p[1],p[2]);if(!a||!b)return;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()})}
+  const past=V3.past;
+  if(past.length>1){for(let i=1;i<past.length;i++){const s0=-.33*(past.length-i)/past.length,a=P(past[i-1][0],past[i-1][1],v3Alt(V3.k,s0)),b=P(past[i][0],past[i][1],v3Alt(V3.k,s0+.01));if(!a||!b)continue;x.strokeStyle=col;x.globalAlpha=.25+.75*i/past.length;x.lineWidth=3.2;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}x.globalAlpha=1}
+  if(fut.length){x.beginPath();fut.forEach((p,i)=>{const q=P(p[0],p[1],p[2]);if(!q)return;i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.strokeStyle=col;x.globalAlpha=.2;x.lineWidth=11;x.stroke();x.globalAlpha=1;x.setLineDash([11,8]);x.lineDashOffset=-tm*.03;x.lineWidth=3;x.stroke();x.setLineDash([]);
+    const n=fut.length-1,u=(tm%7000)/7000,fi=Math.min(n-1,Math.floor(u*n)),fr=u*n-fi,a=fut[fi],b=fut[fi+1],mx=a[0]+(b[0]-a[0])*fr,my=a[1]+(b[1]-a[1])*fr,mz=a[2]+(b[2]-a[2])*fr,q=P(mx,my,mz);
+    if(q){x.fillStyle=col;x.globalAlpha=.25;x.beginPath();x.arc(q[0],q[1],14*Math.max(.6,q[2]*230/ f*1.2),0,7);x.fill();x.globalAlpha=1;x.fillStyle="#fff";x.beginPath();x.arc(q[0],q[1],4,0,7);x.fill()}}
+  const c0=P(0,0,fut.length?fut[0][2]:v3Alt(V3.k,0));
+  if(c0){const g0=P(0,0,0);if(g0){x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.2;x.beginPath();x.moveTo(g0[0],g0[1]);x.lineTo(c0[0],c0[1]);x.stroke()}
+    const pr=(tm%1600)/1600;x.strokeStyle=col;x.globalAlpha=1-pr;x.lineWidth=2.4;x.beginPath();x.arc(c0[0],c0[1],8+pr*26,0,7);x.stroke();x.globalAlpha=1;
+    x.fillStyle=col;x.beginPath();x.arc(c0[0],c0[1],8,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2.2;x.stroke();
+    txt(TN[S.lang][V3.k][0].toUpperCase(),c0[0],c0[1]-20,12,col)}
+  if(hm){const g=P(hm[0],hm[1],0),t=P(hm[0],hm[1],16);if(g&&t){x.strokeStyle="#4FA8FF";x.lineWidth=2.2;x.beginPath();x.moveTo(g[0],g[1]);x.lineTo(t[0],t[1]);x.stroke();
+      if(V3.toward){const pr=(tm%1200)/1200;x.strokeStyle="#FF3B44";x.globalAlpha=1-pr;x.lineWidth=3;x.beginPath();x.arc(g[0],g[1],12+pr*60*g[2]*3,0,7);x.stroke();x.globalAlpha=1}
+      x.fillStyle="#4FA8FF";x.beginPath();x.arc(t[0],t[1],7,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();txt((S.places[S.pi]&&S.places[S.pi].n)||(S.lang==="en"?"Home":"Дім"),t[0],t[1]-14,12.5,"#9FD0FF")}}}
+(function(){const c=$("#v3c"),pts=new Map();let pd=0;
+  c.addEventListener("pointerdown",e=>{if(!V3)return;c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);V3.drag=true;if(pts.size===2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+  c.addEventListener("pointermove",e=>{if(!V3||!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===1){V3.yaw-=dx*.008;V3.el=Math.max(.2,Math.min(1.42,V3.el+dy*.006))}
+    else if(pts.size===2){const a=[...pts.values()],nd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd>0)V3.D=Math.max(160,Math.min(900,V3.D*pd/nd));pd=nd}});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size&&V3)V3.drag=false;pd=0};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  c.addEventListener("wheel",e=>{if(V3){V3.D=Math.max(160,Math.min(900,V3.D*(1+e.deltaY*.001)));e.preventDefault()}},{passive:false})})();
+$("#v3x").onclick=close3D;
+$("#v3Auto").onclick=()=>{if(!V3)return;V3.auto=!V3.auto;v3Btns()};
+$("#v3Reset").onclick=()=>{if(!V3)return;const hd=V3.hd;V3.yaw=(hd!=null?hd*Math.PI/180:0)+.45;V3.el=.62;V3.D=hd!=null?Math.max(460,(V3.L||150)*2.6):420;V3.auto=true;v3Btns()};
 </script>
+
 </body>
 </html>
