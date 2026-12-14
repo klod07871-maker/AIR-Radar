@@ -516,7 +516,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
     <div class="pill" id="modePill"><i></i><span>Демо</span></div>
     <div class="clock mono" id="clock">--:--</div>
   </header>
-  <div id="neptunCredit" style="padding:7px 14px;background:var(--surface);color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)">Дані: <a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">NEPTUN ↗</a> · Неофіційний інформаційний агрегатор. Дотримуйся офіційних сигналів тривоги. Карта © Esri, © OpenStreetMap.</div>
+  <div id="neptunCredit" style="padding:7px 14px;background:var(--surface);color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)">Тривоги: <a href="https://alerts.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">alerts.in.ua</a> · Цілі: <a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="color:var(--accent)">NEPTUN ↗</a> · Неофіційний інформаційний агрегатор. Дотримуйся офіційних сигналів тривоги. Карта © Esri, © OpenStreetMap.</div>
   <div id="feedNotice" style="display:block;padding:9px 14px;background:var(--surface2);color:var(--muted);font-size:12px;line-height:1.45;border-bottom:1px solid var(--line)">Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.</div>
 
   <div class="screens">
@@ -543,7 +543,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
           <span><i style="background:var(--land);border:1px solid var(--line)"></i><b data-i="lCalm">Спокійно</b></span>
         </div>
         <div class="zl mono" id="zl">×1</div>
-        <div class="attr" id="attr">NEPTUN · Карта © Esri, © OpenStreetMap</div>
+        <div class="attr" id="attr">alerts.in.ua · NEPTUN · Карта © Esri, © OpenStreetMap</div>
         <button class="thbtn" id="thBtn"><svg viewBox="0 0 24 24"><use href="#i-shahed"/></svg><span id="thBtnT"></span><i>▾</i></button>
         <div class="abar" id="abar"><i></i><div><b id="abT"></b><small id="abS"></small></div><button id="abSafe"></button></div>
         <button class="updbtn" id="updBtn"><svg class="rg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="rb"/><circle cx="12" cy="12" r="9" class="rp" id="updRing"/></svg><span id="updT"></span></button>
@@ -618,7 +618,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 
         <div class="cap" data-i="cData">Джерело даних</div>
         <div class="group"><div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><div class="nm">NEPTUN</div><a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="margin-left:auto;color:var(--accent)">Відкрити ↗</a></div></div>
-        <div class="note" data-i="keyNote">Працює без API-ключа. Дані тривог — NEPTUN; це інформаційний агрегатор, не офіційна система оповіщення.</div>
+        <div class="note" data-i="keyNote">Тривоги — alerts.in.ua (резерв — NEPTUN), цілі на карті — NEPTUN. Це не офіційна система оповіщення.</div>
         <div class="group">
           <div class="row"><div class="nm" data-i="ver">Версія</div><div class="r mono">0.2.0 preview</div></div>
           <button class="row" id="resetBtn"><div class="nm" style="color:var(--alert)" data-i="reset">Скинути налаштування</div></button>
@@ -979,12 +979,12 @@ function onAlert(id,start){const pl=S.places.find(p=>{const u=unitAtAll(p.p);ret
 function updateFeedUI(){
   const pill=$("#modePill"),notice=$("#feedNotice"),en=S.lang==="en";
   const stale=dataReady&&(feedError||(lastDataAt&&Date.now()-lastDataAt>90000));
-  pill.querySelector("span").textContent=!dataReady?(en?"Connecting":"Підключення"):stale?(en?"NEPTUN · offline":"NEPTUN · немає зв'язку"):"NEPTUN";
+  pill.querySelector("span").textContent=!dataReady?(en?"Connecting":"Підключення"):stale?alertSrc+(en?" · offline":" · немає зв'язку"):alertSrc;
   pill.querySelector("i").style.background=dataReady&&!stale?"var(--ok)":"var(--warn)";
   if(notice){
     notice.style.display=dataReady&&!stale?"none":"block";document.documentElement.classList.toggle("feedbad",!(dataReady&&!stale));
     notice.innerHTML=!dataReady
-      ?(en?"Connecting to NEPTUN. A grey map is not confirmation that there is no alert. Follow official alerts.":"Підключення до NEPTUN… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.")
+      ?(en?"Connecting. A grey map is not confirmation that there is no alert. Follow official alerts.":"Підключення… Сіра карта не підтверджує відсутність тривоги. Орієнтуйся на офіційні сигнали.")
       :`<div class="fn"><div><b>${en?"Targets have not been updated for a long time":"Цілі давно не оновлювались"}</b><br>${en?"Last update: ":"Остання перевірка: "}<span id="feedAge"></span>${en?" ago. The map may be outdated, follow official alerts.":" тому. Карта може бути застарілою, орієнтуйся на офіційні сигнали."}</div><button id="feedRefresh">${en?"Refresh":"Оновити"}</button></div>`;
     const bt=$("#feedRefresh");if(bt)bt.onclick=refreshNow;tickUpd()
   }
@@ -996,6 +996,7 @@ function isOblastMatch(value,o){
   return [o.n,o.n+" область",o.e,o.e+" oblast",o.id==="UA80"?"Київ":"",o.id==="UA80"?"Kyiv":""].some(v=>v&&normRegion(v)===n);
 }
 let silentNext=false;
+let alertSrc="alerts.in.ua";
 const CK="oralua_cache";
 function cacheSave(k,v,ts){try{const c=JSON.parse(localStorage.getItem(CK)||"{}");c[k]=v;if(ts)c.t=ts;localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
 function applyAlertsPayload(payload,silent){
@@ -1024,8 +1025,12 @@ function applyAlertsPayload(payload,silent){
 }
 async function syncNeptunAlerts(){
   try{
-    const payload=await getJson("https://neptun.in.ua/api/v1/alerts");
-    if(!payload||!Array.isArray(payload.raions)||!Array.isArray(payload.oblasts))throw new Error("Unexpected NEPTUN response");
+    const ok=p=>p&&Array.isArray(p.raions)&&Array.isArray(p.oblasts);
+    let payload=null,src="alerts.in.ua";
+    try{payload=await getJson("https://oralua-proxy.netlify.app/alerts")}catch(e){}
+    if(!ok(payload)){payload=await getJson("https://neptun.in.ua/api/v1/alerts");src="NEPTUN"}
+    if(!ok(payload))throw new Error("Unexpected alerts response");
+    alertSrc=src;
     applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());histUpdate(histBoot);histBoot=false;
   }catch(error){
     feedError=true;updateFeedUI();
@@ -1228,7 +1233,7 @@ const _aS=apply;apply=function(a){_aS(a);hscale()};
 function openMore(){const en=S.lang==="en";
   $("#mTitle").textContent=en?"More":"Ще";$("#mtSet").textContent=en?"Settings":"Налаштування";$("#mtHome").textContent=en?"My places":"Мої місця";$("#mtNot").textContent=en?"Alerts":"Сповіщення";
   $("#mrSrc").textContent=en?"Data sources":"Джерела даних";$("#mrAbt").textContent=en?"About":"Про застосунок";
-  $("#mxSrc").innerHTML=en?'Alert data: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (unofficial aggregator).'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
+  $("#mxSrc").innerHTML=en?'Alerts: <a href="https://alerts.in.ua/" target="_blank" rel="noopener">alerts.in.ua</a>, backup <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a>.'+(S.src==="mapa"?' Threat tracks: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Map: © Esri, HERE, Garmin, © OpenStreetMap contributors.':'Дані тривог: <a href="https://neptun.in.ua/" target="_blank" rel="noopener">NEPTUN</a> (неофіційний агрегатор).'+(S.src==="mapa"?' Треки цілей: <a href="https://mapa.ua/" target="_blank" rel="noopener">MAPA.UA</a>.':'')+' Карта: © Esri, HERE, Garmin, © OpenStreetMap contributors.';
   $("#mxAbt").textContent=(en?"OralUA shows air-raid alerts and threats on a map. It is not an official alert system — always follow official signals.":"OralUA показує тривоги й загрози на карті. Це не офіційна система оповіщення — завжди орієнтуйся на офіційні сигнали.")+" · v4.1.1";
   $$(".mlang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
   $("#mvT").textContent=en?"Map view":"Вигляд карти";
@@ -1239,7 +1244,7 @@ function openMore(){const en=S.lang==="en";
   $("#atSos").textContent=en?"What to do during an alert":"Що робити під час тривоги";$("#atEm").textContent=en?"Emergency numbers":"Екстрені номери";
   $("#mxSos").innerHTML=en?"1. Go to the nearest shelter or a room with no windows (two walls rule).<br>2. Stay away from windows and glass.<br>3. Take documents, water, a charged phone, medicines.<br>4. Do not film or post missile/air-defense work.<br>5. Stay until the all-clear from official sources.":"1. Йди до найближчого укриття або в приміщення без вікон (правило двох стін).<br>2. Тримайся подалі від вікон і скла.<br>3. Візьми документи, воду, заряджений телефон, ліки.<br>4. Не знімай і не публікуй роботу ППО та влучання.<br>5. Залишайся до відбою з офіційних джерел.";
   $("#mxEm").innerHTML='<a class="tel" href="tel:101">101 · '+(en?"Rescue":"ДСНС")+'</a><a class="tel" href="tel:102">102 · '+(en?"Police":"Поліція")+'</a><a class="tel" href="tel:103">103 · '+(en?"Ambulance":"Швидка")+'</a><a class="tel" href="tel:112">112 · '+(en?"Unified":"Єдиний")+'</a>';
-  $("#msT").textContent=en?"Threat map source":"Джерело карти загроз";$("#msP").textContent=en?"Alerts by district always come from NEPTUN. This switches where moving threats (drones, missiles) come from. The app restarts.":"Тривоги по районах завжди з NEPTUN. Тут обирається, звідки беруться цілі, що летять (дрони, ракети). Застосунок перезапуститься.";
+  $("#msT").textContent=en?"Threat map source":"Джерело карти загроз";$("#msP").textContent=en?"Alerts come from alerts.in.ua (NEPTUN as backup). This switches where moving threats (drones, missiles) come from. The app restarts.":"Тривоги беруться з alerts.in.ua (резерв — NEPTUN). Тут обирається, звідки беруться цілі, що летять (дрони, ракети). Застосунок перезапуститься.";
   $("#msN").textContent=en?"default":"основне";$("#msM").textContent=en?"drones, missiles, tracks":"дрони, ракети, треки";
   {const sb=$("#strictBtn");sb.classList.toggle("on",S.strict!==false);sb.innerHTML=(en?"Strict filter: ":"Суворий фільтр: ")+(S.strict!==false?(en?"ON":"УВІМК"):(en?"OFF":"ВИМК"))+"<small>"+(en?"show targets only where an alert is active":"показувати цілі лише де є тривога")+"</small>"}
   $$(".msrc .opt button").forEach(b=>b.classList.toggle("on",b.dataset.src===(S.src||"neptun")));

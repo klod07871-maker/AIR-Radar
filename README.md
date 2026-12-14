@@ -4,6 +4,8 @@ Android-приложение с картой официальных регион
 
 ## Источник данных
 
+- Тревоги: alerts.in.ua через прокси `proxy/` (Netlify, токен в переменной `ALERTS_TOKEN`). NEPTUN — резерв и цели на карте.
+
 - NEPTUN: `https://neptun.in.ua/api/v1/alerts` (REST, без API-ключа).
 - Статусы тревог по областям и районам (`/api/v1/alerts`) и активные угрозы с координатами и курсом (`/api/v1/threats`).
 - Подложка карты: © Esri, © OpenStreetMap contributors.

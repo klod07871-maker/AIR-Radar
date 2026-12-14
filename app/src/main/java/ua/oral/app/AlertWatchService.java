@@ -98,6 +98,15 @@ public class AlertWatchService extends Service {
         return bo.toString("UTF-8");
     }
 
+    /** alerts.in.ua through our proxy, NEPTUN as backup. */
+    private JSONObject alerts() throws Exception {
+        try {
+            JSONObject j = new JSONObject(http("https://oralua-proxy.netlify.app/alerts"));
+            if (j.has("oblasts") && j.has("raions")) return j;
+        } catch (Exception ignored) { }
+        return new JSONObject(http("https://neptun.in.ua/api/v1/alerts"));
+    }
+
     private void loop() {
         Map<String, Boolean> last = new HashMap<>();
         while (running) {
@@ -105,7 +114,7 @@ public class AlertWatchService extends Service {
                 SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
                 JSONObject cfg = new JSONObject(sp.getString("cfg", "{}"));
                 if (!cfg.optBoolean("on")) { stopSelf(); return; }
-                JSONObject j = new JSONObject(http("https://neptun.in.ua/api/v1/alerts"));
+                JSONObject j = alerts();
                 JSONArray raions = j.getJSONArray("raions"), obl = j.getJSONArray("oblasts");
                 HashSet<String> oblSet = new HashSet<>();
                 for (int i = 0; i < obl.length(); i++) {

@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [ main, neptun-region-alerts ]
+    branches: [ main, neptun-region-alerts, alerts-in-ua ]
   workflow_dispatch:
 jobs:
   build:
