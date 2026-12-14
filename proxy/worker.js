@@ -1,9 +1,6 @@
 // OralUA proxy for alerts.in.ua (Cloudflare Workers). Token: secret ALERTS_TOKEN.
 const UPSTREAM = "https://api.alerts.in.ua/v1/alerts/active.json";
 
-const fail = (status, error) =>
-  Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
-
 const fixName = v => String(v || "").replace(/ʼ/g, "’").replace("Автономна Республіка Крим", "АР Крим");
 
 function convert(alerts) {
