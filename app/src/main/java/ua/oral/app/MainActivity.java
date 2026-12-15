@@ -178,7 +178,7 @@ public class MainActivity extends Activity {
                 try {
                     java.net.URL u = new java.net.URL(url);
                     String h = u.getHost();
-                    if (!"https".equals(u.getProtocol()) || !(h.equals("mapa.ua") || h.endsWith(".mapa.ua") || h.equals("neptun.in.ua") || h.equals("oralua-proxy.netlify.app"))) throw new Exception("host");
+                    if (!"https".equals(u.getProtocol()) || !(h.equals("mapa.ua") || h.endsWith(".mapa.ua") || h.equals("neptun.in.ua"))) throw new Exception("host");
                     java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
                     c.setConnectTimeout(10000); c.setReadTimeout(15000);
                     c.setRequestProperty("Accept", "application/json");
@@ -193,6 +193,24 @@ public class MainActivity extends Activity {
                 final String b = body == null ? "null" : org.json.JSONObject.quote(body);
                 final int cd = code;
                 runOnUiThread(() -> web.evaluateJavascript("window.__nf&&window.__nf(" + id + "," + b + "," + cd + ")", null));
+            }).start();
+        }
+        @JavascriptInterface public void setToken(String token) {
+            AlertsSource.setToken(MainActivity.this, token);
+        }
+        @JavascriptInterface public boolean hasToken() {
+            return !AlertsSource.token(MainActivity.this).isEmpty();
+        }
+        @JavascriptInterface public String tokenStatus() {
+            return AlertsSource.status();
+        }
+        @JavascriptInterface public void getAlerts(final int id) {
+            new Thread(() -> {
+                String body = null;
+                try { body = AlertsSource.get(MainActivity.this); } catch (Exception ignored) { }
+                final String b = body == null ? "null" : org.json.JSONObject.quote(body);
+                final int code = body == null ? 0 : 200;
+                runOnUiThread(() -> web.evaluateJavascript("window.__nf&&window.__nf(" + id + "," + b + "," + code + ")", null));
             }).start();
         }
         @JavascriptInterface public void updateWidget(String data) {

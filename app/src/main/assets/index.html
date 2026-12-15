@@ -618,6 +618,7 @@ html.hasab .thbtn,html.hasab .updbtn,html.hasab .mapctl,html.hasab .thpanel,html
 
         <div class="cap" data-i="cData">Джерело даних</div>
         <div class="group"><div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><div class="nm">NEPTUN</div><a href="https://neptun.in.ua/" target="_blank" rel="noopener" style="margin-left:auto;color:var(--accent)">Відкрити ↗</a></div></div>
+        <div class="group"><div class="row" style="gap:8px"><input id="tokIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit"><button id="tokSave" style="font-weight:700">Зберегти</button></div><div class="row"><div class="sub" id="tokSt" style="flex:1"></div><button id="tokDel" style="color:var(--alert);display:none">Видалити токен</button></div></div>
         <div class="note" data-i="keyNote">Тривоги — alerts.in.ua (резерв — NEPTUN), цілі на карті — NEPTUN. Це не офіційна система оповіщення.</div>
         <div class="group">
           <div class="row"><div class="nm" data-i="ver">Версія</div><div class="r mono">0.2.0 preview</div></div>
@@ -996,7 +997,7 @@ function isOblastMatch(value,o){
   return [o.n,o.n+" область",o.e,o.e+" oblast",o.id==="UA80"?"Київ":"",o.id==="UA80"?"Kyiv":""].some(v=>v&&normRegion(v)===n);
 }
 let silentNext=false;
-let alertSrc="alerts.in.ua";
+let alertSrc="NEPTUN";
 const CK="oralua_cache";
 function cacheSave(k,v,ts){try{const c=JSON.parse(localStorage.getItem(CK)||"{}");c[k]=v;if(ts)c.t=ts;localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
 function applyAlertsPayload(payload,silent){
@@ -1023,20 +1024,39 @@ function applyAlertsPayload(payload,silent){
     });
     dataReady=true;feedError=false;lastDataAt=Date.now();updateFeedUI();paint();
 }
+function getAlerts(){
+  const B=window.AndroidBridge;
+  if(!B||!B.getAlerts)return getJson("https://neptun.in.ua/api/v1/alerts");
+  return new Promise((res,rej)=>{const id=++_nfId;_nfCb[id]=(b,c)=>{if(b==null||c!==200)rej(new Error("alerts"));else try{res(JSON.parse(b))}catch(e){rej(e)}};
+    setTimeout(()=>{if(_nfCb[id]){delete _nfCb[id];rej(new Error("timeout"))}},25000);B.getAlerts(id)})
+}
+function tokenUI(){
+  const en=S.lang==="en",B=window.AndroidBridge,has=!!(B&&B.hasToken&&B.hasToken()),st=has?B.tokenStatus():"";
+  $("#tokIn").placeholder=has?(en?"Token saved":"Токен збережено"):(en?"Paste alerts.in.ua token":"Встав токен alerts.in.ua");
+  $("#tokSave").textContent=en?"Save":"Зберегти";$("#tokDel").textContent=en?"Remove token":"Видалити токен";$("#tokDel").style.display=has?"":"none";
+  $("#tokSt").textContent=!has?(en?"No token: alerts come from NEPTUN.":"Без токена: тривоги з NEPTUN.")
+    :st==="ok"?(en?"Token works: alerts come from alerts.in.ua.":"Токен працює: тривоги з alerts.in.ua.")
+    :st==="401"?(en?"Token rejected (wrong or not activated yet). Using NEPTUN.":"Токен не прийнято (невірний або ще не активований). Працює NEPTUN.")
+    :st===""?(en?"Checking the token…":"Перевіряю токен…")
+    :(en?"alerts.in.ua unavailable":"alerts.in.ua недоступний")+" ("+st+"). "+(en?"Using NEPTUN.":"Працює NEPTUN.");
+}
 async function syncNeptunAlerts(){
   try{
     const ok=p=>p&&Array.isArray(p.raions)&&Array.isArray(p.oblasts);
-    let payload=null,src="alerts.in.ua";
-    try{payload=await getJson("https://oralua-proxy.netlify.app/alerts")}catch(e){}
-    if(!ok(payload)){payload=await getJson("https://neptun.in.ua/api/v1/alerts");src="NEPTUN"}
+    const payload=await getAlerts();
     if(!ok(payload))throw new Error("Unexpected alerts response");
-    alertSrc=src;
+    alertSrc=payload.src||"NEPTUN";tokenUI();
     applyAlertsPayload(payload,silentNext);silentNext=false;cacheSave("alerts",payload,Date.now());histUpdate(histBoot);histBoot=false;
   }catch(error){
     feedError=true;updateFeedUI();
     if(!dataReady)console.warn("NEPTUN feed unavailable",error);
   }
 }
+function putToken(v){const B=window.AndroidBridge;if(!B||!B.setToken){toast(S.lang==="en"?"Only in the app":"Лише в застосунку");return}
+  B.setToken(v);$("#tokIn").value="";tokenUI();setTimeout(syncNeptunAlerts,100)}
+$("#tokSave").onclick=()=>{const v=$("#tokIn").value.trim();if(v)putToken(v)};
+$("#tokDel").onclick=()=>putToken("");
+setTimeout(tokenUI,0);
 $("#testBtn").onclick=()=>{const s=ST[S.mine];s.al=true;s.since=Date.now();s.today++;s.week++;paint();onAlert(S.mine,true);
   setTimeout(()=>{if(ST[S.mine].al){ST[S.mine].al=false;ST[S.mine].since=Date.now();paint();onAlert(S.mine,false)}},25000)};
 

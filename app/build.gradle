@@ -6,8 +6,8 @@ android {
         applicationId "ua.oral.app"
         minSdk 21
         targetSdk 34
-        versionCode 420
-        versionName "4.2.0"
+        versionCode 430
+        versionName "4.3.0"
     }
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

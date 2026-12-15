@@ -16,10 +16,6 @@ import android.speech.tts.TextToSpeech;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -86,27 +82,6 @@ public class AlertWatchService extends Service {
             .setContentIntent(openApp()).setOngoing(true).build();
     }
 
-    private String http(String u) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
-        c.setConnectTimeout(10000); c.setReadTimeout(15000);
-        c.setRequestProperty("Accept", "application/json");
-        c.setRequestProperty("User-Agent", "OralUA/4.0 (Android)");
-        InputStream in = c.getInputStream();
-        ByteArrayOutputStream bo = new ByteArrayOutputStream();
-        byte[] buf = new byte[8192]; int n; int tot = 0;
-        while ((n = in.read(buf)) > 0 && tot < 3000000) { bo.write(buf, 0, n); tot += n; }
-        return bo.toString("UTF-8");
-    }
-
-    /** alerts.in.ua through our proxy, NEPTUN as backup. */
-    private JSONObject alerts() throws Exception {
-        try {
-            JSONObject j = new JSONObject(http("https://oralua-proxy.netlify.app/alerts"));
-            if (j.has("oblasts") && j.has("raions")) return j;
-        } catch (Exception ignored) { }
-        return new JSONObject(http("https://neptun.in.ua/api/v1/alerts"));
-    }
-
     private void loop() {
         Map<String, Boolean> last = new HashMap<>();
         while (running) {
@@ -114,7 +89,7 @@ public class AlertWatchService extends Service {
                 SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
                 JSONObject cfg = new JSONObject(sp.getString("cfg", "{}"));
                 if (!cfg.optBoolean("on")) { stopSelf(); return; }
-                JSONObject j = alerts();
+                JSONObject j = new JSONObject(AlertsSource.get(this));
                 JSONArray raions = j.getJSONArray("raions"), obl = j.getJSONArray("oblasts");
                 HashSet<String> oblSet = new HashSet<>();
                 for (int i = 0; i < obl.length(); i++) {
